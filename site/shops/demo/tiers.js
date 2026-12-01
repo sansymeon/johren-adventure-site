@@ -28,6 +28,10 @@ window.TURBO_MERCHANT_TIERS = [
       ja: ["ゴールドのターボスポットピン", "紹介ページの充実", "店内QRでキャラクターを集める"],
       en: ["Gold Turbo Spot pin", "A fuller shop introduction", "In-store QR character collection"]
     },
+    highlight: {
+      ja: "毎月1日に新キャラクター登場！",
+      en: "A new character on the 1st of every month!"
+    },
     features: {
       intro: true,
       enhanced: true,
@@ -44,8 +48,8 @@ window.TURBO_MERCHANT_TIERS = [
     label: { ja: "プレミアム", en: "Premium" },
     price: { ja: "月額1,000円（税込）", en: "¥1,000 per month, tax included" },
     points: {
-      ja: ["スタンダードの内容", "準備中のプレミアム機能（ポスター、カレンダー、応援パズル、完成時のお祝い）"],
-      en: ["Everything in Standard", "Planned premium features: poster, calendar, sponsored puzzle, and a completion celebration"]
+      ja: ["スタンダードの内容", "オリジナルQRポスター", "月替わりカレンダー", "5ピースの応援パズル", "パズル完成時の花火", "お店のウェブサイトへのリンク"],
+      en: ["Everything in Standard", "An original QR poster", "A monthly calendar", "A five-piece sponsored puzzle", "A fireworks celebration when the puzzle is completed", "A link to the shop’s website"]
     },
     features: {
       intro: true,

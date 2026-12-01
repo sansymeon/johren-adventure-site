@@ -395,6 +395,28 @@ body.play-page a.play-home:visited { color: #E5B94F; background: #111D2D; text-d
   text-align: center;
 }
 
+.creator-soon {
+  display: grid;
+  gap: 2px;
+  max-width: 420px;
+  margin: 8px auto 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(229, 185, 79, 0.45);
+  border-radius: 14px;
+  background: #203247;
+  color: #F6F0E4;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.creator-soon strong { font-size: 15px; }
+.creator-soon b {
+  justify-self: center;
+  margin-top: 2px;
+  color: #E5B94F;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
 .play-foot[hidden] { display: none !important; }
 
 .play-foot {

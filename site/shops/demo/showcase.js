@@ -46,8 +46,11 @@
       guarantee: "From the day a paid service starts, an early shop keeps the introductory price for 12 months.",
       noLock: "No minimum term and no cancellation fee.",
       noCharge: "There is no charge until the paid service begins.",
+      monthlyNote: "The same in-store QR code reveals a new character every month, and gives guests a reason to come back.",
       later: "Any later price change will be announced in advance.",
       choose: "Free listings use a blue discovery pin. Standard and Premium use the gold Turbo Spot pin. Character collection is part of Standard and Premium, through the shop’s QR.",
+      studioTitle: "Give your shop a clearer shape.",
+      studioBody: "Original music, shop artwork, character design, promotional videos, and other creative work can be made for your shop.",
       fictional: "Bistro Turbo is a fictional demonstration shop.",
       showTitle: "What this page demonstrates",
       showItems: ["How Free, Standard and Premium listings can look", "The visit-and-collect experience for guests"],
@@ -83,8 +86,11 @@
       guarantee: "先行参加店舗は、有料サービスのご利用開始から12か月間、お試し価格でご利用いただけます。",
       noLock: "最低契約期間・解約金なし。",
       noCharge: "有料サービスの提供開始までは、料金は発生しません。",
+      monthlyNote: "同じ店内QRコードで毎月新しいキャラクターをゲット！お客様がまた訪れたくなる楽しみを提供します。",
       later: "その後の価格変更は、事前にお知らせします。",
       choose: "無料掲載は青い発見ピンです。スタンダードとプレミアムは、ゴールドのターボスポットピンです。キャラクター集めは、店内のQRから。スタンダードとプレミアムのごほうびです。",
+      studioTitle: "お店の魅力を、もっとカタチに。",
+      studioBody: "オリジナルBGM、店舗アート、キャラクターデザイン、PR動画など、お店に合わせたクリエイティブサービスもご用意しています。",
       fictional: "ビストロ・ターボは、架空の見本店です。",
       showTitle: "このページでご覧いただくこと",
       showItems: ["無料・スタンダード・プレミアムの掲載イメージ", "来店してステッカーを集める体験のご説明"],
@@ -157,9 +163,11 @@
     tiers.forEach(function (item) {
       html += "<section class=\"plan" + (item.id === tier.id ? " is-on" : "") + "\"><h2>" + t(item.label) + "</h2><p class=\"price\">" + t(item.price) + "</p><ul>";
       t(item.points).forEach(function (point) { html += "<li>" + point + "</li>"; });
+      if (item.highlight) html += "<li class=\"gold-point\">" + t(item.highlight) + "</li>";
       html += "</ul></section>";
     });
-    html += "</div><p class=\"choose\">" + text.choose + "</p>";
+    html += "</div><p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
+    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"https://sansymeon.com/\">SanSymeon Studio</a></p></section>";
     html += "<section class=\"guarantee\"><h2>" + text.guaranteeTitle + "</h2><p>" + text.guarantee + "</p><p>" + text.noLock + "</p><p>" + text.noCharge + "</p><p>" + text.later + "</p></section>";
     html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";

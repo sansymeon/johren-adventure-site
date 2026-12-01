@@ -34,7 +34,10 @@
 .actions a, .actions button { display: block; text-align: center; text-decoration: none; border-radius: 999px; padding: 12px 16px; font-weight: 800; border: 0; font: inherit; }
 .primary { background: #e85f4d; color: #fff; }
 .secondary { background: #173043; color: #fff; }
-.story, .guarantee, .status, .plan { background: #203247; color: #F6F0E4; border: 1px solid rgba(229,185,79,.28); border-radius: 16px; padding: 14px; margin: 10px 0; }
+.story, .guarantee, .status, .plan, .studio-note { background: #203247; color: #F6F0E4; border: 1px solid rgba(229,185,79,.28); border-radius: 16px; padding: 14px; margin: 10px 0; }
+.studio-note { padding: 12px 14px; }
+.studio-note h2 { font-size: 1.05rem; }
+.studio-note a { font-weight: 800; }
 .story h2, .guarantee h2 { font-size: 1.2rem; line-height: 1.35; }
 .steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; padding: 0; list-style: none; }
 .steps li { flex: 1 1 30%; background: #111D2D; color: #F6F0E4; border: 1px solid #E5B94F; border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 0.85rem; font-weight: 800; }
@@ -42,6 +45,8 @@
 .easy { font-weight: 800; color: #E5B94F; }
 .offer { display: inline-block; margin: 8px 0; padding: 4px 10px; border-radius: 999px; background: #111D2D; color: #E5B94F; border: 1px solid #E5B94F; font-weight: 800; font-size: 0.85rem; }
 .plans { display: grid; gap: 8px; }
+.plan .gold-point { color: #E5B94F; font-weight: 850; }
+.monthly-note { margin: 8px 0; color: #F6F0E4; font-weight: 800; }
 .plan.is-on { border-color: #c6a15a; box-shadow: 0 0 0 2px #c6a15a; }
 .price { font-size: 1.15rem; font-weight: 800; }
 .plan ul, .status ul { margin: 0 0 8px; padding-left: 1.1em; }

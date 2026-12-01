@@ -188,7 +188,7 @@ body.midnight select{
   border:1px solid rgba(246,240,228,.35);
 }
 body.midnight .footer,
-body.midnight .fact strong{color:var(--muted)}
+body.midnight .fact strong{color:#E5B94F}
 body.midnight .sticker-album,
 body.midnight #sticker-album-view{
   background:var(--night);
