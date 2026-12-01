@@ -47,10 +47,8 @@
       noLock: "No minimum term and no cancellation fee.",
       noCharge: "There is no charge until the paid service begins.",
       later: "Any later price change will be announced in advance.",
-      choose: "Free participating shops receive a randomly assigned character. A subscribing shop can choose its character.",
+      choose: "Free listings use a blue discovery pin. Standard and Premium use the gold Turbo Spot pin. Character collection is part of Standard and Premium, through the shop’s QR.",
       fictional: "Bistro Turbo is a fictional demonstration shop.",
-      nowTitle: "Available now",
-      nowItems: ["Printed shop postcards", "A unique QR code on each card", "A destination for each QR code"],
       showTitle: "What this page demonstrates",
       showItems: ["How Free, Standard and Premium listings can look", "The visit-and-collect experience for guests"],
       laterTitle: "Paid services in preparation",
@@ -86,10 +84,8 @@
       noLock: "最低契約期間・解約金なし。",
       noCharge: "有料サービスの提供開始までは、料金は発生しません。",
       later: "その後の価格変更は、事前にお知らせします。",
-      choose: "無料の参加店にはキャラクターがランダムに割り当てられます。有料プランでは、お店でキャラクターを選べます。",
+      choose: "無料掲載は青い発見ピンです。スタンダードとプレミアムは、ゴールドのターボスポットピンです。キャラクター集めは、店内のQRから。スタンダードとプレミアムのごほうびです。",
       fictional: "ビストロ・ターボは、架空の見本店です。",
-      nowTitle: "いまご用意できていること",
-      nowItems: ["実物の店舗はがき", "一枚ずつ異なるQRコード", "QRコードごとのリンク先"],
       showTitle: "このページでご覧いただくこと",
       showItems: ["無料・スタンダード・プレミアムの掲載イメージ", "来店してステッカーを集める体験のご説明"],
       laterTitle: "準備中の有料サービス",
@@ -117,14 +113,14 @@
 
   function stickerStrip(language) {
     var people = [
-      ["turbo_confident_transparent.webp", "/media/turbo/poses/", "001", "ターボ", "Turbo"],
-      ["captain_seagull_flying.webp", "/media/heroes/transparent/", "002", "キャプテン・シーガル", "Captain Seagull"],
-      ["nibbles_dragon.webp", "/media/heroes/transparent/", "003", "ニブルズ", "Nibbles"],
-      ["madame_lola_flamingo_moviestar.webp", "/media/heroes/transparent/", "004", "ローラ", "Lola"],
-      ["sargeant_hooves_royalguard.webp", "/media/heroes/transparent/", "005", "フーズ軍曹", "Sergeant Hooves"],
-      ["dame_henrietta_cluckington_chicken.webp", "/media/heroes/transparent/", "006", "アンリエッタ", "Henrietta"],
-      ["bubbles_babydragon.webp", "/media/heroes/transparent/", "007", "バブルス", "Bubbles"],
-      ["sir_humphrey_proboscis.webp", "/media/heroes/transparent/", "008", "ハンフリー", "Humphrey"]
+      ["turbo_confident_transparent.webp", "/media/turbo/poses/", "143", "ターボ", "Turbo"],
+      ["captain_seagull_flying.webp", "/media/heroes/transparent/", "023", "キャプテン・シーガル", "Captain Seagull"],
+      ["nibbles_dragon.webp", "/media/heroes/transparent/", "088", "ニブルズ", "Nibbles"],
+      ["madame_lola_flamingo_moviestar.webp", "/media/heroes/transparent/", "072", "ローラ", "Lola"],
+      ["sargeant_hooves_royalguard.webp", "/media/heroes/transparent/", "109", "フーズ軍曹", "Sergeant Hooves"],
+      ["dame_henrietta_cluckington_chicken.webp", "/media/heroes/transparent/", "036", "アンリエッタ", "Henrietta"],
+      ["bubbles_babydragon.webp", "/media/heroes/transparent/", "017", "バブルス", "Bubbles"],
+      ["sir_humphrey_proboscis.webp", "/media/heroes/transparent/", "127", "ハンフリー", "Humphrey"]
     ];
     var html = "<section class=\"sticker-showcase\"><h2>" + (language === "en" ? "Look who you can collect!" : "こんなキャラクターが集められるよ！") + "</h2>";
     html += "<p>" + (language === "en" ? "Digital sticker rewards for a shop visit. They belong in the album, not on the page as decoration." : "来店のごほうびになるデジタルステッカーです。ページの飾りではなく、コレクション帳に入ります。") + "</p><ul class=\"sticker-row\">";
@@ -165,7 +161,7 @@
     });
     html += "</div><p class=\"choose\">" + text.choose + "</p>";
     html += "<section class=\"guarantee\"><h2>" + text.guaranteeTitle + "</h2><p>" + text.guarantee + "</p><p>" + text.noLock + "</p><p>" + text.noCharge + "</p><p>" + text.later + "</p></section>";
-    html += "<article class=\"" + look + "\">";
+    html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";
     html += "<p class=\"eyebrow\">" + t(merchant.category) + "</p>";
     html += "<h1>" + t(merchant.name) + "</h1>";
@@ -182,14 +178,13 @@
       html += "</div>";
       if (f.website && merchant.website) html += "<p class=\"hint\">" + text.websiteNote + "</p>";
     }
+    html += "</div>";
     if (f.qrPoster) html += block(text.qrTitle, "<p>" + text.qrBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.qrPoster + "\" alt=\"\">");
     if (f.collectible) html += block(text.collectTitle, "<p>" + text.collectBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.collectible + "\" alt=\"\">");
     if (f.calendar) html += block(text.calendarTitle, "<p>" + text.calendarBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.calendar + "\" alt=\"\">");
     if (f.puzzle) html += block(text.puzzleTitle, "<p>" + text.puzzleBody + "</p><p class=\"soon\">" + text.recruiting + "</p><img class=\"natural\" src=\"" + merchant.artwork.puzzle + "\" alt=\"\"><p><a href=\"" + (lang === "en" ? "/en/guide/#puzzle" : "/guide/#puzzle") + "\">" + (lang === "en" ? "See how the 5, 10, 25 and 50 piece levels work" : "5・10・25・50ピースの進み方を見る") + "</a></p>");
     if (card) html += "<p class=\"status\">" + (lang === "en" ? "Postcard " : "はがき ") + card + "</p>";
-    html += "<section class=\"status\"><h2>" + text.nowTitle + "</h2><ul>";
-    text.nowItems.forEach(function (item) { html += "<li>" + item + "</li>"; });
-    html += "</ul><h2>" + text.showTitle + "</h2><ul>";
+    html += "<section class=\"status\"><h2>" + text.showTitle + "</h2><ul>";
     text.showItems.forEach(function (item) { html += "<li>" + item + "</li>"; });
     html += "</ul><h2>" + text.laterTitle + "</h2><ul>";
     text.laterItems.forEach(function (item) { html += "<li>" + item + "</li>"; });

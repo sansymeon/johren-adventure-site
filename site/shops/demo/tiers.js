@@ -8,8 +8,8 @@ window.TURBO_MERCHANT_TIERS = [
     label: { ja: "無料掲載", en: "Free" },
     price: { ja: "0円", en: "¥0" },
     points: {
-      ja: ["ゴールドの店舗マップピン", "基本的な店舗情報", "店舗の写真", "ランダムに割り当てられるコレクションキャラクター"],
-      en: ["Gold merchant map pin", "Basic shop information", "Shop photograph", "A randomly assigned collectible character"]
+      ja: ["青い発見ピン", "基本的な店舗情報と写真", "店内に入らなくても、近くでGPSチェックイン"],
+      en: ["Blue discovery pin", "Basic shop information and a photo", "GPS discovery nearby, without going inside"]
     },
     features: {
       intro: true,
@@ -25,8 +25,8 @@ window.TURBO_MERCHANT_TIERS = [
     label: { ja: "スタンダード", en: "Standard" },
     price: { ja: "月額500円（税込）", en: "¥500 per month, tax included" },
     points: {
-      ja: ["無料掲載の内容", "紹介ページの充実", "コレクションキャラクターをお店で選択"],
-      en: ["Everything in Free", "A fuller shop introduction", "The shop chooses its collectible character"]
+      ja: ["ゴールドのターボスポットピン", "紹介ページの充実", "店内QRでキャラクターを集める"],
+      en: ["Gold Turbo Spot pin", "A fuller shop introduction", "In-store QR character collection"]
     },
     features: {
       intro: true,
@@ -44,8 +44,8 @@ window.TURBO_MERCHANT_TIERS = [
     label: { ja: "プレミアム", en: "Premium" },
     price: { ja: "月額1,000円（税込）", en: "¥1,000 per month, tax included" },
     points: {
-      ja: ["スタンダードの内容", "オリジナルQRポスター", "ターボ・アドベンチャーズの絵を使った月間カレンダー", "5ピースの応援パズル", "パズル完成時の花火のお祝い", "お店自身のウェブサイトへのリンク"],
-      en: ["Everything in Standard", "A custom QR poster", "A monthly calendar using Turbo Adventures artwork", "A sponsored five-piece puzzle", "A fireworks celebration when the puzzle is completed", "A link to the shop’s own website"]
+      ja: ["スタンダードの内容", "準備中のプレミアム機能（ポスター、カレンダー、応援パズル、完成時のお祝い）"],
+      en: ["Everything in Standard", "Planned premium features: poster, calendar, sponsored puzzle, and a completion celebration"]
     },
     features: {
       intro: true,

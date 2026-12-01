@@ -10,6 +10,7 @@ h2 { font-size: 1.25rem; margin: 28px 0 8px; }
 p, li { margin: 0 0 12px; }
 ul { padding-left: 1.2em; }
 .note { background: #fff8e7; border: 1px solid #efdba7; border-radius: 14px; padding: 14px 16px; }
+.shops .note { background: #111D2D; color: #F6F0E4; border: 1px solid rgba(229,185,79,.45); }
 .button, .line-apply { display: inline-block; background: var(--coral); color: #fff; text-decoration: none; border: 0; border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 800; cursor: pointer; }
 .line-apply { background: #06C755; }
 .apply { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
@@ -23,18 +24,18 @@ ul { padding-left: 1.2em; }
 .fields textarea { min-height: 4.5rem; }
 .demo-link { display: inline-block; margin: 4px 0 12px; padding: 10px 14px; border: 2px solid #0e7884; border-radius: 999px; font-weight: 800; text-decoration: none; }
 .shops { max-width: 920px; }
-.shops .band { margin: 0 0 18px; padding: 22px 18px 8px; border-radius: 28px; }
-.shops .welcome { background: #fff7ea; }
-.shops .listing { background: #e7f6f3; }
-.shops .more { background: #fffaf1; }
-.shops .close { background: #eef8f6; }
+.shops .band { margin: 0 0 18px; padding: 22px 18px 8px; border-radius: 28px; background: #203247; color: #F6F0E4; }
+.shops .welcome,
+.shops .listing,
+.shops .more,
+.shops .close { background: #203247; color: #F6F0E4; }
 .shops .cast { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px 18px; align-items: end; }
 .shops .welcome .cast { align-items: center; }
 .shops .listing .cast { grid-template-columns: minmax(0, 1fr) 250px; align-items: start; }
 .shops .cast > * { min-width: 0; }
 .shops .cast-left { grid-template-columns: 220px minmax(0, 1fr); }
 .shops .cast img { width: 100%; max-width: 100%; height: auto; display: block; }
-.shops .reassure { margin: 12px 0 0; padding: 10px 14px; background: #fff; border-radius: 16px; font-weight: 800; }
+.shops .reassure { margin: 12px 0 0; padding: 10px 14px; background: #111D2D; color: #F6F0E4; border-radius: 16px; font-weight: 800; }
 .shops .keep { white-space: nowrap; }
 .shops .postcard { display: block; width: 100%; height: auto; margin: 10px 0 0; border-radius: 16px; }
 .shops h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.35; }
