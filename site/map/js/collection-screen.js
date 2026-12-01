@@ -8,6 +8,7 @@
 
   var root = null;
   var openCategory = "";
+  var visitView = "";
   var REVEAL_KEY = "turbo.finalReveal.v1";
 
   function t(key, vars) {
@@ -29,11 +30,21 @@
     return pin.name;
   }
 
+  function categoryArt(categoryId) {
+    var table = global.TURBO_CATEGORY_ART;
+    var row = table && table.categories ? table.categories[categoryId] : null;
+    if (row && row.image) return row;
+    if (table && table.defaultImage && table.defaultImage.image) return table.defaultImage;
+    return null;
+  }
+
   function art(size, key) {
     var locked = global.TURBO_RAILWAY_MOSAIC && global.TURBO_RAILWAY_MOSAIC.pictureFor
       ? global.TURBO_RAILWAY_MOSAIC.pictureFor(size, key)
       : null;
     if (locked && locked.image) return locked;
+    var assigned = categoryArt("railway");
+    if (assigned) return assigned;
     var active = global.TURBO_PUZZLE_ACTIVE;
     var level = active && active.levels && active.levels[String(size)];
     if (level && level.image) return level;
@@ -51,6 +62,116 @@
     var w = picture.imageWidth || 1600;
     var h = picture.imageHeight || 900;
     return "--scene-w:" + w + ";--scene-h:" + h + ";";
+  }
+
+  var CONCEALED_PUZZLE = "/media/puzzles/puzzle_image.png";
+
+  function edgeSign(seed) {
+    var n = 0;
+    var i;
+    for (i = 0; i < seed.length; i += 1) n = (n * 33 + seed.charCodeAt(i)) % 997;
+    return n % 2 === 0 ? 1 : -1;
+  }
+
+  function tabEdge(x1, y1, x2, y2, sign) {
+    if (!sign) return "L" + x2.toFixed(1) + "," + y2.toFixed(1);
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len;
+    var uy = dy / len;
+    var nx = -uy * sign;
+    var ny = ux * sign;
+    var depth = len * 0.2;
+    function pt(along, out) {
+      return (x1 + ux * len * along + nx * depth * out).toFixed(1) + "," +
+        (y1 + uy * len * along + ny * depth * out).toFixed(1);
+    }
+    return "L" + pt(0.34, 0) +
+      "C" + pt(0.4, 0.15) + " " + pt(0.32, 1) + " " + pt(0.5, 1) +
+      "C" + pt(0.68, 1) + " " + pt(0.6, 0.15) + " " + pt(0.66, 0) +
+      "L" + x2.toFixed(1) + "," + y2.toFixed(1);
+  }
+
+  function piecePath(col, row, cols, rows, w, h, boardKey) {
+    var x = col * w / cols;
+    var y = row * h / rows;
+    var x2 = (col + 1) * w / cols;
+    var y2 = (row + 1) * h / rows;
+    var right = col === cols - 1 ? 0 : edgeSign(boardKey + ":v:" + col + ":" + row);
+    var left = col === 0 ? 0 : -edgeSign(boardKey + ":v:" + (col - 1) + ":" + row);
+    var bottom = row === rows - 1 ? 0 : edgeSign(boardKey + ":h:" + col + ":" + row);
+    var top = row === 0 ? 0 : -edgeSign(boardKey + ":h:" + col + ":" + (row - 1));
+    return "M" + x.toFixed(1) + "," + y.toFixed(1) +
+      tabEdge(x, y, x2, y, top) +
+      tabEdge(x2, y, x2, y2, right) +
+      tabEdge(x2, y2, x, y2, bottom) +
+      tabEdge(x, y2, x, y, left) + "Z";
+  }
+
+  function fivePiecePaths(w, h, boardKey) {
+    var x = w / 2;
+    var y1 = h * 0.36;
+    var y2 = h * 0.64;
+    var vTop = edgeSign(boardKey + ":5:vtop");
+    var vBot = edgeSign(boardKey + ":5:vbot");
+    var hLeft = edgeSign(boardKey + ":5:hleft");
+    var hRight = edgeSign(boardKey + ":5:hright");
+    var topLeft = "M0,0L" + x.toFixed(1) + ",0" +
+      tabEdge(x, 0, x, y1, -vTop) +
+      tabEdge(x, y1, 0, y1, -hLeft) +
+      "L0,0Z";
+    var topRight = "M" + x.toFixed(1) + ",0L" + w.toFixed(1) + ",0L" + w.toFixed(1) + "," + y1.toFixed(1) +
+      tabEdge(w, y1, x, y1, -hRight) +
+      tabEdge(x, y1, x, 0, vTop) + "Z";
+    var hLeft2 = edgeSign(boardKey + ":5:hleft2");
+    var hRight2 = edgeSign(boardKey + ":5:hright2");
+    var middle = "M0," + y1.toFixed(1) +
+      tabEdge(0, y1, x, y1, hLeft) +
+      tabEdge(x, y1, w, y1, hRight) +
+      "L" + w.toFixed(1) + "," + y2.toFixed(1) +
+      tabEdge(w, y2, x, y2, -hRight2) +
+      tabEdge(x, y2, 0, y2, -hLeft2) +
+      "Z";
+    var bottomLeft = "M0," + y2.toFixed(1) +
+      tabEdge(0, y2, x, y2, hLeft2) +
+      tabEdge(x, y2, x, h, -vBot) +
+      "L" + x.toFixed(1) + "," + h.toFixed(1) + "L0," + h.toFixed(1) + "Z";
+    var bottomRight = "M" + x.toFixed(1) + "," + y2.toFixed(1) +
+      tabEdge(x, y2, w, y2, hRight2) +
+      "L" + w.toFixed(1) + "," + h.toFixed(1) + "L" + x.toFixed(1) + "," + h.toFixed(1) +
+      tabEdge(x, h, x, y2, vBot) + "Z";
+    return [topLeft, topRight, middle, bottomLeft, bottomRight];
+  }
+
+  function jigsawSvg(picture, grid, state, boardKey) {
+    var w = 941;
+    var h = 1672;
+    var idBase = "jig-" + String(boardKey || "board").replace(/[^a-zA-Z0-9_-]/g, "");
+    var openMask = "";
+    var closedMask = "";
+    var outlines = "";
+    var i;
+    var five = grid.size === 5 ? fivePiecePaths(w, h, String(boardKey || "board")) : null;
+    for (i = 0; i < grid.size; i += 1) {
+      var col = i % grid.cols;
+      var row = Math.floor(i / grid.cols);
+      var d = five ? five[i] : piecePath(col, row, grid.cols, grid.rows, w, h, String(boardKey || "board"));
+      var path = '<path d="' + d + '"/>';
+      if (state.open[i]) openMask += path;
+      else closedMask += path;
+      outlines += '<path d="' + d + '" fill="none" stroke="#E5B94F" stroke-width="3.2" stroke-linejoin="round"/>';
+    }
+    return '<svg class="mosaic-cover jigsaw" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      "<defs>" +
+      '<mask id="' + idBase + '-open"><rect width="' + w + '" height="' + h + '" fill="black"/>' + openMask.replace(/<path /g, '<path fill="white" ') + "</mask>" +
+      '<mask id="' + idBase + '-closed"><rect width="' + w + '" height="' + h + '" fill="black"/>' + closedMask.replace(/<path /g, '<path fill="white" ') + "</mask>" +
+      "</defs>" +
+      '<image href="' + escapeAttr(picture.image) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid slice" mask="url(#' + idBase + '-open)"/>' +
+      '<image href="' + CONCEALED_PUZZLE + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid meet" mask="url(#' + idBase + '-closed)"/>' +
+      outlines +
+      '<rect x="8" y="8" width="' + (w - 16) + '" height="' + (h - 16) + '" fill="none" stroke="#E5B94F" stroke-width="5"/>' +
+      "</svg>";
   }
 
   function coverSvg(picture, grid, state) {
@@ -87,24 +208,78 @@
       "</g></svg>";
   }
 
-  function mosaic(size, openCount, key) {
-    var picture = art(size, key);
-    var grid = global.TURBO_RAILWAY_MOSAIC.layout(size);
-    if (!picture || !grid) return "";
-    var state = global.TURBO_RAILWAY_MOSAIC.revealedTiles(size, openCount, key);
+  function mosaicMarkup(picture, grid, state, size, key) {
     var tiles = "";
     var i;
     for (i = 0; i < grid.size; i += 1) {
       var hidden = !state.open[i];
       tiles += '<span class="mosaic-tile' + (hidden ? " is-hidden" : " is-open") + '" data-tile="' + i + '"></span>';
     }
-    return '<div class="mosaic" data-level="' + size + '" data-board="' + escapeAttr(key || size) + '" data-open="' + state.count + '" style="' +
-      frameVars(picture) + "--cols:" + grid.cols + ";--rows:" + grid.rows + '">' +
+    return '<div class="mosaic puzzle-frame" data-level="' + size + '" data-board="' + escapeAttr(key || size) + '" data-open="' + state.count + '" style="' +
+      "--scene-w:941;--scene-h:1672;--cols:" + grid.cols + ";--rows:" + grid.rows + '">' +
       '<img class="mosaic-scene" alt="' + escapeAttr(t("puzzleAlt")) + '" src="' + escapeAttr(picture.image) + '" width="' +
       (picture.imageWidth || 1600) + '" height="' + (picture.imageHeight || 900) + '">' +
       '<div class="mosaic-tiles">' + tiles + "</div>" +
-      coverSvg(picture, grid, state) +
+      jigsawSvg(picture, grid, state, key || size) +
       "</div>";
+  }
+
+  function mosaic(size, openCount, key) {
+    var picture = art(size, key);
+    var grid = global.TURBO_RAILWAY_MOSAIC.layout(size);
+    if (!picture || !grid) return "";
+    var state = global.TURBO_RAILWAY_MOSAIC.revealedTiles(size, openCount, key);
+    return mosaicMarkup(picture, grid, state, size, key);
+  }
+
+  function seasonalPicture(size) {
+    var active = global.TURBO_PUZZLE_ACTIVE || {};
+    var level = active.levels && active.levels[String(size)];
+    if (level && level.image) return level;
+    if (active.image) return active;
+    var config = global.TURBO_PUZZLE_CONFIG;
+    if (config && config.image) return config;
+    return null;
+  }
+
+  var CATEGORY_MOSAIC_KEY = "turbo.categoryMosaic.v1";
+
+  function categoryOrder(categoryId, size, key) {
+    var storeKey = categoryId + ":" + (key || size);
+    var data = { version: 1, orders: {} };
+    try {
+      var parsed = JSON.parse(localStorage.getItem(CATEGORY_MOSAIC_KEY) || "");
+      if (parsed && parsed.orders) data = parsed;
+    } catch (error) {}
+    data.orders = data.orders || {};
+    var saved = data.orders[storeKey];
+    if (saved && saved.length === size) return saved.slice();
+    var order = [];
+    var i;
+    for (i = 0; i < size; i += 1) order.push(i);
+    for (i = size - 1; i > 0; i -= 1) {
+      var swap = Math.floor(Math.random() * (i + 1));
+      var hold = order[i];
+      order[i] = order[swap];
+      order[swap] = hold;
+    }
+    data.orders[storeKey] = order;
+    try { localStorage.setItem(CATEGORY_MOSAIC_KEY, JSON.stringify(data)); } catch (error) {}
+    return order.slice();
+  }
+
+  function displayMosaic(categoryId, size, openCount, key) {
+    var picture = categoryArt(categoryId) || seasonalPicture(size);
+    var grid = global.TURBO_RAILWAY_MOSAIC && global.TURBO_RAILWAY_MOSAIC.layout(size);
+    if (!picture || !grid) return "";
+    var order = categoryOrder(categoryId, grid.size, key);
+    var n = openCount;
+    if (n < 0) n = 0;
+    if (n > order.length) n = order.length;
+    var state = { open: {}, count: n };
+    var i;
+    for (i = 0; i < n; i += 1) state.open[order[i]] = true;
+    return mosaicMarkup(picture, grid, state, size, categoryId + ":" + (key || size));
   }
 
   function revealStore() {
@@ -294,13 +469,14 @@
   function menuItems() {
     var en = global.TURBO_I18N.lang() === "en";
     return [
-      { id: "stations", icon: "🚉", label: en ? "Stations" : "駅コレクション", count: global.TURBO_COLLECTION.list("railway").length },
-      { id: "airports", icon: "✈️", label: en ? "Airports" : "空港コレクション", count: global.TURBO_COLLECTION.list("airport").length },
-      { id: "discoveries", icon: "🏞️", label: en ? "Discoveries" : "発見コレクション", count: global.TURBO_COLLECTION.list("scenic").length + global.TURBO_COLLECTION.list("cultural").length + global.TURBO_COLLECTION.list("sabah").length },
-      { id: "merchants", icon: "🏪", label: en ? "Merchants" : "お店コレクション", count: global.TURBO_COLLECTION.list("merchant").length },
-      { id: "characters", icon: "🐢", label: en ? "Characters" : "キャラクターコレクション", count: characterCount() },
-      { id: "puzzles", icon: "🧩", label: en ? "Puzzles" : "パズルコレクション", count: puzzleCount() },
-      { id: "creations", icon: "🎨", label: en ? "My Creations" : "マイ作品", count: creationCount() }
+      { id: "stations", icon: "🚃", label: en ? "My Railway Puzzles" : "マイ鉄道パズル", count: global.TURBO_COLLECTION.list("railway").length },
+      { id: "airports", icon: "✈️", label: en ? "My Airport Puzzles" : "マイ空港パズル", count: global.TURBO_COLLECTION.list("airport").length },
+      { id: "cultural", icon: "🏯", label: en ? "My Culture & History Puzzles" : "マイ文化・歴史パズル", count: global.TURBO_COLLECTION.list("cultural").length },
+      { id: "discoveries", icon: "🏞️", label: en ? "My Discovery Puzzles" : "マイ発見パズル", count: global.TURBO_COLLECTION.list("scenic").length + global.TURBO_COLLECTION.list("sabah").length },
+      { id: "merchants", icon: "🏪", label: en ? "Shop collection" : "店舗コレクション", count: global.TURBO_COLLECTION.list("merchant").length },
+      { id: "characters", icon: "🐢", label: en ? "Characters" : "キャラクター", count: characterCount() },
+      { id: "puzzles", icon: "🧩", label: en ? "My Railway Puzzles" : "マイ鉄道パズル", count: puzzleCount() },
+      { id: "creations", icon: "🎨", label: en ? "My Artwork" : "マイ作品", count: creationCount() }
     ];
   }
 
@@ -308,63 +484,127 @@
     return "<p class=\"collection-empty\">" + text + "</p>";
   }
 
+  function thumbRow(done, savedArt) {
+    return done.map(function (record) {
+      var size = record.size || record;
+      var key = record.key || size;
+      var picture = savedArt ? art(size, key) : seasonalPicture(size);
+      if (!picture || !picture.image) return "";
+      return '<button type="button" class="puzzle-thumb" data-zoom="' + escapeAttr(picture.image) + '">' +
+        '<img alt="' + escapeAttr(t("puzzleAlt")) + '" src="' + escapeAttr(picture.image) + '"></button>';
+    }).join("");
+  }
+
+  function railwayPuzzlePanel() {
+    var progress = global.TURBO_RAILWAY_PUZZLE.progress();
+    var stations = global.TURBO_COLLECTION.list("railway").length;
+    var done = global.TURBO_RAILWAY_PUZZLE.completedSizes(stations);
+    var picture = art(progress.needed, progress.key);
+    var completedHtml = done.map(function (record) {
+      return fullImage(record.size || record, record.key);
+    }).join("");
+    var thumbs = thumbRow(done, true);
+    return '<p class="collection-line">' + t("stampsCollected", { n: stations }) + "</p>" +
+      mosaic(progress.needed, progress.pieces, progress.key) +
+      '<p class="collection-line">' + t("railwayProgress", { pieces: progress.pieces, need: progress.needed, count: stations }) + "</p>" +
+      (picture && picture.temporary ? "<p class=\"collection-note\">" + t("placeholderNote") + "</p>" : "") +
+      (thumbs ? "<h2>" + t("completedHeading") + "</h2><div class=\"puzzle-thumbs\">" + thumbs + "</div>" : "") +
+      completedHtml +
+      '<p><button type="button" class="collection-history" data-show-visits="railway">' + t("viewStations") + "</button></p>";
+  }
+
+  function countPuzzlePanel(categoryId, headingKey) {
+    var puzzle = global.TURBO_CATEGORY_PUZZLE;
+    if (!puzzle || !global.TURBO_RAILWAY_MOSAIC) {
+      return "<p class=\"collection-note\">" + t(headingKey) + "</p>";
+    }
+    var progress = puzzle.progressFor(categoryId);
+    var count = progress.collected;
+    var done = puzzle.completedSizes(count);
+    var thumbs = thumbRow(done, false);
+    var board = displayMosaic(categoryId, progress.needed, progress.pieces, progress.key);
+    return (headingKey === "culturalHeading" ? "<h2>" + t(headingKey) + "</h2>" : "") +
+      '<p class="collection-line">' + t("stampsCollected", { n: count }) + "</p>" +
+      board +
+      '<p class="collection-line">' + t("railwayProgress", { pieces: progress.pieces, need: progress.needed, count: count }) + "</p>" +
+      (thumbs ? "<div class=\"puzzle-thumbs\">" + thumbs + "</div>" : "");
+  }
+
+  function visitBlock(id) {
+    if (id === "railway") return names("railway", "railwayEmpty");
+    if (id === "airport") return names("airport", "airportEmpty");
+    if (id === "cultural") return names("cultural", "culturalEmpty");
+    return names("scenic", "scenicEmpty") + "<h2>Sabah</h2>" + names("sabah", "scenicEmpty");
+  }
+
   function detailHtml(id) {
     var en = global.TURBO_I18N.lang() === "en";
-    if (id === "stations") {
-      return global.TURBO_COLLECTION.list("railway").length
-        ? names("railway")
-        : emptyLine(en ? "No stations yet. Check in on the map and they will appear here." : "駅はまだありません。地図でチェックインすると、ここに並びます。");
+    if (visitView && (id === "stations" || id === "airports" || id === "discoveries" || id === "cultural" || id === "puzzles")) {
+      return '<p><button type="button" class="collection-history" data-hide-visits>' + t("backToPuzzle") + "</button></p>" +
+        visitBlock(visitView);
     }
+    if (id === "stations" || id === "puzzles") return railwayPuzzlePanel();
     if (id === "airports") {
-      return global.TURBO_COLLECTION.list("airport").length
-        ? names("airport")
-        : emptyLine(en ? "No airports yet. Check in at an airport and it will appear here." : "空港はまだありません。空港でチェックインすると、ここに並びます。");
+      return countPuzzlePanel("airport", "myAirportPuzzles") +
+        '<p><button type="button" class="collection-history" data-show-visits="airport">' + t("viewAirports") + "</button></p>";
+    }
+    if (id === "cultural") {
+      return countPuzzlePanel("cultural", "myCulturePuzzles") +
+        '<p><button type="button" class="collection-history" data-show-visits="cultural">' + t("viewCultural") + "</button></p>";
     }
     if (id === "discoveries") {
-      var scenic = global.TURBO_COLLECTION.list("scenic");
-      var cultural = global.TURBO_COLLECTION.list("cultural");
-      var sabah = global.TURBO_COLLECTION.list("sabah");
-      if (!scenic.length && !cultural.length && !sabah.length) {
-        return emptyLine(en ? "No discoveries yet. Scenic and cultural places you check in will appear here." : "発見はまだありません。景勝地や文化・歴史の場所でチェックインすると、ここに並びます。");
-      }
-      return (scenic.length ? "<h2>" + t("scenicHeading") + "</h2>" + names("scenic") : "") +
-        (cultural.length ? "<h2>" + t("culturalHeading") + "</h2>" + names("cultural") : "") +
-        (sabah.length ? "<h2>Sabah</h2>" + names("sabah") : "");
+      return countPuzzlePanel("scenic", "myDiscoveryPuzzles") +
+        '<p><button type="button" class="collection-history" data-show-visits="discoveries">' + t("viewDiscoveries") + "</button></p>";
     }
     if (id === "merchants") {
-      return global.TURBO_COLLECTION.list("merchant").length
+      var stickerHost = "<div data-merchant-stickers></div>";
+      var places = global.TURBO_COLLECTION.list("merchant").length
         ? names("merchant")
-        : emptyLine(en ? "No shops yet. A shop check-in will appear here." : "お店はまだありません。お店でチェックインすると、ここに並びます。");
+        : emptyLine(en
+          ? "Let's collect shop friends! A shop's own sticker comes from its QR."
+          : "お店の仲間を集めよう！店のステッカーは、そのお店のQRから受け取ろう。") +
+          '<p><a class="collection-next" href="' + (en ? "/en/shops/" : "/shops/") + '">' +
+          (en ? "Find a shop!" : "お店を見に行こう！") + "</a></p>";
+      return places + stickerHost;
     }
     if (id === "characters") {
       return characterCount()
         ? "<div data-player-album></div>"
-        : emptyLine(en ? "No characters yet. Characters you collect will appear here." : "キャラクターはまだありません。仲間が集まると、ここに並びます。");
+        : emptyLine(en
+          ? "Let's meet some characters! Friends from your adventures will line up here."
+          : "仲間を集めよう！冒険で出会ったキャラクターが、ここに並びます。") +
+          '<p><a class="collection-next" href="' + (en ? "/map/index-en.html?map=turbo" : "/map/?map=turbo") + '">🗺️ ' +
+          (en ? "Let's go on an adventure!" : "冒険に出かける") + "</a></p>";
     }
-    if (id === "puzzles") {
-      var progress = global.TURBO_RAILWAY_PUZZLE.progress();
-      var stations = global.TURBO_COLLECTION.list("railway").length;
-      var done = global.TURBO_RAILWAY_PUZZLE.completedSizes(stations);
-      var picture = art(progress.needed, progress.key);
-      var completedHtml = done.map(function (record) {
-        return fullImage(record.size || record, record.key);
-      }).join("");
-      if (!progress.pieces && !completedHtml) {
-        return emptyLine(en ? "No puzzles yet. Station check-ins add pieces." : "パズルはまだありません。駅のチェックインでピースが増えます。");
-      }
-      return '<p class="collection-line">' + t("railwayProgress", { pieces: progress.pieces, need: progress.needed, count: stations }) + "</p>" +
-        mosaic(progress.needed, progress.pieces, progress.key) +
-        (picture && picture.temporary ? "<p class=\"collection-note\">" + t("placeholderNote") + "</p>" : "") +
-        (completedHtml ? "<h2>" + t("completedHeading") + "</h2>" + completedHtml : "");
-    }
+    return artworkGallery(en);
+  }
+
+  function artworkGallery(en) {
     var scene = readJson("tas.playScene.v1");
     var layers = scene && scene.scene && scene.scene.layers;
-    if (!layers || !layers.length) {
-      return emptyLine(en ? "No pictures yet. A picture you make in Create will appear here." : "作品はまだありません。つくるページで作った絵が、ここに残ります。");
+    var saved = layers && layers.length ? [scene.scene.name || (en ? "My picture" : "マイ作品")] : [];
+    var slots = Math.max(4, saved.length);
+    var frames = "";
+    var i;
+    for (i = 0; i < slots; i += 1) {
+      if (saved[i]) {
+        frames += '<div class="art-frame is-filled"><span>' + escapeAttr(saved[i]) + "</span></div>";
+      } else {
+        frames += '<div class="art-frame"></div>';
+      }
     }
-    var title = scene.scene.name || (en ? "My picture" : "マイ作品");
-    return "<p class=\"collection-line\">" + escapeAttr(title) + "</p>" +
-      "<p><a class=\"collection-create\" href=\"/create/\">" + (en ? "Open in Create" : "つくるページで開く") + "</a></p>";
+    var href = en ? "/create/index-en.html" : "/create/";
+    var lead = en
+      ? "Welcome to your very own little art gallery!"
+      : "ここは、あなただけの小さな美術館！";
+    var invite = en
+      ? "Let's create your first masterpiece with your favorite characters!"
+      : "お気に入りのキャラクターを使って、最初の作品をつくってみましょう！";
+    var button = en ? "🎨 Let's Create!" : "🎨 さっそくつくってみよう！";
+    return '<p class="art-subtitle">' + lead + "</p>" +
+      (saved.length ? "" : '<p class="art-invite">' + invite + "</p>") +
+      '<div class="art-gallery"><div class="art-grid">' + frames + "</div>" +
+      '<a class="art-create" href="' + href + '">' + button + "</a></div>";
   }
 
   function paint() {
@@ -377,12 +617,22 @@
       return;
     }
     var current = menuItems().filter(function (item) { return item.id === openCategory; })[0];
+    var heading = current.icon + " " + current.label;
+    if (openCategory === "stations" || openCategory === "puzzles") heading = t("myRailwayPuzzles");
+    if (openCategory === "airports") heading = t("myAirportPuzzles");
+    if (openCategory === "discoveries") heading = t("myDiscoveryPuzzles");
+    if (openCategory === "cultural") heading = t("myCulturePuzzles");
     body.innerHTML = "<button type=\"button\" class=\"collection-back\" data-collection-menu>" +
       (global.TURBO_I18N.lang() === "en" ? "← Back to My Collection" : "← マイコレクションに戻る") +
-      "</button><h2>" + current.icon + " " + current.label + "</h2>" + detailHtml(openCategory);
+      "</button><h2 class=\"collection-puzzle-title\">" + heading + "</h2>" + detailHtml(openCategory);
+    root.scrollTop = 0;
     var album = body.querySelector("[data-player-album]");
     if (album && global.TURBO_STICKER_ALBUM) {
       global.TURBO_STICKER_ALBUM.render(album, { source: "player", heading: "", collectedOnly: true });
+    }
+    var stickers = body.querySelector("[data-merchant-stickers]");
+    if (stickers && global.TURBO_STICKER_ALBUM) {
+      global.TURBO_STICKER_ALBUM.render(stickers, { source: "merchant", heading: global.TURBO_I18N.lang() === "en" ? "Shop stickers" : "お店のステッカー" });
     }
   }
 
@@ -452,12 +702,26 @@
       var menu = event.target.closest("[data-collection-menu]");
       if (menu && root.contains(menu)) {
         openCategory = "";
+        visitView = "";
+        paint();
+        return;
+      }
+      var showVisits = event.target.closest("[data-show-visits]");
+      if (showVisits && root.contains(showVisits)) {
+        visitView = showVisits.getAttribute("data-show-visits");
+        paint();
+        return;
+      }
+      var hideVisits = event.target.closest("[data-hide-visits]");
+      if (hideVisits && root.contains(hideVisits)) {
+        visitView = "";
         paint();
         return;
       }
       var category = event.target.closest("[data-open-category]");
       if (category && root.contains(category)) {
         openCategory = category.getAttribute("data-open-category");
+        visitView = "";
         paint();
         return;
       }

@@ -72,7 +72,7 @@
     return count ? total / count : 128;
   }
 
-  function brandCanvas(image) {
+  function brandCanvas(image, extra) {
     var canvas = document.createElement("canvas");
     canvas.width = image.naturalWidth || image.width;
     canvas.height = image.naturalHeight || image.height;
@@ -81,12 +81,14 @@
     var size = Math.round(Math.min(canvas.width, canvas.height) * settings.sizeRatio);
     size = Math.max(settings.minSize, Math.min(settings.maxSize, size));
     var margin = Math.round(Math.min(canvas.width, canvas.height) * settings.marginRatio);
+    var merchant = extra && extra.merchant ? String(extra.merchant) : "";
     context.font = "700 " + size + "px " + settings.fontFamily;
     var titleWidth = context.measureText(settings.title).width;
     context.font = "400 " + Math.round(size * 0.78) + "px " + settings.fontFamily;
     var siteWidth = context.measureText(settings.site).width;
-    var blockWidth = Math.ceil(Math.max(titleWidth, siteWidth) + size);
-    var blockHeight = Math.ceil(size * 2.15);
+    var merchantWidth = merchant ? context.measureText(merchant).width : 0;
+    var blockWidth = Math.ceil(Math.max(titleWidth, siteWidth, merchantWidth) + size);
+    var blockHeight = Math.ceil(size * (merchant ? 3.05 : 2.15));
     var x = canvas.width - margin - blockWidth;
     var y = canvas.height - margin - blockHeight;
     if (x < margin) x = margin;
@@ -110,7 +112,8 @@
     context.font = "700 " + size + "px " + settings.fontFamily;
     context.fillText(settings.title, x + blockWidth - size * 0.45, y + size * 0.28);
     context.font = "400 " + Math.round(size * 0.78) + "px " + settings.fontFamily;
-    context.fillText(settings.site, x + blockWidth - size * 0.45, y + size * 1.15);
+    if (merchant) context.fillText(merchant, x + blockWidth - size * 0.45, y + size * 1.15);
+    context.fillText(settings.site, x + blockWidth - size * 0.45, y + size * (merchant ? 2.05 : 1.15));
     return canvas;
   }
 
@@ -125,8 +128,10 @@
     });
   }
 
-  function brandedFile(source, filename) {
-    return loadImage(source).then(brandCanvas).then(function (canvas) {
+  function brandedFile(source, filename, extra) {
+    return loadImage(source).then(function (image) {
+      return brandCanvas(image, extra);
+    }).then(function (canvas) {
       return canvasFile(canvas, filename || "turbo-adventures.jpg");
     });
   }
@@ -196,8 +201,54 @@
     }
   }
 
-  function save(source, filename) {
-    return brandedFile(source, filename).then(function (file) {
+  function canSharePayload(payload) {
+    if (!navigator.share || !navigator.canShare) return false;
+    try { return navigator.canShare(payload); } catch (error) { return false; }
+  }
+
+  function inviteText(url) {
+    if (japanese()) {
+      return "🐢 新しいキャラクターをゲットしたよ！\n\nターボ・アドベンチャーズで日本全国を探検しよう！\n\n参加無料・登録不要・アプリ不要！\n\n" + url;
+    }
+    return "🐢 I got a new character!\n\nExplore Japan with Turbo Adventures!\n\nFree to play. No registration. No app!\n\n" + url;
+  }
+
+  function mapUrl() {
+    return japanese()
+      ? "https://johrenadventure.com/map/?map=turbo"
+      : "https://johrenadventure.com/map/index-en.html?map=turbo";
+  }
+
+  function fallback(file, message, alreadyShared) {
+    if (!alreadyShared) download(file);
+    var existing = document.getElementById("turbo-share-link");
+    if (existing) existing.remove();
+    var panel = document.createElement("section");
+    panel.id = "turbo-share-link";
+    panel.style.cssText = "position:fixed;inset:0;z-index:80;background:rgba(28,23,18,.72);display:grid;place-items:center;padding:16px;";
+    panel.innerHTML = '<div style="background:#fffaf4;color:#1c1712;max-width:24rem;padding:16px;border-radius:12px;display:grid;gap:12px;">' +
+      "<p>" + (japanese()
+        ? (alreadyShared
+          ? "画像はシェアしました。この端末は招待メッセージを同じ操作に含められないため、メッセージは別に送れます。"
+          : "この端末は、画像と招待メッセージを一度に送れません。画像は保存しました。メッセージは別に送れます。")
+        : (alreadyShared
+          ? "The picture was shared. This device cannot include the invitation in the same action, so you can send the message separately."
+          : "This device cannot send the picture and the invitation together. The picture was saved. You can send the message separately.")) + "</p>" +
+      '<button type="button" data-link>' + (japanese() ? "招待メッセージを送る" : "Send the invitation") + "</button>" +
+      '<button type="button" data-close>' + (japanese() ? "閉じる" : "Close") + "</button></div>";
+    panel.querySelector("[data-close]").addEventListener("click", function () { panel.remove(); });
+    panel.querySelector("[data-link]").addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ text: message, url: mapUrl() }).catch(function () { return null; });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message);
+    });
+    document.body.appendChild(panel);
+  }
+
+  function save(source, filename, extra) {
+    return brandedFile(source, filename, extra).then(function (file) {
       if (appleTouch() && canShareFile(file)) {
         return navigator.share({ files: [file] }).catch(function (error) {
           if (error && error.name === "AbortError") return null;
@@ -214,7 +265,34 @@
     });
   }
 
-  function share(source, filename) {
+  function invite(source, filename, extra) {
+    extra = extra || {};
+    var url = extra.url || mapUrl();
+    var message = extra.text || inviteText(url);
+    return brandedFile(source, filename, extra).then(function (file) {
+      var combined = { files: [file], text: message, url: url };
+      if (canSharePayload(combined)) {
+        return navigator.share(combined).catch(function (error) {
+          if (error && error.name === "AbortError") return null;
+          fallback(file, message);
+          return null;
+        });
+      }
+      if (canShareFile(file)) {
+        return navigator.share({ files: [file] }).then(function () {
+          fallback(file, message, true);
+        }).catch(function (error) {
+          if (error && error.name === "AbortError") return null;
+          fallback(file, message, false);
+          return null;
+        });
+      }
+      fallback(file, message);
+      return null;
+    });
+  }
+
+  function share(source, filename, extra) {
     var message = "";
     if (global.TURBO_I18N && global.TURBO_I18N.t) message = global.TURBO_I18N.t("shareMessage");
     if (!message) {
@@ -222,7 +300,7 @@
         ? "ターボアドベンチャーズで絵を作りました！🐢\nhttps://johrenadventure.com"
         : "I made a picture in Turbo Adventures! 🐢\nhttps://johrenadventure.com";
     }
-    return brandedFile(source, filename).then(function (file) {
+    return brandedFile(source, filename, extra).then(function (file) {
       if (canShareFile(file)) {
         return navigator.share({ files: [file], text: message }).catch(function (error) {
           if (error && error.name === "AbortError") return null;
@@ -242,6 +320,8 @@
     configure: configure,
     brandCanvas: brandCanvas,
     save: save,
-    share: share
+    share: share,
+    invite: invite,
+    mapUrl: mapUrl
   };
 })(window);

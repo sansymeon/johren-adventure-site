@@ -23,6 +23,16 @@ body {
   background: #123e3a;
   box-shadow: 0 10px 28px rgba(23, 48, 67, 0.12);
 }
+@media (min-width: 900px) {
+  .cast-group img {
+    width: auto;
+    max-width: min(100%, 420px);
+    max-height: calc(100dvh - 9rem);
+    height: auto;
+    object-fit: contain;
+    margin-inline: auto;
+  }
+}
 .cast-group h2 { margin: 12px 0 6px; font-size: 1.35rem; }
 .cast-group p { margin: 0; }
 .cast-go {

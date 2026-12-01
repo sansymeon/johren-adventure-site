@@ -33,8 +33,8 @@ Export is 100 × 148 mm (portrait) or 148 × 100 mm (landscape) at 300 dpi. PNG,
 | Status | Public destination |
 | --- | --- |
 | unassigned | `/shops/` merchant introduction |
-| distributed | `/shops/` merchant introduction |
-| assigned | the path or https URL saved on that record |
+| distributed | `/shops/` merchant introduction. A recruitment postcard uses this. |
+| assigned | the path or https URL saved on that record. A customer reward code opens that merchant’s reward page. |
 | inactive | `/q/inactive.html` |
 
 An assigned record must have a destination. A site path starts with `/`. Any other destination must be `https://`.

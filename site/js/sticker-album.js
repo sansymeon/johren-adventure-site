@@ -1,6 +1,7 @@
 (function (global) {
   "use strict";
   var DEMO_KEY = "turbo.demoMerchantRewards.v1";
+  var SHOW_KEY = "turbo.merchantRewardShow.v1";
   var cataloguePromise = null;
   var shownList = [];
   var finaleList = [];
@@ -45,6 +46,17 @@
         name: visit.name || {},
         shop: visit.shop || null
       };
+    });
+    return owned;
+  }
+  function presentationOwned() {
+    var data;
+    try { data = JSON.parse(localStorage.getItem(SHOW_KEY) || ""); } catch (error) { data = null; }
+    var items = data && data.items ? data.items : [];
+    var owned = {};
+    items.forEach(function (item) {
+      if (!item || !item.id || !item.file || owned[item.id]) return;
+      owned[item.id] = { id: item.id, file: item.file, name: { ja: item.ja || "", en: item.en || "" }, shop: null };
     });
     return owned;
   }
@@ -94,8 +106,10 @@
       (portrait ? "<img alt=\"\" src=\"" + esc(portrait) + "\" loading=\"lazy\">" : "<span class=\"mystery\">?</span>") +
       "</span><span class=\"no\">No. " + esc(item.number) + "</span>" +
       "<span class=\"who\">" + esc(got ? name : "") + "</span>" +
-      (fresh ? "<span class=\"fresh\">" + text.fresh + "</span>" : "");
-    if (got) button.onclick = function () { theatre(item, pageCast, owned, "solo"); };
+      (fresh ? "<span class=\"fresh\">" + text.fresh + "</span>" : "") +
+      (got && got.qty > 1 ? "<span class=\"fresh\">× " + got.qty + "</span>" : "");
+    if (got && item.kind === "collectible") button.onclick = function () { peek(item, got); };
+    else if (got) button.onclick = function () { theatre(item, pageCast, owned, "solo"); };
     return button;
   }
   function shuffle(list) {
@@ -288,7 +302,7 @@
     var text = words();
     var count = Object.keys(owned).length;
     host.classList.add("sticker-album");
-    if (options.source === "demo" && !Object.keys(owned).length) {
+    if ((options.source === "demo" || options.source === "merchant" || options.source === "preview" || options.source === "presentation") && !Object.keys(owned).length) {
       host.innerHTML = "";
       return;
     }
@@ -307,7 +321,7 @@
       count + " / " + (options.total || list.length) + "</p><div class=\"progress\" aria-hidden=\"true\"><i style=\"width:" +
       Math.round(count / Math.max(options.total || list.length, 1) * 100) + "%\"></i></div>" +
       (options.total ? "" : "<p class=\"act-label\">" + esc(pageLabel) + "</p>") +
-      (count && options.source !== "show" ? "<p><button type=\"button\" class=\"finale-open\">" + text.finale + "</button></p>" : "") +
+      (count && options.source !== "show" && options.source !== "merchant" && options.source !== "presentation" ? "<p><button type=\"button\" class=\"finale-open\">" + text.finale + "</button></p>" : "") +
       "<div class=\"sticker-grid\"></div>" +
       (pages > 1 ? "<p class=\"act-pager\"><button type=\"button\" data-prev" + (page === 0 ? " disabled" : "") + ">" + text.prev + "</button><span>" + (page + 1) + " / " + pages + "</span><button type=\"button\" data-next" + (page === pages - 1 ? " disabled" : "") + ">" + text.next + "</button></p>" : "");
     var grid = host.querySelector(".sticker-grid");
@@ -357,12 +371,91 @@
       return copy;
     });
   }
+  function peek(item, owned) {
+    var layer = document.createElement("section");
+    layer.id = "sticker-detail";
+    var existing = document.getElementById("sticker-detail");
+    if (existing) existing.remove();
+    var name = owned.name[lang()] || owned.name.ja || item[lang()] || "";
+    var shop = owned.shop ? (owned.shop[lang()] || owned.shop.ja || "") : "";
+    var ja = lang() === "ja";
+    layer.innerHTML = "<div class=\"sticker-album-sheet\"><p><button type=\"button\" class=\"sticker-close\">" +
+      words().close + "</button></p><img alt=\"\" src=\"" + esc(owned.file || item.file) + "\"><p>" + esc(name) + "</p>" +
+      "<p class=\"theatre-actions\"><button type=\"button\" data-save>" + (ja ? "画像を保存" : "Save Image") + "</button> " +
+      "<button type=\"button\" data-share>" + (ja ? "画像をシェア" : "Share Image") + "</button> " +
+      "<button type=\"button\" data-invite>" + (ja ? "友達を冒険に誘う" : "Invite a Friend") + "</button></p></div>";
+    layer.querySelector(".sticker-close").onclick = function () { layer.remove(); };
+    var file = owned.file || item.file;
+    var brand = { merchant: shop };
+    function withShare(run) {
+      loadShare().then(function (tool) { if (tool) run(tool); });
+    }
+    layer.querySelector("[data-save]").onclick = function () {
+      withShare(function (tool) { tool.save(file, "turbo-character.jpg", brand); });
+    };
+    layer.querySelector("[data-share]").onclick = function () {
+      withShare(function (tool) { tool.share(file, "turbo-character.jpg", brand); });
+    };
+    layer.querySelector("[data-invite]").onclick = function () {
+      withShare(function (tool) { tool.invite(file, "turbo-character.jpg", brand); });
+    };
+    document.body.appendChild(layer);
+  }
+  function merchantBook() {
+    return fetch("/data/merchants/merchants.json", { cache: "no-store" }).then(function (response) {
+      return response.json();
+    });
+  }
   function render(host, options) {
     options = options || {};
     ensureStyle();
-    var book = options.source === "show" || options.source === "player" ? registry() : catalogue();
+    var book = options.source === "merchant" || options.source === "preview" ? merchantBook()
+      : options.source === "show" || options.source === "player" ? registry() : catalogue();
     return book.then(function (data) {
       var list = data.characters || [];
+      if (options.source === "presentation") {
+        var shown = presentationOwned();
+        list = Object.keys(shown).map(function (id) {
+          var item = shown[id];
+          return { id: id, number: id, file: item.file, ja: item.name.ja, en: item.name.en, kind: "collectible" };
+        });
+      }
+      if (options.source === "merchant" || options.source === "preview") {
+        var qty = global.TURBO_MERCHANT_REWARDS ? global.TURBO_MERCHANT_REWARDS.quantities(options.source === "preview" ? "preview" : "player") : {};
+        list = [];
+        Object.keys(data.merchants || {}).forEach(function (key) {
+          var shop = data.merchants[key];
+          if (!shop || shop.demo) return;
+          (shop.editions || []).forEach(function (edition) {
+            if (!qty[edition.id]) return;
+            list.push({
+              id: edition.id,
+              number: edition.id,
+              file: edition.file || "",
+              ja: ((edition.title && edition.title.ja) || edition.id) + (edition.edition && edition.edition.ja ? " · " + edition.edition.ja : ""),
+              en: ((edition.title && edition.title.en) || edition.id) + (edition.edition && edition.edition.en ? " · " + edition.edition.en : ""),
+              kind: "collectible",
+              qty: qty[edition.id]
+            });
+          });
+          (data.characters || []).forEach(function (character) {
+            var cid = "CC-" + character.id;
+            if (!qty[cid]) return;
+            list.push({ id: cid, number: cid, file: character.file, ja: character.ja, en: character.en, kind: "collectible", qty: qty[cid] });
+          });
+          if (shop.rewardId && qty[shop.rewardId]) {
+            list.push({
+              id: shop.rewardId,
+              number: shop.rewardId,
+              file: shop.sticker || "",
+              ja: (shop.name && shop.name.ja) || shop.rewardId,
+              en: (shop.name && shop.name.en) || shop.rewardId,
+              kind: "collectible",
+              qty: qty[shop.rewardId]
+            });
+          }
+        });
+      }
       if (options.source === "player") {
         var ids = inventoryIds();
         options.total = list.length;
@@ -380,7 +473,12 @@
       }
       var owned = options.source === "sample" ? sampleOwned(list.slice(0, 8))
         : options.source === "show" || options.source === "player" ? showOwned(list)
-        : options.source === "demo" ? demoOwned() : {};
+        : options.source === "demo" ? demoOwned()
+        : options.source === "merchant" || options.source === "preview" ? sampleOwned(list)
+        : options.source === "presentation" ? presentationOwned() : {};
+      if (options.source === "merchant" || options.source === "preview") {
+        list.forEach(function (item) { if (owned[item.id]) owned[item.id].qty = item.qty; });
+      }
       paint(host, list, owned, options);
       return { list: list, owned: owned };
     });

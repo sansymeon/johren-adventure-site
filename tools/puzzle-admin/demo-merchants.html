@@ -3,90 +3,260 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merchants</title>
+<title>Merchant rewards</title>
 <style>
   body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #f6f3ec; color: #173043; }
-  main { max-width: 800px; margin: 0 auto; padding: 16px; }
-  article { background: #fff; border-radius: 12px; padding: 12px; margin: 12px 0; }
+  main { max-width: 880px; margin: 0 auto; padding: 16px; }
+  article, .overview { background: #fff; border-radius: 12px; padding: 12px; margin: 12px 0; }
+  details { margin: 8px 0; }
   label { display: block; margin: 8px 0; }
-  input, select { width: 100%; font: inherit; padding: 8px; }
+  input, select, textarea { width: 100%; font: inherit; padding: 8px; box-sizing: border-box; }
   button, a.btn { display: inline-block; margin: 6px 6px 0 0; padding: 8px 12px; border-radius: 8px; background: #0e7884; color: #fff; text-decoration: none; border: 0; font: inherit; }
-  img { width: 160px; height: auto; }
+  img { width: 140px; height: auto; background: #f6f3ec; }
+  .warn { color: #8a3b12; }
+  .pool label { display: inline-flex; gap: 6px; align-items: center; width: auto; margin-right: 12px; }
+  .pool input { width: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 6px; border-bottom: 1px solid #e4ddd0; vertical-align: top; }
 </style>
 </head>
 <body>
 <main>
-<p><a href="/">← Admin home</a></p>
-<h1>Merchants</h1>
-<p>A new shop receives the next TS number. That number and its URL stay fixed. Demo shops also keep /shops/demo-a/, demo-b and demo-c.</p>
-<p><button type="button" id="create">New merchant</button></p>
+<p><a href="/">← Admin home</a> · <a href="/merchant">Map places</a> · <a href="/postcards/registry">QR registry</a></p>
+<h1>Merchant rewards</h1>
+<p>Permanent shop numbers, Turbo Spot ids, and customer QR codes stay fixed. Monthly editions get their own collectible ids. Dates use Japan time. This page does not publish the site.</p>
+<section class="overview">
+<h2>This month and next</h2>
+<div id="overview"></div>
+</section>
+<p><button type="button" id="create">New merchant</button>
+<a class="btn" href="http://127.0.0.1:8765/shops/reward-demo/">Open the merchant demonstration</a></p>
+<p>The demonstration reset is on that page. It clears only the demonstration record in the browser you are using.</p>
 <div id="list"></div>
+<p id="error" class="warn"></p>
 </main>
 <script>
+var catalogue = [];
+function tokyoDay(date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+}
+function nextMonth(day) {
+  var parts = day.split("-").map(Number);
+  var month = parts[1] === 12 ? 1 : parts[1] + 1;
+  var year = parts[1] === 12 ? parts[0] + 1 : parts[0];
+  return year + "-" + String(month).padStart(2, "0");
+}
+function inWindow(edition, day) {
+  var start = edition.start || (edition.month ? edition.month + "-01" : "");
+  var end = edition.end || "";
+  if (edition.status === "draft" || edition.status === "archived") return false;
+  if (start && day < start) return false;
+  if (end && day > end) return false;
+  return edition.status === "active" || edition.status === "scheduled";
+}
 async function api(url, options) {
   var response = await fetch(url, options);
   var body = await response.json();
   if (response.status === 401) location.href = "/";
+  if (!response.ok) throw new Error(body.error || "The admin could not save that");
   return body;
 }
-function field(label, value, key, mid) {
-  return "<label>" + label + "<input data-m=\"" + mid + "\" data-k=\"" + key + "\" value=\"" + String(value || "").replace(/"/g, "&quot;") + "\"></label>";
+function esc(value) {
+  return String(value || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]; });
+}
+function field(label, value, key, mid, type) {
+  return "<label>" + label + "<input data-m=\"" + mid + "\" data-k=\"" + key + "\" type=\"" + (type || "text") + "\" value=\"" + esc(value) + "\"></label>";
+}
+function gaps(shop, day) {
+  var notes = [];
+  if (!shop.demo) {
+    if (!shop.placeId) notes.push("no Turbo Spot");
+    if (!(shop.qrs || []).some(function (code) { return (shop.qrRoles || {})[code] !== "recruitment"; })) notes.push("no customer QR");
+    var coming = nextMonth(day);
+    var ready = (shop.editions || []).some(function (edition) { return edition.month === coming && edition.status !== "archived" && (edition.file || edition.character); });
+    if (shop.plan !== "free" && !ready) notes.push("nothing prepared for " + coming);
+    (shop.editions || []).forEach(function (edition) {
+      if (edition.status !== "archived" && !edition.file && !edition.character) notes.push(edition.id + " has no artwork");
+    });
+  }
+  return notes;
+}
+function overview(data) {
+  var day = tokyoDay(new Date());
+  var rows = Object.keys(data.merchants).map(function (mid) {
+    var shop = data.merchants[mid];
+    var active = (shop.editions || []).filter(function (edition) { return inWindow(edition, day); });
+    var upcoming = (shop.editions || []).filter(function (edition) { return edition.status === "scheduled" && edition.start && edition.start > day; });
+    var missing = gaps(shop, day);
+    return "<tr><td>" + esc(shop.name.en) + (shop.demo ? " · 見本 / DEMO" : "") + "<br>" + shop.id + "</td><td>" + esc(shop.plan) + (shop.enabled ? "" : " · paused") + "</td><td>" + (active.map(function (edition) { return edition.id; }).join(", ") || "—") + "</td><td>" + (upcoming.map(function (edition) { return edition.month + " " + edition.id; }).join(", ") || "—") + "</td><td class=\"warn\">" + (missing.join("; ") || "Ready") + "</td></tr>";
+  }).join("");
+  document.getElementById("overview").innerHTML = "<p>Today in Japan: " + day + ". Next month to prepare: " + nextMonth(day) + ".</p><table><tr><th>Merchant</th><th>Tier</th><th>Available now</th><th>Upcoming</th><th>Needs attention</th></tr>" + rows + "</table>";
+}
+function editionOptions(shop) {
+  return "<option value=\"\">New edition</option>" + (shop.editions || []).map(function (edition) {
+    return "<option value=\"" + edition.id + "\">" + edition.id + " · " + esc(edition.month) + " · " + esc(edition.edition && edition.edition.en) + "</option>";
+  }).join("");
 }
 function paint(data) {
+  catalogue = data.characters || [];
+  overview(data);
   var box = document.getElementById("list");
+  var open = {};
+  box.querySelectorAll("details[open]").forEach(function (node) { open[node.id] = true; });
   box.innerHTML = "";
   Object.keys(data.merchants).forEach(function (mid) {
     var shop = data.merchants[mid];
     var page = shop.demo && shop.alias ? "/shops/" + shop.alias + "/" : "/shops/" + shop.id + "/";
     var plans = ["free", "standard", "premium"].map(function (plan) {
-      return "<option value=\"" + plan + "\"" + (shop.plan === plan ? " selected" : "") + ">" + plan + "</option>";
+      var label = { free: "Free — 無料掲載", standard: "Standard — スタンダード", premium: "Premium — プレミアム" }[plan];
+      return "<option value=\"" + plan + "\"" + (shop.plan === plan ? " selected" : "") + ">" + label + "</option>";
     }).join("");
-    var characters = "<option value=\"\">Chosen at the visit for a free shop</option>" + data.characters.map(function (item) {
-      return "<option value=\"" + item.id + "\"" + (shop.character === item.id ? " selected" : "") + ">" + item.en + "</option>";
+    var pool = {};
+    (shop.pool || []).forEach(function (id) { pool[id] = true; });
+    var checks = catalogue.map(function (item) {
+      return "<label><input data-m=\"" + mid + "\" data-pool=\"" + item.id + "\" type=\"checkbox\"" + (pool[item.id] ? " checked" : "") + ">" + esc(item.en) + "</label>";
     }).join("");
-    var puzzles = data.puzzles.map(function (file) {
-      return "<option value=\"" + file + "\"" + (shop.puzzle === file ? " selected" : "") + ">" + file.split("/").pop() + "</option>";
+    var codes = (shop.qrs || []).map(function (code) {
+      var role = (shop.qrRoles || {})[code] || "reward";
+      return "<p>" + code + " · " + (role === "recruitment" ? "recruitment postcard" : "customer reward") + "<br><img alt=\"\" src=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + code + "\"><br><a class=\"btn\" href=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + code + "\" target=\"_blank\">Print " + code + "</a></p>";
     }).join("");
     var card = document.createElement("article");
-    card.innerHTML = "<h2>" + shop.name.en + "</h2><p>" + shop.id + " · " + page + "</p><p>QR " + (shop.qrs || []).join(", ") + "</p>" +
-      (shop.qrs && shop.qrs.length ? "<img alt=\"\" src=\"/api/demo-merchants/qr.png?m=" + mid + "\">" : "") +
-      "<p><a class=\"btn\" href=\"http://127.0.0.1:8765" + page + "\">Preview customer page</a> " +
-      "<button type=\"button\" data-qr=\"" + mid + "\">Add a QR code</button></p>" +
-      "<label>Plan <select data-m=\"" + mid + "\" data-k=\"plan\">" + plans + "</select></label>" +
-      field("Japanese name", shop.name.ja, "ja", mid) +
-      field("English name", shop.name.en, "en", mid) +
-      field("Photograph", shop.photo, "photo", mid) +
-      "<label>Reward character <select data-m=\"" + mid + "\" data-k=\"character\">" + characters + "</select></label>" +
-      "<label>Sponsored puzzle <select data-m=\"" + mid + "\" data-k=\"puzzle\">" + puzzles + "</select></label>" +
-      field("Calendar image", shop.calendar, "calendar", mid) +
-      field("Website", shop.website, "website", mid) +
-      "<label><input data-m=\"" + mid + "\" data-k=\"enabled\" type=\"checkbox\"" + (shop.enabled ? " checked" : "") + "> Enabled</label>" +
-      "<button type=\"button\" data-save=\"" + mid + "\">Save</button>";
+    card.innerHTML = "<h2>" + esc(shop.name.en) + "</h2><p>" + (shop.demo ? "見本 / DEMO" : "Real merchant") + " · " + shop.id + (shop.rewardId ? " · legacy " + shop.rewardId : "") + "</p>" +
+      "<details id=\"biz-" + mid + "\"" + (open["biz-" + mid] ? " open" : "") + "><summary>Business</summary>" +
+      field("Japanese name", shop.name.ja, "ja", mid) + field("English name", shop.name.en, "en", mid) +
+      field("Welcome Japanese", shop.welcome && shop.welcome.ja, "welcomeJa", mid) + field("Welcome English", shop.welcome && shop.welcome.en, "welcomeEn", mid) +
+      field("About Japanese", shop.about && shop.about.ja, "aboutJa", mid) + field("About English", shop.about && shop.about.en, "aboutEn", mid) +
+      field("Address Japanese", shop.address && shop.address.ja, "addressJa", mid) + field("Address English", shop.address && shop.address.en, "addressEn", mid) +
+      field("Hours Japanese", shop.hours && shop.hours.ja, "hoursJa", mid) + field("Hours English", shop.hours && shop.hours.en, "hoursEn", mid) +
+      "<p><img alt=\"\" src=\"" + esc(shop.photo) + "\"></p><label>Shop photograph <input data-upload=\"" + mid + "\" data-kind=\"photo\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label></details>" +
+      "<details id=\"plan-" + mid + "\"" + (open["plan-" + mid] ? " open" : "") + "><summary>Subscription and Turbo Spot</summary>" +
+      "<label>Tier <select data-m=\"" + mid + "\" data-k=\"plan\">" + plans + "</select></label>" +
+      "<label><input data-m=\"" + mid + "\" data-k=\"enabled\" type=\"checkbox\"" + (shop.enabled ? " checked" : "") + "> Accepting guests</label>" +
+      (shop.demo ? "" : field("Turbo Spot place id", shop.placeId, "placeId", mid)) +
+      "<button type=\"button\" data-save=\"" + mid + "\">Save merchant</button></details>" +
+      "<details id=\"qr-" + mid + "\"" + (open["qr-" + mid] ? " open" : "") + "><summary>Customer reward QR</summary>" + codes +
+      "<button type=\"button\" data-qr=\"" + mid + "\" data-purpose=\"reward\">New customer reward QR</button> <button type=\"button\" data-qr=\"" + mid + "\" data-purpose=\"recruitment\">New recruitment postcard</button></details>" +
+      (shop.demo ? "" : "<details id=\"col-" + mid + "\"" + (open["col-" + mid] ? " open" : "") + "><summary>Collectibles</summary>" +
+      "<label>Reward mode <select data-m=\"" + mid + "\" data-k=\"rewardMode\"><option value=\"single\"" + (shop.rewardMode !== "pool" ? " selected" : "") + ">Single collectible</option><option value=\"pool\"" + (shop.rewardMode === "pool" ? " selected" : "") + ">Random pool</option></select></label>" +
+      field("Draws per Tokyo day", shop.drawsPerPeriod || 1, "drawsPerPeriod", mid, "number") +
+      "<p>Catalogue pool for a standard shop. A free shop uses the whole catalogue.</p><div class=\"pool\">" + checks + "</div>" +
+      "<p>Optional single sticker used when this shop has no monthly editions.</p><label>Upload sticker <input data-upload=\"" + mid + "\" data-kind=\"sticker\" type=\"file\" accept=\"image/png,image/webp\"></label>" +
+      (shop.sticker ? "<img alt=\"\" src=\"" + esc(shop.sticker) + "\">" : "") +
+      "<button type=\"button\" data-save=\"" + mid + "\">Save collectible settings</button></details>" +
+      "<details id=\"ed-" + mid + "\"" + (open["ed-" + mid] ? " open" : "") + "><summary>Monthly editions</summary>" +
+      "<label>Edit <select data-pick=\"" + mid + "\">" + editionOptions(shop) + "</select></label>" +
+      field("Collectible id", "", "editionId", mid) + field("Title Japanese", "", "titleJa", mid) + field("Title English", "", "titleEn", mid) +
+      field("Edition Japanese", "", "editionJa", mid) + field("Edition English", "", "editionEn", mid) +
+      field("Month", "", "month", mid) + field("Start", "", "start", mid) + field("End", "", "end", mid) +
+      "<label>Status <select data-m=\"" + mid + "\" data-k=\"editionStatus\"><option>draft</option><option>scheduled</option><option>active</option><option>archived</option></select></label>" +
+      field("Sticker path", "", "file", mid) + field("Wallpaper path", "", "wallpaper", mid) + field("Calendar path", "", "calendar", mid) + field("Puzzle path", "", "puzzleFile", mid) + field("Music path", "", "music", mid) +
+      "<label>Upload sticker <input data-upload=\"" + mid + "\" data-kind=\"file\" type=\"file\" accept=\"image/png,image/webp\"></label>" +
+      "<label>Upload wallpaper <input data-upload=\"" + mid + "\" data-kind=\"wallpaper\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
+      "<label>Upload calendar <input data-upload=\"" + mid + "\" data-kind=\"calendar\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
+      "<label>Upload puzzle <input data-upload=\"" + mid + "\" data-kind=\"puzzle\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
+      "<label>Upload music <input data-upload=\"" + mid + "\" data-kind=\"music\" type=\"file\" accept=\"audio/mpeg,audio/ogg\"></label>" +
+      "<button type=\"button\" data-edition=\"" + mid + "\">Save edition</button>" +
+      (shop.editions || []).map(function (edition) {
+        return "<p><strong>" + edition.id + "</strong> " + esc(edition.month) + " " + esc(edition.status) + " " + esc(edition.edition && edition.edition.en) +
+          (edition.file ? "<br><img alt=\"\" src=\"" + esc(edition.file) + "\">" : "") + "</p>";
+      }).join("") + "</details>" +
+      "<details id=\"try-" + mid + "\"" + (open["try-" + mid] ? " open" : "") + "><summary>Preview and testing</summary>" +
+      "<p><a class=\"btn\" href=\"http://127.0.0.1:8765" + page + "\">Public page</a></p>" +
+      (shop.demo ? "" : "<label>Simulate a Tokyo date <input data-asof=\"" + mid + "\" type=\"date\"></label><button type=\"button\" data-simulate=\"" + mid + "\">Open that date in preview</button>" +
+      (shop.editions || []).filter(function (edition) { return edition.status !== "draft"; }).map(function (edition) {
+        return "<p><a class=\"btn\" href=\"http://127.0.0.1:8765/shops/" + shop.id + "/?preview=" + edition.id + "\">Preview " + edition.id + "</a></p>";
+      }).join("")) +
+      "</details>");
     box.appendChild(card);
   });
-  box.querySelectorAll("[data-save]").forEach(function (button) {
-    button.onclick = function () { save(button.getAttribute("data-save")); };
+  bind(data);
+}
+function valueMap(mid) {
+  var value = {};
+  document.querySelectorAll("[data-m=\"" + mid + "\"]").forEach(function (input) {
+    value[input.getAttribute("data-k")] = input.type === "checkbox" ? input.checked : input.value;
   });
-  box.querySelectorAll("[data-qr]").forEach(function (button) {
+  return value;
+}
+function bind(data) {
+  document.querySelectorAll("[data-save]").forEach(function (button) {
+    button.onclick = async function () { await run(function () { return save(button.getAttribute("data-save")); }); };
+  });
+  document.querySelectorAll("[data-qr]").forEach(function (button) {
     button.onclick = async function () {
-      paint(await api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "add-qr", id: button.getAttribute("data-qr") }) }));
+      await run(function () {
+        return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "add-qr", id: button.getAttribute("data-qr"), purpose: button.getAttribute("data-purpose") }) });
+      });
+    };
+  });
+  document.querySelectorAll("[data-edition]").forEach(function (button) {
+    button.onclick = async function () {
+      var mid = button.getAttribute("data-edition");
+      var value = valueMap(mid);
+      await run(function () {
+        return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save-edition", id: mid, edition: {
+          id: value.editionId, title: { ja: value.titleJa, en: value.titleEn }, edition: { ja: value.editionJa, en: value.editionEn },
+          month: value.month, start: value.start, end: value.end, status: value.editionStatus,
+          file: value.file, wallpaper: value.wallpaper, calendar: value.calendar, puzzle: value.puzzleFile, music: value.music
+        } }) });
+      });
+    };
+  });
+  document.querySelectorAll("[data-pick]").forEach(function (select) {
+    select.onchange = function () {
+      var mid = select.getAttribute("data-pick");
+      var shop = data.merchants[mid];
+      var edition = (shop.editions || []).filter(function (item) { return item.id === select.value; })[0] || {};
+      var map = { editionId: edition.id, titleJa: edition.title && edition.title.ja, titleEn: edition.title && edition.title.en, editionJa: edition.edition && edition.edition.ja, editionEn: edition.edition && edition.edition.en, month: edition.month, start: edition.start, end: edition.end, editionStatus: edition.status || "draft", file: edition.file, wallpaper: edition.wallpaper, calendar: edition.calendar, puzzleFile: edition.puzzle, music: edition.music };
+      document.querySelectorAll("[data-m=\"" + mid + "\"]").forEach(function (input) {
+        var key = input.getAttribute("data-k");
+        if (map[key] != null) input.value = map[key];
+      });
+    };
+  });
+  document.querySelectorAll("[data-upload]").forEach(function (input) {
+    input.onchange = async function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var body = new FormData();
+      body.append("id", input.getAttribute("data-upload"));
+      body.append("kind", input.getAttribute("data-kind"));
+      body.append("edition", (valueMap(input.getAttribute("data-upload")).editionId) || "");
+      body.append("file", file);
+      await run(function () { return api("/api/demo-merchants/media", { method: "POST", body: body }); });
+    };
+  });
+  document.querySelectorAll("[data-simulate]").forEach(function (button) {
+    button.onclick = function () {
+      var mid = button.getAttribute("data-simulate");
+      var day = document.querySelector("[data-asof=\"" + mid + "\"]").value;
+      if (!day) return;
+      window.open("http://127.0.0.1:8765/shops/" + mid + "/?asof=" + day, "_blank");
     };
   });
 }
 async function save(mid) {
-  var body = { action: "save", id: mid, name: {}, enabled: false };
-  document.querySelectorAll("[data-m=\"" + mid + "\"]").forEach(function (input) {
-    var key = input.getAttribute("data-k");
-    if (key === "ja" || key === "en") body.name[key] = input.value;
-    else if (key === "enabled") body.enabled = input.checked;
-    else body[key] = input.value;
+  var value = valueMap(mid);
+  var pool = [];
+  document.querySelectorAll("[data-m=\"" + mid + "\"][data-pool]").forEach(function (input) {
+    if (input.checked) pool.push(input.getAttribute("data-pool"));
   });
-  paint(await api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+  return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+    action: "save", id: mid, enabled: !!value.enabled, plan: value.plan, rewardMode: value.rewardMode, drawsPerPeriod: value.drawsPerPeriod, placeId: value.placeId, pool: pool,
+    name: { ja: value.ja, en: value.en },
+    welcome: { ja: value.welcomeJa, en: value.welcomeEn },
+    about: { ja: value.aboutJa, en: value.aboutEn },
+    address: { ja: value.addressJa, en: value.addressEn },
+    hours: { ja: value.hoursJa, en: value.hoursEn }
+  }) });
 }
-document.getElementById("create").onclick = async function () {
-  paint(await api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create" }) }));
-};
-api("/api/demo-merchants").then(paint);
+async function run(work) {
+  document.getElementById("error").textContent = "";
+  try { paint(await work()); }
+  catch (error) { document.getElementById("error").textContent = error.message; }
+}
+document.getElementById("create").onclick = function () { run(function () { return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create" }) }); }); };
+api("/api/demo-merchants").then(paint).catch(function (error) { document.getElementById("error").textContent = error.message; });
 </script>
 </body>
 </html>

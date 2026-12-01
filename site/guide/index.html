@@ -7,143 +7,101 @@
 <link rel="icon" href="/media/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0e7884">
+<meta name="theme-color" content="#111D2D">
+<link rel="stylesheet" href="/css/midnight.css">
 <meta name="apple-mobile-web-app-title" content="ターボ">
-<meta content="ターボ・アドベンチャーズの遊び方。GPSチェックインとパズル（5、10、25、その後は50の繰り返し）。お店の掲載は申し込みの確認後です。" name="description"/>
-<title>ターボ・アドベンチャーズ｜遊び方</title>
+<meta content="ターボ・アドベンチャーズの遊び方。日本全国のデジタルスタンプラリーです。マップを開いて、現地でスタンプを集めます。" name="description"/>
+<title>ターボ・アドベンチャーズの遊び方</title>
 <style>
-:root{--ink:#173043;--muted:#526575;--aqua:#12b8b0;--line:#dce8ea;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#edf7f6;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}
-.shell{max-width:1000px;margin:auto;padding:24px 18px 70px}
-.hero{background:linear-gradient(130deg,#0e7884,#11b9ac);border-radius:28px;padding:40px 30px;color:white;position:relative;overflow:hidden;box-shadow:0 18px 40px #0c687326}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900}
-.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:14px 0 12px;max-width:700px}
-.hero p{font-size:1.12rem;max-width:660px;margin:0}
-.turbo{position:absolute;right:24px;bottom:10px}
-.tabs{display:flex;gap:12px;margin:24px 0}
-.tab{flex:1;padding:15px 12px;border:2px solid #cae4e5;background:white;border-radius:14px;font-weight:800;color:#205667}
-.tab[aria-selected=true]{background:#183c50;color:white;border-color:#183c50}
-.panel[hidden]{display:none}
-.intro{font-size:1.12rem;margin:0 0 20px;color:var(--muted)}
-.sectiontitle{margin:32px 0 16px;font-size:1.55rem}
-.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{background:var(--white);padding:24px;border-radius:20px;box-shadow:0 5px 22px #0b59600b;border:1px solid var(--line)}
-.n{width:39px;height:39px;display:grid;place-items:center;background:#d8f8f1;border-radius:12px;color:#087e77;font-weight:900;margin-bottom:14px}
-.card h3{font-size:1.17rem;margin:0 0 7px}
-.card p{margin:0;color:var(--muted)}
-.card .symbol{font-size:1.75rem;float:right}
-.banner{margin:22px 0 0;padding:23px 25px;background:#fff2c8;border:1px solid #f2d783;border-radius:20px}
-.banner h3{margin:0 0 8px}
-.banner p{margin:0}
-.rulegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.rule{background:#173f50;color:white;border-radius:17px;padding:18px;min-height:128px}
-.rule strong{display:block;font-size:1.05rem;margin-bottom:7px}
-.rule span{font-size:.94rem;opacity:.9}
-.rule:nth-child(2){background:#087e7e}
-.rule:nth-child(3){background:#ae4f43}
-.merchant .n{background:#ffe9dc;color:#b44c27}
-.later .n{background:#eee7ff;color:#6747af}
-.later .banner{background:#eeeaff;border-color:#d3c5ff}
-.merchant .banner{background:#e5f7ff;border-color:#b7e2f8}
-.faq details{border:1px solid var(--line);border-radius:15px;background:white;padding:17px 20px;margin:10px 0}
-.faq summary{font-weight:800;cursor:pointer}
-.faq p{margin:10px 0 0;color:var(--muted)}
-.sample{margin-top:28px;background:#fff;border-radius:22px;padding:25px;border:1px dashed #a8cfd1}
-.puzzle-flow{display:grid;gap:14px;margin:8px 0 18px}
-@media(min-width:700px){.puzzle-flow{grid-template-columns:1fr 1fr}.puzzle-flow .puzzle-step:last-child{grid-column:1 / -1}}
-.puzzle-step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
-.puzzle-step h3{margin:0 0 6px;font-size:1rem}
-.board{display:grid;aspect-ratio:3/2;background:#123e3a center/cover no-repeat;border-radius:10px;overflow:hidden}
-.board span{background:rgba(18,62,58,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
-.board span.open{background:transparent}
-.puzzle-done{aspect-ratio:3/2;background:#123e3a center/cover no-repeat;border-radius:10px}
-.sample h3{margin:0 0 9px}
-.sample ol{padding-left:20px;margin-bottom:0}
-.note{padding:15px 19px;border-left:4px solid var(--aqua);background:#e1f3f1;color:#355b62;margin:25px 0;border-radius:0 12px 12px 0}
-.foot{text-align:center;font-size:.88rem;color:#70848e;margin-top:35px}
-.foot a{color:#087a79}
-.lang{text-align:center;margin:0 0 16px}
-.lang a{display:inline-block;margin:0 4px;padding:7px 11px;border:1px solid #cbdfe1;border-radius:99px;background:#fff;color:#173043;text-decoration:none;font-size:.85rem;font-weight:800}
-.lang a[aria-current=true]{background:#0e7884;color:#fff;border-color:#0e7884}
-a:focus-visible{outline:3px solid #f46d55;outline-offset:3px}
-@media(max-width:640px){.hero{padding:30px 23px 36px}.turbo{position:static;display:block;margin-top:12px}.steps,.rulegrid{grid-template-columns:1fr}.rule{min-height:auto}.shell{padding:12px 12px 50px}.card{padding:21px}.tabs{flex-direction:column}}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:720px;margin:auto;padding:16px 16px 64px}
+h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.25;margin:8px 0 12px}
+.cta{display:block;max-width:420px;margin:0 auto 8px;padding:15px 16px;border-radius:999px;text-align:center;text-decoration:none;font-weight:850}
+.support{text-align:center;margin:0 0 8px;font-weight:750;color:var(--muted)}
+h2{font-size:1.25rem;margin:28px 0 8px}
+.pin{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pin img{width:36px;height:36px;object-fit:contain;flex:none}
+.pin p{margin:4px 0 0;color:var(--muted)}
+.note{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pair figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pair img{width:100%;height:auto;display:block;border-radius:10px}
+@media(min-width:900px){.pair img{width:auto;max-width:100%;max-height:min(42vh,320px);object-fit:contain;margin-inline:auto}}
+.pair figcaption{margin-top:6px;font-weight:750;font-size:.92rem;text-align:center;line-height:1.35}
+.imagine{margin:0;color:var(--muted);font-size:.9rem}
+.links{display:grid;gap:8px;margin-top:8px}
+.links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;font-weight:750}
+.demo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:.75rem}
+.foot{text-align:center;margin-top:28px;font-size:.88rem}
 </style>
 </head>
-<body>
+<body class="midnight">
 <main class="shell">
-<p class="lang"><a aria-current="true" href="/guide/" lang="ja">日本語</a><a href="/en/guide/" lang="en">EN</a> · <a href="/about/">このサービスについて</a></p>
-<header class="hero">
-<div class="eyebrow">TURBO ADVENTURES · 遊び方</div>
-<h1>駅で集めよう。<br/>モザイクを完成させよう。</h1>
-<p>日本語が基本です。英語は同じ体験の言語切り替えです。遊ぶ人はターボ・マイラー。登録なし、無料です。</p>
-<div aria-hidden="true" class="turbo"><img src="/media/turbo/turbo-confident-hero.webp" alt="" width="420" height="525" style="height:160px;width:auto"></div>
-</header>
-<nav aria-label="説明の切り替え" class="tabs">
-<button aria-controls="player" aria-selected="true" class="tab" id="player-tab" role="tab" type="button">🎒 ターボ・マイラー</button>
-<button aria-controls="merchant" aria-selected="false" class="tab" id="merchant-tab" role="tab" type="button">🏪 お店の掲載</button>
-<button aria-controls="later" aria-selected="false" class="tab" id="later-tab" role="tab" type="button">🎨 これから</button>
-</nav>
-<section aria-labelledby="player-tab" class="panel" id="player" role="tabpanel">
-<p class="intro">公開中の流れと、まだ提供していない機能を分けて書いています。</p>
-<p><small><strong>ちょっとひとこと 🐢</strong><br/>「マイラー」という名前には、旅や発見を楽しむ気持ちを込めています。でも、マイルやポイントは貯まりません。貯まるのは、思い出とターボのコレクションです！🚂</small></p>
-<p><small><strong>ターボからのお願い 🐢</strong><br/>冒険するときは、周りの人や地域の皆さんへの思いやりを忘れずに！駅やお店、神社やお寺など、それぞれの場所のルールを守って、安全に楽しくターボを探してくださいね。</small></p>
-<h2 class="sectiontitle">遊び方</h2>
-<div class="steps">
-<article class="card"><span class="symbol">🗺️</span><div class="n">01</div><h3>マップで行き先を探す</h3><p><strong>公開中。</strong> 鉄道の駅、空港、絶景、文化施設を同じマップで探せます。全国へ順次拡大中です。</p></article>
-<article class="card"><span class="symbol">📍</span><div class="n">02</div><h3>現地でチェックイン</h3><p><strong>公開中。</strong> 現地でGPSチェックインします。1か所につき、このブラウザで1回です。場所を集めるQRチェックインはまだありません。</p></article>
-<article class="card"><span class="symbol">🧩</span><div class="n">03</div><h3>パズルのピースを集める</h3><p><strong>公開中（鉄道の駅）。</strong> 駅のチェックインが鉄道パズルのピースになります。空港と絶景は別のコレクションで、鉄道パズルのピースにはなりません。</p></article>
-<article class="card"><span class="symbol">🖼️</span><div class="n">04</div><h3>パズルを完成させる</h3><p><strong>公開中。</strong> 鉄道、空港、文化・歴史、景勝地は別々のパズルです。順番は5、10、25、その後は50ピースの繰り返しです。完成した絵は残り、次の50は0からです。すでに集めた場所は、次のパズルのピースになりません。</p></article>
-<article class="card"><span class="symbol">🎨</span><div class="n">05</div><h3>キャラクターを集めて作品を作る</h3><p><strong>一部公開中。</strong> キャストの紹介と、端末の中で絵を並べて保存する体験は使えます。作品の投稿はまだありません。場所を集めるQRごほうびもまだありません。はがきのQRは、お店からの問い合わせ用です。</p></article>
+<p class="support">ターボ・アドベンチャーズ</p>
+<h1>ターボ・アドベンチャーズの遊び方</h1>
+<p>日本全国で楽しめるデジタルスタンプラリーです。駅、空港、文化・歴史の場所、景勝地、参加しているお店を巡って、スタンプを集めます。</p>
+<a class="cta" href="/map/?map=turbo">マップを開いて冒険スタート！</a>
+<p class="support">参加無料・登録不要・アプリのダウンロード不要</p>
+
+<h2>1. マップを開こう</h2>
+<p>地図で、鉄道の駅、空港、文化・歴史の場所、景勝地、参加しているお店を探せます。地図を見るだけなら、位置情報の許可はいりません。</p>
+
+<h2>2. 現地でスタンプを集めよう</h2>
+<p>マップのピンを目印に、現地でGPSチェックイン！訪れた場所のスタンプがマイコレクションに残ります。</p>
+<p>スタンプは1か所につき1回集めることができます。</p>
+<p>列車内や建物内では、GPSが届きにくい場合があります。そんなときは、外に出て周辺を探検してみましょう！</p>
+
+<h2>3. マップのピンを見分けよう</h2>
+<div class="pin"><img src="/img/map/station.webp" alt=""><div><strong>鉄道の駅</strong><p>駅のピンです。現地でGPSチェックインすると、鉄道のスタンプになります。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_green_pin.webp" alt=""><div><strong>文化・歴史</strong><p>緑のピンです。敷地の中に入らなくても、現地でGPSチェックインできます。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_blue_pin.webp" alt=""><div><strong>発見スポット</strong><p>青のピンは、景勝地や地域のおすすめスポットです。近くでGPSチェックイン！敷地内に入ったり、入店したりする必要はありません。</p></div></div>
+<div class="pin"><span style="font-size:28px;line-height:1" aria-hidden="true">✈</span><div><strong>空港</strong><p>飛行機の印です。現地でGPSチェックインすると、空港のスタンプになります。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_gold_pin.webp" alt=""><div><strong>ターボスポット</strong><p>金のピンは、キャラクターがもらえるお店の目印です。営業時間内にお店を訪れて、店内のQRコードからキャラクターをゲット！</p><p><a href="/shops/reward-demo/">店内QRコードでキャラクターをゲットする体験はこちら！ <span class="demo">見本</span></a></p></div></div>
+
+<h2 id="puzzle">4. パズルを完成させよう</h2>
+<div class="pair">
+<figure>
+<img src="/media/guide/shop_puzzle_before.png" alt="ピースが3つ開いたカフェの絵" width="1254" height="1254">
+<figcaption>ピースを集めよう！（3/5）</figcaption>
+</figure>
+<figure>
+<img src="/media/guide/shop_puzzle_after.png" alt="完成したカフェの絵" width="1254" height="1254">
+<figcaption>パズル完成！（5/5）</figcaption>
+</figure>
 </div>
-<div class="banner"><h3>ごほうびは別です</h3><p>発見パズルのごほうびと、お店の掲載は別です。はがきのQRは問い合わせ用で、掲載は確認してから地図に出ます。</p></div>
-<section id="puzzle">
-<h2 class="sectiontitle">パズルの進み方</h2>
-<p>その種類の新しい場所でチェックインすると、そのパズルのピースが1つ開きます。鉄道、空港、文化・歴史、景勝地は、お互いのピースにはなりません。マスの分け方は、5は横5、10は5×2、25は5×5、50は10×5です。最初の50のあと、次の絵も50ピースです。完成した絵は残り、次の50は0からです。</p>
-<div class="puzzle-flow" data-puzzle-demo data-image="/media/scenes/emperor_maximilian_and_empress_anastasia_frostbourne.webp"></div>
-<p>見本の絵は、皇帝マクシミリアンと皇后アナスタシアのフロストボーンです。どのレベルも同じ絵を使っています。暗いマスは、まだ訪れていないピースです。</p>
-</section>
-<h2 class="sectiontitle">3つのルール</h2>
-<div class="rulegrid">
-<div class="rule"><strong>1駅につき1回</strong><span>同じ端末では、保存したコレクションを消すまで、その駅はもう一度たまりません。1日ごとのやり直しではありません。</span></div>
-<div class="rule"><strong>無料、登録なし</strong><span>ターボ・マイラーは無料です。登録もお買い物もいりません。</span></div>
-<div class="rule"><strong>空港は別</strong><span>空港を集めても、鉄道モザイクのピースは増えません。</span></div>
+<p class="imagine">イメージです。実際のパズルは、四角いタイルで進みます。</p>
+<p>新しい場所でスタンプを集めるたびに、パズルのピースが1つ開きます。</p>
+<p>まずは5ピースからスタート！</p>
+<p>10ピース、25ピース、50ピースと、レベルごとに異なる絵が登場します。その後も新しい50ピースのパズルにチャレンジできます。</p>
+<p>完成した絵はマイコレクションに残ります。</p>
+<p>5 → 10 → 25 → 50 → 50 → …</p>
+<p>鉄道・空港・文化や歴史・発見スポット、それぞれのパズルを楽しめます。</p>
+
+<h2>5. キャラクターを集めよう</h2>
+<p>お店を巡って、個性豊かなキャラクターを集めよう！集めた仲間はマイコレクションでいつでも楽しめます。</p>
+<p><a href="/shops/reward-demo/">お店のごほうびを見る <span class="demo">見本</span></a></p>
+
+<h2>6. マイシアターを楽しもう</h2>
+<p>集めた仲間がステージに大集合！あなただけのマイシアターを楽しもう！</p>
+<p><a href="/collection-demo/">ステージを見る <span class="demo">見本</span></a></p>
+
+<h2>7. オリジナルシーンをつくろう</h2>
+<p>お気に入りのキャラクターと背景を組み合わせて、あなただけのオリジナルシーンをつくろう！</p>
+<p><a href="/create/?mode=demo">シーンをつくってみる <span class="demo">見本</span></a></p>
+
+<h2>楽しく遊ぶために</h2>
+<div class="note">
+<p>参加は無料です。登録も、アプリのダウンロードもいりません。マイルやポイントは貯まりません。</p>
+<p>集めた場所、パズル、キャラクターは、このブラウザの中に保存されます。別の端末には移りません。</p>
+<p>ブラウザのデータを削除すると、コレクションも消える場合があります。</p>
+<p>駅、お店、神社やお寺など、その場所のルールと、周りの人への思いやりを守って遊んでください。</p>
 </div>
-<div class="faq"><h2 class="sectiontitle">よくある質問</h2>
-<details><summary>QRを読み取るのですか？</summary><p>場所を集める遊び方はGPSチェックインです。はがきのQRは、お店の方の問い合わせページを開きます。遊びの中のQRチェックインはまだありません。</p></details>
-<details><summary>同じ駅にもう一度チェックインできますか？</summary><p>その端末に保存したコレクションを消すと、また集められます。消すまでは同じ駅は1回です。</p></details>
-<details><summary>画像を保存する機能はありますか？</summary><p>「つくる」では、端末の中で場面を並べ、JPEGとして保存できます。作品を当サービスのサーバーへ送る公開機能はありません。</p></details>
-</div>
-</section>
-<section aria-labelledby="merchant-tab" class="panel merchant" hidden="" id="merchant" role="tabpanel">
-<p class="intro">お店の無料掲載は申し込めます。はがきのQRは問い合わせ用です。地図への掲載は、こちらで確認してから追加します。</p>
-<h2 class="sectiontitle">予定している参加</h2>
-<div class="steps">
-<article class="card"><span class="symbol">🏪</span><div class="n">01</div><h3>申し込み</h3><p>はがきのQR、またはお店のページから連絡できます。連絡のあと、掲載内容を確認してから地図に出します。</p></article>
-<article class="card"><span class="symbol">🆓</span><div class="n">02</div><h3>参加は無料の予定</h3><p>お店の参加は、後から無料で案内する予定です。サブスクリプションも、支払いもありません。</p></article>
-<article class="card"><span class="symbol">🎁</span><div class="n">03</div><h3>ごほうびは別</h3><p>これからのお店QRのごほうびは、鉄道モザイクのごほうびとは別です。</p></article>
-</div>
-<div class="banner"><h3>ターボスポット募集中</h3><p>マップへの無料掲載を受け付けています。有料の企画は任意です。<a href="/shops/">お店の皆様へ</a>をご覧ください。ご連絡は <a href="mailto:info@sansymeon.com">info@sansymeon.com</a> です。</p></div>
-</section>
-<section aria-labelledby="later-tab" class="panel later" hidden="" id="later" role="tabpanel">
-<p class="intro">作品の投稿や共有は、いまの遊び方ではありません。</p>
-<div class="banner"><h3>これから</h3><p>コレクションと鉄道モザイクが、いま遊べる体験です。画像を作って公開する仕組みは、今後の話として残しています。</p></div>
-</section>
-<footer class="foot"><a href="/">ホーム</a> · <a href="/about/">このサービスについて</a> · <a href="/en/guide/" lang="en">English</a></footer>
+<p class="foot"><a href="/shops/">お店として参加する方は、お店のページをご覧ください。</a></p>
+
+<a class="cta" href="/map/?map=turbo">マップを開いて冒険スタート！</a>
+<p class="foot"><a href="/">ホーム</a> · <a href="/about/">このサービスについて</a> · <a href="/en/guide/" lang="en">English</a></p>
 </main>
-<script>
-const ids=['player','merchant','later'];
-const tabs=ids.map(id=>document.getElementById(id+'-tab'));
-const panels=ids.map(id=>document.getElementById(id));
-function render(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));panels[j].hidden=i!==j})}
-function show(i){render(i);location.hash=ids[i]}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
-function fromHash(){const i=ids.indexOf(location.hash.slice(1));render(i<0?0:i)}
-fromHash();
-window.addEventListener('hashchange',fromHash);
-</script>
-<script src="/guide/puzzle-demo.js"></script>
 <script src="/js/nav.js"></script>
 </body>
 </html>

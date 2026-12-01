@@ -123,6 +123,11 @@ def update_code(code_id, fields):
         for key in ("merchant", "location", "note", "designId"):
             if key in fields:
                 row[key] = str(fields[key] or "")[:200]
+        if "purpose" in fields:
+            purpose = str(fields["purpose"] or "")
+            if purpose not in ("", "recruitment", "reward"):
+                return None, "Unknown QR purpose"
+            row["purpose"] = purpose
         if "destination" in fields:
             destination = str(fields["destination"] or "").strip()
             if destination and not destination_ok(destination):

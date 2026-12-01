@@ -49,10 +49,12 @@ busy() {
   ss -ltn | awk '{print $4}' | grep -q ":$1$"
 }
 
+python3 "$ROOT/tools/optimize-merchant-art.py"
+
 if busy 8765; then
   echo "Player site already running at http://127.0.0.1:8765/"
 else
-  python3 -m http.server 8765 --bind 127.0.0.1 --directory "$ROOT/site" >/tmp/turbo-site.log 2>&1 &
+  python3 "$ROOT/tools/local-site.py" >/tmp/turbo-site.log 2>&1 &
   echo $! > /tmp/turbo-site.pid
   echo "Player site   http://127.0.0.1:8765/"
 fi

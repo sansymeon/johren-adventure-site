@@ -25,7 +25,8 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <link href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" rel="stylesheet"/>
 <link href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" rel="stylesheet"/>
-<link href="./css/discovery-map.css?v=20261128k" rel="stylesheet"/>
+<link href="./css/discovery-map.css?v=20261201k" rel="stylesheet"/>
+<link href="/css/midnight.css?v=20261201k" rel="stylesheet"/>
 <link href="./css/welcome.css" rel="stylesheet"/>
 </head>
 <body class="is-welcome">
@@ -138,6 +139,11 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 </div>
 <div class="bottom-bar">
 <div class="bottom-bar-start">
+<div class="locate-stack">
+<p class="locate-status" hidden="" id="locate-status"></p>
+<button class="btn-locate" id="btn-near-me" type="button">📍 現在地周辺</button>
+<button class="btn-locate btn-locate-quiet" id="btn-all-japan" type="button">全国表示</button>
+</div>
 <button aria-disabled="true" aria-label="前の地図" class="btn-theatre btn-map-back" disabled="" id="btn-map-back" type="button">←</button>
 </div>
 <button class="btn-theatre" id="btn-theatre" title="Return to grand opening" type="button">オープニングへ</button>
@@ -221,7 +227,8 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <script src="./js/config/regions.js"></script>
 <script src="./js/config/line-names.js"></script>
 <script src="/data/puzzle/active.js"></script>
-<script src="./js/i18n.js?v=20261128k"></script>
+<script src="/data/puzzle/category-art.js?v=20261201k"></script>
+<script src="./js/i18n.js?v=20261201k"></script>
 <script src="./js/collection.js"></script>
 <script src="./js/railway-puzzle.js"></script>
 <script src="./js/railway-mosaic.js"></script>
@@ -230,12 +237,14 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <script src="./js/discoveries.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="./js/discovery-map.js"></script>
+<script src="./js/discovery-map.js?v=20261128m"></script>
 <script src="./js/gps-checkin.js"></script>
 <script src="./js/image-share.js"></script>
 <script src="./js/puzzle-reward.js"></script>
-<script src="/js/sticker-album.js?v=20261128l"></script>
-<script src="./js/collection-screen.js?v=20261128k"></script>
+<script src="/js/merchant-editions.js?v=20261130b"></script>
+<script src="/js/merchant-rewards.js?v=20261130b"></script>
+<script src="/js/sticker-album.js?v=20261130a"></script>
+<script src="./js/collection-screen.js?v=20261201k"></script>
 <script src="/js/nav.js"></script>
 <script src="./js/welcome.js"></script>
 </body>

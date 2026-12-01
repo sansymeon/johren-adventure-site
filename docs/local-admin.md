@@ -39,10 +39,13 @@ artwork/backgrounds/                            photographs
 artwork/pins/
 artwork/completed_scenes/
 artwork/thumbs/                                 small previews
+artwork/merchant_images/<merchant>/             original merchant PNG masters
 artwork/studio_library/                         images added from Manage Images
 ```
 
 New pictures are added in Creator Studio → Catalogue → Manage Images. That keeps the catalogue id stable for saved scenes. The Artwork Library page lists these folders.
+
+Merchant masters stay as PNG files in `artwork/merchant_images/<merchant>/`. `tools/optimize-merchant-art.py` writes the website copies into `site/media/merchants/<merchant>/`. A transparent image becomes WebP and keeps its alpha. A fully opaque photograph or wallpaper becomes JPEG, and a wallpaper keeps a higher quality setting sized for a phone. A thumbnail is written beside each one. The script skips a PNG whose bytes have not changed. Starting the local site and the publish script both run it. The original PNG is not copied into `site/`. The older catalogue command, `tools/build-artwork-index.py`, still only builds `artwork/thumbs/` for the local artwork index.
 
 `artwork/`, `admin.secret`, and `tools/puzzle-admin/backups/` are listed in `.gitignore`. Netlify publishes only `site/` (`netlify.toml` and `tools/publish-site.sh`).
 

@@ -131,7 +131,7 @@ function draw() {
   visibleRows().forEach(function (row) {
     const tr = document.createElement("tr");
     tr.innerHTML = "<td><input type=\"checkbox\" aria-label=\"Select " + escapeHtml(row.id) + "\"></td><td>" + row.id +
-      "</td><td>" + row.status + "</td><td>" + escapeHtml(row.merchant) +
+      "</td><td>" + row.status + (row.purpose === "reward" ? " · customer reward" : row.purpose === "recruitment" ? " · recruitment" : "") + "</td><td>" + escapeHtml(row.merchant) +
       "</td><td>" + escapeHtml(row.location) + "</td><td>" + escapeHtml(row.destination || "(introduction page)") +
       "</td><td>" + escapeHtml(row.designId || "") + "</td><td><button type=\"button\">Edit</button></td>";
     const box = tr.querySelector("input");

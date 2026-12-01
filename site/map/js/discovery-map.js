@@ -449,6 +449,84 @@
     }
   }
 
+  let hereMarker = null;
+
+  function locateStatus(text) {
+    const note = document.getElementById("locate-status");
+    if (!note) return;
+    note.hidden = !text;
+    note.textContent = text || "";
+  }
+
+  function showHere(lat, lng) {
+    const icon = L.divIcon({
+      className: "here-marker",
+      html: '<span style="display:block;width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e8"></span>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+    if (!hereMarker) hereMarker = L.marker([lat, lng], { icon: icon, interactive: false, keyboard: false }).addTo(map);
+    else hereMarker.setLatLng([lat, lng]);
+  }
+
+  function metresBetween(aLat, aLng, bLat, bLng) {
+    const rad = Math.PI / 180;
+    const dLat = (bLat - aLat) * rad;
+    const dLng = (bLng - aLng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+    return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+
+  function focusNear(lat, lng) {
+    regionId = "";
+    prefectureId = "";
+    syncAreaControls();
+    renderExplore();
+    showHere(lat, lng);
+    const nearby = geo.pins.filter((pin) => {
+      return enabledFilters.has(pin.filter) && metresBetween(lat, lng, pin.lat, pin.lng) <= 20000;
+    });
+    const points = nearby.map((pin) => [pin.lat, pin.lng]);
+    points.push([lat, lng]);
+    suppressHistory = true;
+    if (nearby.length) map.fitBounds(L.latLngBounds(points).pad(0.35), { maxZoom: 15 });
+    else map.setView([lat, lng], 14);
+    suppressHistory = false;
+  }
+
+  function locateNear() {
+    const button = document.getElementById("btn-near-me");
+    locateStatus("");
+    if (!navigator.geolocation) {
+      locateStatus(TURBO_I18N.t("nearFail"));
+      return;
+    }
+    if (button) button.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (position) {
+      if (button) button.disabled = false;
+      focusNear(position.coords.latitude, position.coords.longitude);
+    }, function () {
+      if (button) button.disabled = false;
+      locateStatus(TURBO_I18N.t("nearFail"));
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  function wireLocate() {
+    const near = document.getElementById("btn-near-me");
+    const japan = document.getElementById("btn-all-japan");
+    if (near) {
+      near.textContent = TURBO_I18N.t("nearMe");
+      near.addEventListener("click", locateNear);
+    }
+    if (japan) {
+      japan.textContent = TURBO_I18N.t("allJapan");
+      japan.addEventListener("click", function () {
+        locateStatus("");
+        showJapan();
+      });
+    }
+  }
+
   function wireMapHistory() {
     const back = document.getElementById("btn-map-back");
     const home = document.getElementById("btn-map-home");
@@ -769,6 +847,7 @@
 
     buildAreaSelector();
     wireMapHistory();
+    wireLocate();
     buildFilters();
     setFiltersOpen(true);
     setControlsCollapsed(true);

@@ -5,6 +5,7 @@ QR codes are new registry rows. Existing assigned destinations are left as they 
 
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +50,12 @@ def issue_id(data):
     return "TS-%06d" % number
 
 
+def issue_reward(data):
+    number = int(data.get("nextReward") or 1)
+    data["nextReward"] = number + 1
+    return "MR-%06d" % number
+
+
 def merchant(mid, plan, ja, en, character="", puzzle="", alias="", demo=False):
     return {
         "id": mid,
@@ -68,6 +75,10 @@ def merchant(mid, plan, ja, en, character="", puzzle="", alias="", demo=False):
         "hours": {"ja": "11:30–15:00、18:00–21:00（火曜定休）", "en": "11:30–15:00 and 18:00–21:00. Closed Tuesday."},
         "photo": PHOTO,
         "character": character,
+        "sticker": "",
+        "rewardId": "",
+        "placeId": "",
+        "qrRoles": {},
         "puzzle": puzzle,
         "calendar": "/shops/demo/bistro-turbo-january.jpg" if plan == "premium" else "",
         "website": "https://example.com" if plan == "premium" else "",
@@ -87,6 +98,18 @@ def load():
     data.setdefault("puzzles", PUZZLES)
     data.setdefault("merchants", {})
     data.setdefault("next", 1)
+    data.setdefault("nextReward", 1)
+    for row in data["merchants"].values():
+        row.setdefault("sticker", "")
+        row.setdefault("placeId", "")
+        row.setdefault("qrRoles", {})
+        row.setdefault("rewardId", "")
+        row.setdefault("editions", [])
+        row.setdefault("rewardMode", "single")
+        row.setdefault("drawsPerPeriod", 1)
+        row.setdefault("pool", [])
+        if not row.get("demo") and not row.get("rewardId"):
+            row["rewardId"] = issue_reward(data)
     if not data["merchants"]:
         seed_demos(data)
     ensure_codes(data)
@@ -148,6 +171,8 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <main id="shop"></main>
+<script src="/js/merchant-editions.js"></script>
+<script src="/js/merchant-rewards.js"></script>
 <script src="/shops/reward/shop.js"></script>
 <script src="/js/nav.js"></script>
 </body>
@@ -180,17 +205,25 @@ def ensure_codes(data):
         row.setdefault("qrs", [])
         if not row["qrs"]:
             continue
-        status = "assigned" if row.get("enabled", True) else "inactive"
         label = row["name"]["en"] + (" (demo)" if row.get("demo") else "")
+        roles = row.get("qrRoles") or {}
         for code in list(row["qrs"]):
             if not store.find_code(code):
                 continue
+            role = roles.get(code) or "reward"
+            if role == "recruitment":
+                status = "inactive" if not row.get("enabled", True) else "distributed"
+                destination = "/shops/"
+            else:
+                status = "assigned" if row.get("enabled", True) else "inactive"
+                destination = public_path(row)
             store.update_code(code, {
                 "status": status,
                 "merchant": label,
-                "destination": public_path(row),
+                "destination": destination,
+                "purpose": role,
             })
-            patch_destination(code, public_path(row), status)
+            patch_destination(code, destination, status)
 
 
 def update_merchant(mid, fields):
@@ -219,17 +252,32 @@ def update_merchant(mid, fields):
     row["website"] = website if plan == "premium" and website.startswith("https://") else ""
     calendar = str(fields.get("calendar") or "")
     row["calendar"] = calendar if plan == "premium" and calendar.startswith("/") else ""
+    place_id = str(fields.get("placeId") or "").strip()
+    if place_id and not re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", place_id):
+        raise ValueError("Place id must be the stable map id")
+    if not row.get("demo"):
+        row["placeId"] = place_id
     character = str(fields.get("character") or "")
     ids = {item["id"] for item in data["characters"]}
-    if plan == "free":
-        row["character"] = ""
-    elif character in ids:
+    if character in ids:
         row["character"] = character
+    elif "character" in fields:
+        row["character"] = ""
     puzzle = str(fields.get("puzzle") or "")
     if plan == "premium" and puzzle in data["puzzles"]:
         row["puzzle"] = puzzle
     elif plan != "premium":
         row["puzzle"] = ""
+    mode = str(fields.get("rewardMode") or row.get("rewardMode") or "single")
+    row["rewardMode"] = "pool" if mode == "pool" else "single"
+    try:
+        draws = int(fields.get("drawsPerPeriod") if "drawsPerPeriod" in fields else row.get("drawsPerPeriod") or 1)
+    except (TypeError, ValueError):
+        draws = 1
+    row["drawsPerPeriod"] = 1 if draws < 1 else min(draws, 10)
+    pool = fields.get("pool")
+    if isinstance(pool, list):
+        row["pool"] = [item for item in pool if item in ids][:12]
     row["enabled"] = bool(fields.get("enabled", True))
     ensure_codes(data)
     save(data)
@@ -241,13 +289,16 @@ def create_merchant():
     data = load()
     mid = issue_id(data)
     row = merchant(mid, "free", "新しい店舗", "New shop")
+    row["rewardId"] = issue_reward(data)
     data["merchants"][mid] = row
     save(data)
     write_pages(row)
     return data
 
 
-def add_qr(mid):
+def add_qr(mid, purpose="reward"):
+    if purpose not in ("reward", "recruitment"):
+        raise ValueError("Unknown QR purpose")
     data = load()
     row = data["merchants"].get(mid)
     if not row:
@@ -255,26 +306,139 @@ def add_qr(mid):
     created = store.new_code()
     code = created["id"]
     row.setdefault("qrs", []).append(code)
-    status = "assigned" if row.get("enabled", True) else "inactive"
+    row.setdefault("qrRoles", {})[code] = purpose
+    if purpose == "recruitment":
+        status = "distributed"
+        destination = "/shops/"
+        note = "Recruitment postcard " + row["id"]
+    else:
+        status = "assigned" if row.get("enabled", True) else "inactive"
+        destination = public_path(row)
+        note = "Customer reward " + row["id"]
     store.update_code(code, {
         "status": status,
-        "merchant": row["name"]["en"],
-        "destination": public_path(row),
-        "note": "Merchant page " + row["id"],
+        "merchant": row["name"]["en"] + (" (demo)" if row.get("demo") else ""),
+        "destination": destination,
+        "purpose": purpose,
+        "note": note,
     })
-    patch_destination(code, public_path(row), status)
+    patch_destination(code, destination, status)
     save(data)
     return data
 
 
-def qr_png(mid):
+def save_edition(mid, fields):
+    data = load()
+    row = data["merchants"].get(mid)
+    if not row or row.get("demo"):
+        raise ValueError("Editions belong to a real merchant")
+    edition_id = str(fields.get("id") or "")
+    editions = row.setdefault("editions", [])
+    current = next((item for item in editions if item.get("id") == edition_id), None)
+    if current is None:
+        edition_id = issue_reward(data).replace("MR-", "MC-", 1)
+        current = {"id": edition_id}
+        editions.append(current)
+    elif not re.fullmatch(r"MC-\d{6}", edition_id):
+        raise ValueError("Collectible id must stay MC-######")
+    title = fields.get("title") if isinstance(fields.get("title"), dict) else {}
+    edition = fields.get("edition") if isinstance(fields.get("edition"), dict) else {}
+    current["title"] = {"ja": str(title.get("ja") or current.get("title", {}).get("ja") or "")[:80], "en": str(title.get("en") or current.get("title", {}).get("en") or "")[:80]}
+    current["edition"] = {"ja": str(edition.get("ja") or "")[:80], "en": str(edition.get("en") or "")[:80]}
+    month = str(fields.get("month") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}", month):
+        raise ValueError("Month must be YYYY-MM")
+    current["month"] = month
+    for key in ("start", "end"):
+        value = str(fields.get(key) or "")
+        if value and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            raise ValueError("Dates must be YYYY-MM-DD")
+        current[key] = value
+    status = str(fields.get("status") or "draft")
+    if status not in ("draft", "scheduled", "active", "archived"):
+        raise ValueError("Unknown edition status")
+    current["status"] = status
+    for key in ("file", "wallpaper", "calendar", "puzzle", "music"):
+        value = str(fields.get(key) or "")
+        current[key] = value if value.startswith("/media/") else ""
+    character = str(fields.get("character") or "")
+    ids = {item["id"] for item in data["characters"]}
+    current["character"] = character if character in ids else ""
+    save(data)
+    return data
+
+
+def save_media(mid, kind, name, blob, edition_id=""):
+    data = load()
+    row = data["merchants"].get(mid)
+    if not row or row.get("demo"):
+        raise ValueError("Upload artwork on a real merchant")
+    kind = kind if kind in ("photo", "sticker", "file", "wallpaper", "calendar", "puzzle", "music") else ""
+    if not kind:
+        raise ValueError("Unknown artwork kind")
+    if kind == "music":
+        if not (blob[:3] == b"ID3" or blob[:2] == b"\xff\xfb" or blob[:4] == b"OggS"):
+            raise ValueError("Music must be an MP3 or Ogg file")
+        ext = ".ogg" if blob[:4] == b"OggS" else ".mp3"
+    else:
+        ext = ".webp" if blob[0:4] == b"RIFF" and blob[8:12] == b"WEBP" else ""
+        if not ext and blob.startswith(b"\x89PNG\r\n\x1a\n"):
+            ext = ".png"
+        if not ext and blob[:3] == b"\xff\xd8\xff":
+            ext = ".jpg"
+        if not ext:
+            raise ValueError("Upload a PNG, WebP, or JPEG")
+    folder = SITE / "media" / "merchants" / row["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / (kind + "-" + edition_id + ext if edition_id else kind + ext)
+    dest.write_bytes(blob)
+    public = "/media/merchants/" + row["id"] + "/" + dest.name
+    if kind == "photo":
+        row["photo"] = public
+    elif kind == "sticker":
+        row["sticker"] = public
+    else:
+        edition = next((item for item in row.get("editions") or [] if item.get("id") == edition_id), None)
+        if edition is None:
+            raise ValueError("Choose an edition before uploading monthly artwork")
+        edition[kind] = public
+    save(data)
+    return data
+
+
+def save_sticker(mid, name, blob):
+    data = load()
+    row = data["merchants"].get(mid)
+    if not row or row.get("demo"):
+        raise ValueError("A fictional demo shop keeps the built-in characters")
+    ext = ".webp" if blob[0:4] == b"RIFF" and blob[8:12] == b"WEBP" else ""
+    if not ext and blob.startswith(b"\x89PNG\r\n\x1a\n"):
+        ext = ".png"
+    if not ext:
+        raise ValueError("Upload a transparent PNG or WebP")
+    folder = SITE / "media" / "merchants"
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / (row["id"] + ext)
+    for old in folder.glob(row["id"] + ".*"):
+        if old != dest:
+            old.unlink()
+    dest.write_bytes(blob)
+    row["sticker"] = "/media/merchants/" + dest.name
+    if not row.get("rewardId"):
+        row["rewardId"] = issue_reward(data)
+    save(data)
+    return data
+
+
+def qr_png(mid, code=""):
     import segno
     data = load()
     row = data["merchants"].get(mid)
     codes = (row or {}).get("qrs") or []
-    if not row or not codes:
+    chosen = code if code in codes else (codes[0] if codes else "")
+    if not row or not chosen:
         raise ValueError("Unknown merchant")
-    url = "https://johrenadventure.com/q/" + codes[0]
+    url = "https://johrenadventure.com/q/" + chosen
     buffer = io.BytesIO()
     segno.make(url, error="m").save(buffer, kind="png", scale=8, border=2)
     return buffer.getvalue(), url

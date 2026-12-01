@@ -379,9 +379,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/demo-merchants/qr.png":
             import demo_merchants
-            mid = (parse_qs(urlparse(self.path).query).get("m") or [""])[0]
+            query = parse_qs(urlparse(self.path).query)
+            mid = (query.get("m") or [""])[0]
+            code = (query.get("code") or [""])[0]
             try:
-                png, _url = demo_merchants.qr_png(mid)
+                png, _url = demo_merchants.qr_png(mid, code)
             except ValueError as error:
                 self.send_json(404, {"error": str(error)})
                 return
@@ -757,9 +759,59 @@ class Handler(BaseHTTPRequestHandler):
                 if action == "create":
                     data = demo_merchants.create_merchant()
                 elif action == "add-qr":
-                    data = demo_merchants.add_qr(body.get("id") or "")
+                    data = demo_merchants.add_qr(body.get("id") or "", body.get("purpose") or "reward")
+                elif action == "save-edition":
+                    data = demo_merchants.save_edition(body.get("id") or "", body.get("edition") or {})
                 else:
                     data = demo_merchants.update_merchant(body.get("id") or "", body)
+            except ValueError as error:
+                self.send_json(400, {"error": str(error)})
+                return
+            self.send_json(200, data)
+            return
+        if path == "/api/demo-merchants/media":
+            import demo_merchants
+            content_type = self.headers.get("Content-Type", "")
+            if "multipart/form-data" not in content_type or "boundary=" not in content_type:
+                self.send_json(400, {"error": "Expected a file upload"})
+                return
+            raw = self.read_body()
+            if raw is None:
+                self.send_json(413, {"error": "File is larger than 15 MB"})
+                return
+            boundary = content_type.split("boundary=")[-1].strip().encode()
+            try:
+                name, blob = parse_upload(raw, boundary)
+                fields = upload_fields(raw, boundary)
+            except ValueError:
+                self.send_json(400, {"error": "Missing file"})
+                return
+            try:
+                data = demo_merchants.save_media(fields.get("id") or "", fields.get("kind") or "", name, blob, fields.get("edition") or "")
+            except ValueError as error:
+                self.send_json(400, {"error": str(error)})
+                return
+            self.send_json(200, data)
+            return
+        if path == "/api/demo-merchants/sticker":
+            import demo_merchants
+            content_type = self.headers.get("Content-Type", "")
+            if "multipart/form-data" not in content_type or "boundary=" not in content_type:
+                self.send_json(400, {"error": "Expected an image upload"})
+                return
+            raw = self.read_body()
+            if raw is None:
+                self.send_json(413, {"error": "File is larger than 15 MB"})
+                return
+            boundary = content_type.split("boundary=")[-1].strip().encode()
+            try:
+                name, blob = parse_upload(raw, boundary)
+                fields = upload_fields(raw, boundary)
+            except ValueError:
+                self.send_json(400, {"error": "Missing image"})
+                return
+            try:
+                data = demo_merchants.save_sticker(fields.get("id") or "", name, blob)
             except ValueError as error:
                 self.send_json(400, {"error": str(error)})
                 return

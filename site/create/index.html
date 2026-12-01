@@ -12,13 +12,14 @@
   <meta name="robots" content="noindex, nofollow">
   <title>つくる · ターボ・アドベンチャーズ</title>
   <link rel="stylesheet" href="/create/engine/studio.css">
-  <link rel="stylesheet" href="/create/engine/play.css">
+  <link rel="stylesheet" href="/create/engine/play.css?v=20261201p">
 </head>
 <body class="play-page" data-scene-format="landscape">
   <div id="play-gate" class="play-gate">
     <div class="play-gate-card">
       <p class="play-kicker">ターボ・アドベンチャーズ</p>
       <h1>つくる</h1>
+      <p class="play-invite">好きなキャラクターで、自分だけの絵をつくってみましょう。</p>
       <a class="play-go" href="?mode=demo">おためし体験</a>
       <a class="play-go play-go-second" href="?mode=collection">マイコレクション</a>
       <a class="play-more" href="/map/?map=turbo">もっと絵を集めよう！</a>
@@ -28,8 +29,9 @@
   <div id="play-choose" class="play-choose" hidden>
     <header class="play-top">
       <p class="play-kicker">ターボ・アドベンチャーズ</p>
-      <h1>絵を選ぶ</h1>
-      <p class="play-format-note">集めた絵だけ使えます</p>
+      <h1>マイアトリエ</h1>
+      <p class="play-format-note">集めた絵で自由に遊べるよ！</p>
+      <h2 class="play-subhead">絵を選ぼう！</h2>
     </header>
     <div class="play-grid" id="play-grid"></div>
     <footer class="play-foot">
@@ -51,10 +53,12 @@
       <p class="play-format-note">16:9</p>
       <div class="play-tools" id="play-tools" hidden>
         <p class="play-selected" id="play-selected-name"></p>
-        <div class="play-tool-row">
-          <button type="button" class="play-tool" data-action="flip">反転</button>
+        <div class="play-tool-row play-group-scale">
           <button type="button" class="play-tool" data-action="resize-up">大きく</button>
           <button type="button" class="play-tool" data-action="resize-down">小さく</button>
+        </div>
+        <div class="play-tool-row play-group-art">
+          <button type="button" class="play-tool" data-action="flip">反転</button>
           <button type="button" class="play-tool" data-action="shadow">影</button>
           <button type="button" class="play-tool" data-action="send-backward">後ろへ</button>
           <button type="button" class="play-tool" data-action="bring-forward">前へ</button>
@@ -69,11 +73,17 @@
         </div>
       </div>
       <div class="play-bar">
-        <button type="button" class="play-bar-btn" id="play-add-btn">絵を選ぶ</button>
-        <button type="button" class="play-bar-btn" id="play-format-land">横</button>
-        <button type="button" class="play-bar-btn" id="play-format-port">縦</button>
-        <button type="button" class="play-bar-btn play-bar-primary" data-action="export-jpeg">画像を保存</button>
-        <button type="button" class="play-bar-btn" data-action="share-jpeg">画像をシェア</button>
+        <div class="play-group">
+          <button type="button" class="play-bar-btn" id="play-add-btn">絵を選ぶ</button>
+        </div>
+        <div class="play-group play-group-orient">
+          <button type="button" class="play-bar-btn" id="play-format-land">横</button>
+          <button type="button" class="play-bar-btn" id="play-format-port">縦</button>
+        </div>
+        <div class="play-group play-group-save">
+          <button type="button" class="play-bar-btn play-bar-primary" data-action="export-jpeg">画像を保存</button>
+          <button type="button" class="play-bar-btn" data-action="share-jpeg">画像をシェア</button>
+        </div>
         <a class="play-more" href="/map/?map=turbo">もっと絵を集めよう！</a>
       </div>
     </aside>
@@ -92,7 +102,7 @@
   <script src="/create/engine/catalogue-data.js"></script>
   <script src="/create/engine/cutout.js"></script>
   <script src="/create/engine/editor.js"></script>
-  <script src="/create/engine/play.js"></script>
+  <script src="/create/engine/play.js?v=20261201p"></script>
   <script src="/js/nav.js"></script>
 </body>
 </html>

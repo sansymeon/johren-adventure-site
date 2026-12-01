@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next": 4,
+  "next": 5,
   "characters": [
     {
       "id": "turbo",
@@ -166,6 +166,93 @@
       "qrs": [
         "TA-000013"
       ]
+    },
+    "TS-000004": {
+      "id": "TS-000004",
+      "plan": "premium",
+      "name": {
+        "ja": "検証用ビストロ・ミーヌ",
+        "en": "Test Bistro Mine"
+      },
+      "welcome": {
+        "ja": "店のステッカーをお受け取りください。",
+        "en": "Please take the shop sticker."
+      },
+      "about": {
+        "ja": "公開前の検証用です。",
+        "en": "Unpublished test merchant."
+      },
+      "address": {
+        "ja": "福岡県糸島市",
+        "en": "Itoshima, Fukuoka"
+      },
+      "hours": {
+        "ja": "検証用",
+        "en": "Test hours"
+      },
+      "photo": "/media/merchants/bistro_mine/bistro_mine_cafe.jpg",
+      "character": "",
+      "sticker": "/media/merchants/bistro_mine/chef_minou_transparent.webp",
+      "rewardId": "MR-000001",
+      "placeId": "test_bistro_mine",
+      "qrRoles": {
+        "TA-000099": "reward"
+      },
+      "puzzle": "",
+      "calendar": "",
+      "website": "",
+      "qrs": [
+        "TA-000099"
+      ],
+      "enabled": true,
+      "fictional": true,
+      "demo": false,
+      "rewardMode": "single",
+      "drawsPerPeriod": 1,
+      "pool": [],
+      "editions": [
+        {
+          "id": "MC-000001",
+          "title": {
+            "ja": "シェフ・ミヌ",
+            "en": "Chef Minou"
+          },
+          "edition": {
+            "ja": "初版",
+            "en": "First Edition"
+          },
+          "month": "2027-01",
+          "start": "2027-01-01",
+          "end": "2027-01-31",
+          "status": "scheduled",
+          "file": "/media/merchants/bistro_mine/chef_minou_transparent.webp",
+          "wallpaper": "/media/merchants/bistro_mine/chef_minou_916.jpg",
+          "calendar": "",
+          "puzzle": "",
+          "character": ""
+        },
+        {
+          "id": "MC-000002",
+          "title": {
+            "ja": "シェフ・ミヌ",
+            "en": "Chef Minou"
+          },
+          "edition": {
+            "ja": "バレンタイン版",
+            "en": "Valentine's Edition"
+          },
+          "month": "2027-02",
+          "start": "2027-02-01",
+          "end": "2027-02-28",
+          "status": "scheduled",
+          "file": "/media/merchants/bistro_mine/chef_minou_transparent.webp",
+          "wallpaper": "/media/merchants/bistro_mine/chef_minou_916.jpg",
+          "calendar": "",
+          "puzzle": "",
+          "character": ""
+        }
+      ]
     }
-  }
+  },
+  "nextReward": 3
 }

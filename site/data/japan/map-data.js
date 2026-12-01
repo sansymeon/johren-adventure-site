@@ -1458,7 +1458,7 @@ window.MAP_DATA = {
     },
     {
       id: "unknown_nishitetsu_yanagawa",
-      line: "unknown",
+      line: "nishitetsu_tenjin_omuta",
       area: "fukuoka",       
       name: "西鉄柳川",
       nameEn: "Nishitetsu-Yanagawa",
@@ -1468,7 +1468,7 @@ window.MAP_DATA = {
     },
     {
       id: "unknown_nishitetsu_omuta",
-      line: "unknown",
+      line: "nishitetsu_tenjin_omuta",
       area: "fukuoka",       
       name: "西鉄大牟田",
       nameEn: "Nishitetsu-Omuta",
@@ -51119,6 +51119,478 @@ window.MAP_DATA = {
       type: "station",
       lat: 35.6684223,
       lng: 139.4847109
+    },
+
+    // Nishitetsu Tenjin-Omuta Line. One pin per station. Yakuin stays on the Nanakuma subway pin. Nishitetsu-Yanagawa and Nishitetsu-Omuta were already on the map.
+    {
+      id: "nishitetsu_fukuoka_tenjin",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄福岡（天神）",
+      nameEn: "Nishitetsu Fukuoka (Tenjin)",
+      type: "station",
+      lat: 33.589255,
+      lng: 130.399422
+    },
+    {
+      id: "nishitetsu_hirao",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄平尾",
+      nameEn: "Nishitetsu Hirao",
+      type: "station",
+      lat: 33.573978,
+      lng: 130.405972
+    },
+    {
+      id: "nishitetsu_takamiya",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "高宮",
+      nameEn: "Takamiya",
+      type: "station",
+      lat: 33.567236,
+      lng: 130.414495
+    },
+    {
+      id: "nishitetsu_ohashi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "大橋",
+      nameEn: "Ohashi",
+      type: "station",
+      lat: 33.559205,
+      lng: 130.426466
+    },
+    {
+      id: "nishitetsu_ijiri",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "井尻",
+      nameEn: "Ijiri",
+      type: "station",
+      lat: 33.552063,
+      lng: 130.443340
+    },
+    {
+      id: "nishitetsu_zasshonokuma",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "雑餉隈",
+      nameEn: "Zasshonokuma",
+      type: "station",
+      lat: 33.547399,
+      lng: 130.461851
+    },
+    {
+      id: "nishitetsu_sakuranamiki",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "桜並木",
+      nameEn: "Sakuranamiki",
+      type: "station",
+      lat: 33.544684,
+      lng: 130.466474
+    },
+    {
+      id: "nishitetsu_kasugabaru",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "春日原",
+      nameEn: "Kasugabaru",
+      type: "station",
+      lat: 33.538009,
+      lng: 130.473096
+    },
+    {
+      id: "nishitetsu_shirakibaru",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "白木原",
+      nameEn: "Shirakibaru",
+      type: "station",
+      lat: 33.528286,
+      lng: 130.483110
+    },
+    {
+      id: "nishitetsu_shimo_ori",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "下大利",
+      nameEn: "Shimo-Ōri",
+      type: "station",
+      lat: 33.522310,
+      lng: 130.489381
+    },
+    {
+      id: "nishitetsu_tofuro_mae",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "都府楼前",
+      nameEn: "Tofurōmae",
+      type: "station",
+      lat: 33.511922,
+      lng: 130.507663
+    },
+    {
+      id: "nishitetsu_futsukaichi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄二日市",
+      nameEn: "Nishitetsu Futsukaichi",
+      type: "station",
+      lat: 33.502153,
+      lng: 130.517778
+    },
+    {
+      id: "nishitetsu_murasaki",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "紫",
+      nameEn: "Murasaki",
+      type: "station",
+      lat: 33.496400,
+      lng: 130.522137
+    },
+    {
+      id: "nishitetsu_asakuragaido",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "朝倉街道",
+      nameEn: "Asakuragaidō",
+      type: "station",
+      lat: 33.483936,
+      lng: 130.532639
+    },
+    {
+      id: "nishitetsu_sakuradai",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "桜台",
+      nameEn: "Sakuradai",
+      type: "station",
+      lat: 33.471709,
+      lng: 130.542390
+    },
+    {
+      id: "nishitetsu_chikushi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "筑紫",
+      nameEn: "Chikushi",
+      type: "station",
+      lat: 33.462893,
+      lng: 130.552928
+    },
+    {
+      id: "nishitetsu_tsuko",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "津古",
+      nameEn: "Tsuko",
+      type: "station",
+      lat: 33.446456,
+      lng: 130.565574
+    },
+    {
+      id: "nishitetsu_mikunigaoka",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "三国が丘",
+      nameEn: "Mikunigaoka",
+      type: "station",
+      lat: 33.436914,
+      lng: 130.563204
+    },
+    {
+      id: "nishitetsu_mitsusawa",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "三沢",
+      nameEn: "Mitsusawa",
+      type: "station",
+      lat: 33.423394,
+      lng: 130.560427
+    },
+    {
+      id: "nishitetsu_oho",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "大保",
+      nameEn: "Ōho",
+      type: "station",
+      lat: 33.410824,
+      lng: 130.557929
+    },
+    {
+      id: "nishitetsu_ogori",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄小郡",
+      nameEn: "Nishitetsu Ogōri",
+      type: "station",
+      lat: 33.396231,
+      lng: 130.553588
+    },
+    {
+      id: "nishitetsu_hatama",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "端間",
+      nameEn: "Hatama",
+      type: "station",
+      lat: 33.378512,
+      lng: 130.550770
+    },
+    {
+      id: "nishitetsu_ajisaka",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "味坂",
+      nameEn: "Ajisaka",
+      type: "station",
+      lat: 33.352745,
+      lng: 130.540550
+    },
+    {
+      id: "nishitetsu_miyanojin",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "宮の陣",
+      nameEn: "Miyanojin",
+      type: "station",
+      lat: 33.329404,
+      lng: 130.530820
+    },
+    {
+      id: "nishitetsu_kushiwara",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "櫛原",
+      nameEn: "Kushiwara",
+      type: "station",
+      lat: 33.319623,
+      lng: 130.524365
+    },
+    {
+      id: "nishitetsu_kurume",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄久留米",
+      nameEn: "Nishitetsu Kurume",
+      type: "station",
+      lat: 33.312259,
+      lng: 130.521084
+    },
+    {
+      id: "nishitetsu_hanabatake",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "花畑",
+      nameEn: "Hanabatake",
+      type: "station",
+      lat: 33.305935,
+      lng: 130.515163
+    },
+    {
+      id: "nishitetsu_st_marys",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "聖マリア病院前",
+      nameEn: "St. Mary's Hospital",
+      type: "station",
+      lat: 33.302070,
+      lng: 130.510213
+    },
+    {
+      id: "nishitetsu_tsubuku",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "津福",
+      nameEn: "Tsubuku",
+      type: "station",
+      lat: 33.296617,
+      lng: 130.497914
+    },
+    {
+      id: "nishitetsu_yasutake",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "安武",
+      nameEn: "Yasutake",
+      type: "station",
+      lat: 33.286501,
+      lng: 130.489277
+    },
+    {
+      id: "nishitetsu_daizenji",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "大善寺",
+      nameEn: "Daizenji",
+      type: "station",
+      lat: 33.270528,
+      lng: 130.474052
+    },
+    {
+      id: "nishitetsu_mizuma",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "三潴",
+      nameEn: "Mizuma",
+      type: "station",
+      lat: 33.256216,
+      lng: 130.469522
+    },
+    {
+      id: "nishitetsu_inuzuka",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "犬塚",
+      nameEn: "Inuzuka",
+      type: "station",
+      lat: 33.247766,
+      lng: 130.463182
+    },
+    {
+      id: "nishitetsu_omizo",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "大溝",
+      nameEn: "Ōmizo",
+      type: "station",
+      lat: 33.227441,
+      lng: 130.450094
+    },
+    {
+      id: "nishitetsu_hatchomuta",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "八丁牟田",
+      nameEn: "Hatchōmuta",
+      type: "station",
+      lat: 33.209407,
+      lng: 130.437966
+    },
+    {
+      id: "nishitetsu_kamachi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "蒲池",
+      nameEn: "Kamachi",
+      type: "station",
+      lat: 33.189638,
+      lng: 130.422631
+    },
+    {
+      id: "nishitetsu_yakabe",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "矢加部",
+      nameEn: "Yakabe",
+      type: "station",
+      lat: 33.174044,
+      lng: 130.415661
+    },
+    {
+      id: "nishitetsu_tokumasu",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "徳益",
+      nameEn: "Tokumasu",
+      type: "station",
+      lat: 33.155001,
+      lng: 130.426892
+    },
+    {
+      id: "nishitetsu_shiotsuka",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "塩塚",
+      nameEn: "Shiotsuka",
+      type: "station",
+      lat: 33.143519,
+      lng: 130.431395
+    },
+    {
+      id: "nishitetsu_nakashima",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄中島",
+      nameEn: "Nishitetsu Nakashima",
+      type: "station",
+      lat: 33.122602,
+      lng: 130.440040
+    },
+    {
+      id: "nishitetsu_enoura",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "江の浦",
+      nameEn: "Enoura",
+      type: "station",
+      lat: 33.109329,
+      lng: 130.446482
+    },
+    {
+      id: "nishitetsu_hiraki",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "開",
+      nameEn: "Hiraki",
+      type: "station",
+      lat: 33.096888,
+      lng: 130.453240
+    },
+    {
+      id: "nishitetsu_wataze",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄渡瀬",
+      nameEn: "Nishitetsu Wataze",
+      type: "station",
+      lat: 33.086778,
+      lng: 130.458741
+    },
+    {
+      id: "nishitetsu_kuranaga",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "倉永",
+      nameEn: "Kuranaga",
+      type: "station",
+      lat: 33.071565,
+      lng: 130.463897
+    },
+    {
+      id: "nishitetsu_higashi_amagi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "東甘木",
+      nameEn: "Higashi-Amagi",
+      type: "station",
+      lat: 33.061900,
+      lng: 130.464017
+    },
+    {
+      id: "nishitetsu_ginsui",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "西鉄銀水",
+      nameEn: "Nishitetsu Ginsui",
+      type: "station",
+      lat: 33.051077,
+      lng: 130.458210
+    },
+    {
+      id: "nishitetsu_shin_sakaemachi",
+      line: "nishitetsu_tenjin_omuta",
+      area: "fukuoka",
+      name: "新栄町",
+      nameEn: "Shin-Sakaemachi",
+      type: "station",
+      lat: 33.038536,
+      lng: 130.449903
     },
   ]
 };

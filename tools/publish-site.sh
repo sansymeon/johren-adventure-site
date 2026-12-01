@@ -7,6 +7,8 @@ if [ ! -x "$NETLIFY" ]; then
   echo "The Netlify CLI is not installed at /usr/bin/netlify. Install that copy and log in once. Then run this script again."
   exit 1
 fi
+echo "Optimizing merchant artwork..."
+python3 "$ROOT/tools/optimize-merchant-art.py"
 echo "Checking player data persistence before deploy..."
 if ! node "$ROOT/tools/player-data/persistence-test.js"; then
   echo "Player data persistence test failed. Deploy stopped. See docs/player-data.md."

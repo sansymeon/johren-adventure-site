@@ -210,9 +210,13 @@
   /* ----- Choose / Arrange (scene editor UI) ----- */
 
   function paintFooter() {
-    arrangeButton.textContent = "Arrange My Scene (" + state.scene.layers.length + ")";
+    arrangeButton.textContent = ja()
+      ? "シーンを並べよう！（" + state.scene.layers.length + "）"
+      : "Arrange My Scene (" + state.scene.layers.length + ")";
     const background = state.scene.background && TAS.findBackground(state.scene.background.assetId);
-    backgroundNote.textContent = background ? "Stage" : "Choose Stage";
+    backgroundNote.textContent = background
+      ? (ja() ? "背景" : "Stage")
+      : (ja() ? "背景を選ぼう！" : "Choose a stage!");
     paintBgTools();
   }
 
@@ -426,12 +430,37 @@
     return cards;
   }
 
+  function emptyPicker() {
+    var frames = "";
+    var i;
+    for (i = 0; i < 4; i += 1) frames += '<div class="art-frame"></div>';
+    var href = ja() ? "/map/?map=turbo" : "/map/index-en.html?map=turbo";
+    var lead = ja() ? "お気に入りの絵で遊ぼう！" : "Let's play with your favorite pictures!";
+    var body = ja()
+      ? "冒険で集めた絵を使って、オリジナル作品をつくろう！"
+      : "Use the pictures you collect on your adventures to make something of your own!";
+    var nudge = ja()
+      ? "まだ絵を集めていない？<br>さっそく冒険に出かけよう！"
+      : "Haven't collected any pictures yet?<br>Let's head out on an adventure!";
+    var button = ja() ? "🗺️ 冒険に出かける" : "🗺️ Let's go on an adventure!";
+    var practiceHref = ja() ? "/create/?mode=demo" : "/create/index-en.html?mode=demo";
+    var practice = ja() ? "🎨 おためし体験" : "🎨 Try It Out";
+    return '<div class="play-empty"><p class="art-subtitle">' + lead + "</p><p class=\"art-invite\">" + body +
+      '</p><div class="art-grid">' + frames + '</div><p class="art-invite">' + nudge +
+      '</p><a class="art-create art-practice" href="' + practiceHref + '">' + practice + "</a>" +
+      '<a class="art-create" href="' + href + '">' + button + "</a></div>";
+  }
+
   function paintGrid() {
     const cards = demoMode ? demoCards() : (creatorTest ? testCards() : playerCards());
-    var empty = document.documentElement.lang === "ja"
-      ? "まだ集めている絵がありません。"
-      : "You have not collected any pictures yet.";
-    grid.innerHTML = cards.map(cardShell).join("") || '<p class="play-empty">' + empty + "</p>";
+    var empty = cards.length === 0;
+    grid.innerHTML = empty ? emptyPicker() : cards.map(cardShell).join("");
+    if (arrangeButton) arrangeButton.hidden = empty;
+    if (backgroundNote) backgroundNote.hidden = empty;
+    var foot = choose.querySelector(".play-foot");
+    if (foot) foot.hidden = empty;
+    var sub = choose.querySelector(".play-subhead");
+    if (sub) sub.hidden = empty;
     grid.querySelectorAll("img[data-full]").forEach(function (img) {
       img.addEventListener("error", function onThumbError() {
         img.removeEventListener("error", onThumbError);
@@ -451,8 +480,14 @@
     document.body.dataset.sceneFormat = state.scene.format;
     const stage = document.getElementById("stage");
     if (stage) stage.dataset.format = state.scene.format;
+    var landBtn = document.getElementById("play-format-land");
+    var portBtn = document.getElementById("play-format-port");
+    if (landBtn) landBtn.setAttribute("aria-pressed", state.scene.format === "portrait" ? "false" : "true");
+    if (portBtn) portBtn.setAttribute("aria-pressed", state.scene.format === "portrait" ? "true" : "false");
     document.querySelectorAll(".play-format-note").forEach(function (note) {
-      note.textContent = state.scene.format === "portrait" ? "9:16 portrait" : "16:9 · 1600×900";
+      note.textContent = state.scene.format === "portrait"
+        ? (ja() ? "たて" : "Portrait")
+        : (ja() ? "よこ" : "Landscape");
     });
     persist();
     if (window.TASEditor) TASEditor.sync({ stage: true });
@@ -479,7 +514,7 @@
     if (!allowedArtwork(id)) return;
     const found = TAS.findArtwork(id);
     if (!found || found.artwork.placeable === false) {
-      notify("That picture cannot be added.");
+      notify(ja() ? "この絵はまだ加えられないよ。" : "That picture cannot be added yet.");
       return;
     }
     const now = Date.now();
@@ -535,7 +570,7 @@
     state.scene.background.scale = 1;
     persist();
     TASEditor.sync({ stage: true });
-    notify("Stage reset.");
+    notify(ja() ? "背景を戻したよ。" : "Stage reset.");
   }
 
   function openPreview(kind, id) {
@@ -547,7 +582,7 @@
       file = background.file;
       name = background.name;
       preview.classList.add("is-place");
-      previewAdd.textContent = "Use this";
+      previewAdd.textContent = ja() ? "この背景にしよう！" : "Use this stage!";
       previewAdd.dataset.kind = "background";
     } else {
       const found = TAS.findArtwork(id);
@@ -555,7 +590,7 @@
       file = found.artwork.file;
       name = found.character.name;
       preview.classList.remove("is-place");
-      previewAdd.textContent = "Add to Scene";
+      previewAdd.textContent = ja() ? "シーンに加えよう！" : "Add to my scene!";
       previewAdd.dataset.kind = "character";
     }
     previewAdd.dataset.id = id;
@@ -695,6 +730,12 @@
       }
       applyFormat(state.scene.format || "landscape");
     }
+    var title = document.querySelector("#play-choose h1");
+    if (title) {
+      title.textContent = demoMode
+        ? (ja() ? "おためし体験コーナー" : "Try It Out")
+        : (ja() ? "マイアトリエ" : "My Art Studio");
+    }
     if (hadDraft) showArrange();
     else showChoose();
     paintFooter();
@@ -705,6 +746,11 @@
     arrange.hidden = true;
     if (welcome) welcome.hidden = true;
   } else if (demoMode) {
+    var home = document.createElement("a");
+    home.className = "play-home";
+    home.href = ja() ? "/create/?mode=collection" : "/create/index-en.html?mode=collection";
+    home.textContent = ja() ? "マイアトリエへ戻る" : "Back to My Art Studio";
+    document.body.insertBefore(home, document.body.firstChild);
     fetch("/data/create/demo.json", { cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : { characters: [], backgrounds: [] }; })
       .then(function (config) {

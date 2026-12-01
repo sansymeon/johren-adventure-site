@@ -9,35 +9,41 @@
   var legacy = { "bistro-a": "demo-a", "bistro-b": "demo-b", "bistro-c": "demo-c" };
   if (legacy[slug]) slug = legacy[slug];
   var text = lang === "en" ? {
-    demo: "Demo Shop",
+    demo: "見本 / DEMO",
     closed: "This shop is not receiving guests at the moment.",
     missing: "This shop could not be found.",
     hours: "Opening hours",
-    take: "Receive the shop sticker",
+    take: "What will it be?",
     again: "Watch the celebration again",
-    kept: "This sticker is already in your collection.",
+    kept: "You already have this sticker!",
+    got: "Sticker get!",
+    fresh: "NEW!",
     collection: "Open my collection",
     puzzle: "Shop puzzle",
     piece: "Piece",
     done: "The shop puzzle is complete.",
     fireworks: "Watch the fireworks again",
     calendar: "This month’s calendar",
-    close: "Continue"
+    close: "Continue",
+    resetDemo: "Clear demo records"
   } : {
-    demo: "デモ店舗",
+    demo: "見本 / DEMO",
     closed: "ただいまご案内を休んでいます。",
     missing: "お店が見つかりません。",
     hours: "営業時間",
-    take: "店のステッカーを受け取る",
+    take: "何が出るかな？",
     again: "受け取りの演出をもう一度見る",
-    kept: "このステッカーは、すでにコレクションに入っています。",
+    kept: "すでに持っているステッカーです！",
+    got: "ステッカーをゲット！",
+    fresh: "NEW!",
     collection: "コレクションを開く",
     puzzle: "お店のパズル",
     piece: "ピース",
     done: "お店のパズルが完成しました。",
     fireworks: "花火の演出をもう一度見る",
     calendar: "今月のカレンダー",
-    close: "つづける"
+    close: "つづける",
+    resetDemo: "見本の記録だけ消す"
   };
 
   function t(bag) { return (bag && (bag[lang] || bag.ja)) || ""; }
@@ -76,17 +82,21 @@
   function paint(data, shop) {
     if (!shop) { root.textContent = text.missing; return; }
     document.title = t(shop.name);
-    if (!shop.enabled) { root.innerHTML = "<p class=\"demo-label\">" + text.demo + "</p><h1>" + t(shop.name) + "</h1><p>" + text.closed + "</p>"; return; }
+    if (!shop.enabled) {
+      root.innerHTML = (shop.demo ? "<p class=\"demo-label\">" + text.demo + "</p>" : "") + "<h1>" + t(shop.name) + "</h1><p>" + text.closed + "</p>";
+      return;
+    }
     var visit = read().visits[shop.id] || {};
-    var html = "<p class=\"demo-label\">" + text.demo + "</p>";
+    var earned = shop.demo ? !!visit.character : drawnToday(shop);
+    var html = shop.demo ? "<p class=\"demo-label\">" + text.demo + "</p>" : "";
     html += "<img class=\"photo\" src=\"" + shop.photo + "\" alt=\"\">";
     html += "<h1>" + t(shop.name) + "</h1>";
     html += "<p class=\"welcome\">" + t(shop.welcome) + "</p>";
     html += "<p>" + t(shop.about) + "</p>";
     html += "<p>" + t(shop.address) + "</p>";
     html += "<p><strong>" + text.hours + "</strong><br>" + t(shop.hours) + "</p>";
-    html += "<button type=\"button\" id=\"take\">" + (visit.character ? text.again : text.take) + "</button>";
-    if (visit.character) html += "<p>" + text.kept + "</p>";
+    html += "<button type=\"button\" id=\"take\">" + (earned ? text.again : text.take) + "</button>";
+    if (shop.demo && earned) html += "<p>" + text.kept + "</p>";
     html += "<a class=\"action\" href=\"" + collectionHref() + "\">" + text.collection + "</a>";
     if (shop.puzzle) {
       var pieces = Math.min(5, visit.pieces || 0);
@@ -99,13 +109,62 @@
     }
     if (shop.calendar) html += "<section class=\"card\"><h2>" + text.calendar + "</h2><img class=\"wide\" src=\"" + shop.calendar + "\" alt=\"\"></section>";
     if (shop.website) html += "<a class=\"action\" href=\"" + shop.website + "\">" + shop.website.replace(/^https:\/\//, "") + "</a>";
+    if (shop.demo) html += "<p><button type=\"button\" class=\"ghost\" id=\"reset-demo\">" + text.resetDemo + "</button></p>";
     root.innerHTML = html;
-    root.querySelector("#take").onclick = function () { grant(data, shop, !!visit.character); };
+    var take = root.querySelector("#take");
+    take.onclick = function () {
+      take.disabled = true;
+      grant(data, shop, shop.demo ? earned : false);
+    };
+    var reset = root.querySelector("#reset-demo");
+    if (reset) reset.onclick = function () {
+      if (window.TURBO_MERCHANT_REWARDS) window.TURBO_MERCHANT_REWARDS.clearDemo();
+      paint(data, shop);
+    };
     var fireworks = root.querySelector("#fireworks");
     if (fireworks) fireworks.onclick = function () { openAlbum(read().visits[shop.id].character, false); };
   }
 
+  function simulatedNow() {
+    var asof = params.get("asof") || "";
+    if (location.hostname !== "127.0.0.1" || !/^\d{4}-\d{2}-\d{2}$/.test(asof)) return null;
+    return new Date(asof + "T03:00:00.000Z");
+  }
+  function drawOptions(shop) {
+    var preview = previewId(shop);
+    var now = simulatedNow();
+    return {
+      previewId: preview,
+      storage: preview || now ? "preview" : "player",
+      now: now || new Date()
+    };
+  }
+  function drawnToday(shop) {
+    if (!window.TURBO_MERCHANT_REWARDS) return false;
+    return window.TURBO_MERCHANT_REWARDS.status(shop, drawOptions(shop)).drawn;
+  }
+  function previewId(shop) {
+    if (location.hostname !== "127.0.0.1") return "";
+    var requested = params.get("preview") || "";
+    if (!requested) return "";
+    var known = (shop.editions || []).some(function (edition) { return edition.id === requested && edition.status !== "draft"; });
+    return known ? requested : "";
+  }
   function grant(data, shop, replay) {
+    if (!shop.demo) {
+      if (!window.TURBO_MERCHANT_REWARDS) return;
+      var options = drawOptions(shop);
+      var result = window.TURBO_MERCHANT_REWARDS.draw(shop, data.characters || [], options);
+      if (!result.ok) {
+        var button = root.querySelector("#take");
+        if (button) button.disabled = false;
+        return;
+      }
+      paint(data, shop);
+      reveal(result);
+      openAlbum(result.collectible.id, result.awarded, options.storage === "preview" ? "preview" : "merchant");
+      return;
+    }
     var book = read();
     var visit = book.visits[shop.id] || { pieces: 0 };
     if (!replay) {
@@ -127,13 +186,20 @@
       visit = book.visits[shop.id];
     }
     paint(data, shop);
-    openAlbum(visit.character, !replay);
+    openAlbum(visit.character, !replay, "demo");
   }
 
-  function openAlbum(characterId, fresh) {
+  function reveal(result) {
+    var layer = document.createElement("p");
+    layer.className = "welcome";
+    if (result.replay || result.duplicate) layer.textContent = text.kept;
+    else layer.textContent = text.got + " " + text.fresh;
+    root.insertBefore(layer, root.querySelector("#take"));
+  }
+  function openAlbum(characterId, fresh, source) {
     function show() {
       window.TURBO_STICKER_ALBUM.open({
-        source: "demo",
+        source: source || "demo",
         highlight: fresh ? characterId : "",
         celebrate: fresh
       });

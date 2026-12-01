@@ -187,4 +187,109 @@ if (!screen.includes("TURBO_COLLECTION.clearAll")) {
   throw new Error("test reset no longer uses the collection clear");
 }
 
+load(context, "site/js/merchant-editions.js");
+load(context, "site/js/merchant-rewards.js");
+const rewards = context.window.TURBO_MERCHANT_REWARDS;
+const inventoryBeforeClaim = box.localStorage.getItem("turbo.playerInventory.v1");
+if (rewards.list().length !== 0) throw new Error("reading merchant rewards changed an inventory that has none");
+if (box.localStorage.getItem("turbo.playerInventory.v1") !== inventoryBeforeClaim) {
+  throw new Error("reading merchant rewards rewrote the inventory");
+}
+const claimed = rewards.claim("MR-000001");
+if (!claimed.ok || !claimed.awarded) throw new Error("the first merchant sticker was not awarded");
+const storedInventory = JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1"));
+if (storedInventory.characters[0] !== "turbo" || storedInventory.assets[0] !== "shell") {
+  throw new Error("a merchant claim replaced the existing inventory fields");
+}
+if (storedInventory.merchantRewards.join(",") !== "MR-000001") {
+  throw new Error("the reward id was not stored");
+}
+const repeat = rewards.claim("MR-000001");
+if (!repeat.ok || repeat.awarded) throw new Error("the same reward id was awarded twice");
+if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantRewards.length !== 1) {
+  throw new Error("a duplicate claim grew the reward list");
+}
+box.localStorage.setItem("turbo.demoMerchantRewards.v1", "{\"version\":1,\"visits\":{\"TS-000001\":{\"character\":\"lola\"}}}");
+context.window.TURBO_COLLECTION.record("merchant", "shop-spot", { pointId: "shop-spot", distanceM: 1, accuracyM: 1 });
+if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantRewards.length !== 1) {
+  throw new Error("a merchant GPS check-in awarded a sticker");
+}
+context.window.TURBO_COLLECTION.clearAll();
+if (!String(box.localStorage.getItem("turbo.playerInventory.v1")).includes("MR-000001")) {
+  throw new Error("clearing puzzle visits removed merchant stickers");
+}
+if (box.localStorage.getItem("turbo.demoMerchantRewards.v1") == null) {
+  throw new Error("clearing puzzle visits removed the demo shop record");
+}
+rewards.clearDemo();
+if (box.localStorage.getItem("turbo.demoMerchantRewards.v1") != null) {
+  throw new Error("demo reset left the demo record");
+}
+if (!String(box.localStorage.getItem("turbo.playerInventory.v1")).includes("MR-000001")) {
+  throw new Error("demo reset removed a production sticker");
+}
+box.localStorage.setItem("turbo.playerInventory.v1", "{");
+if (rewards.claim("MR-000002").ok) throw new Error("an unreadable inventory was treated as claimable");
+if (box.localStorage.getItem("turbo.playerInventory.v1") !== "{") {
+  throw new Error("an unreadable inventory was overwritten");
+}
+
+const destinations = JSON.parse(read("site/data/qr/destinations.json")).entries;
+if (destinations["TA-000011"].path !== "/shops/demo-a/") throw new Error("demo reward QR TA-000011 changed");
+if (destinations["TA-000012"].path !== "/shops/demo-b/") throw new Error("demo reward QR TA-000012 changed");
+if (destinations["TA-000013"].path !== "/shops/demo-c/") throw new Error("demo reward QR TA-000013 changed");
+if (destinations["TA-000001"].path !== "/shops/") throw new Error("an unassigned postcard destination changed");
+
+box.localStorage.setItem("turbo.playerInventory.v1", JSON.stringify({ characters: ["turbo"], assets: ["shell"], ids: ["turbo"], merchantRewards: ["MR-000001"] }));
+const editions = context.window.TURBO_MERCHANT_EDITIONS;
+const bistro = {
+  id: "TS-000004",
+  plan: "premium",
+  rewardMode: "single",
+  drawsPerPeriod: 1,
+  rewardId: "MR-000001",
+  sticker: "/media/merchants/bistro_mine/chef_minou_transparent.webp",
+  name: { ja: "検証", en: "Test" },
+  editions: [
+    { id: "MC-000001", title: { ja: "シェフ・ミヌ", en: "Chef Minou" }, edition: { ja: "初版", en: "First Edition" }, month: "2027-01", start: "2027-01-01", end: "2027-01-31", status: "scheduled", file: "/sticker.webp" },
+    { id: "MC-000002", title: { ja: "シェフ・ミヌ", en: "Chef Minou" }, edition: { ja: "バレンタイン版", en: "Valentine" }, month: "2027-02", start: "2027-02-01", end: "2027-02-28", status: "scheduled", file: "/valentine.webp" }
+  ]
+};
+const beforePublic = editions.tokyoDay(new Date("2026-11-30T15:00:00.000Z"));
+if (beforePublic !== "2026-12-01") throw new Error("Tokyo day boundary was not applied");
+if (editions.pool(bistro, [], "2026-11-30", "").length !== 0) throw new Error("a future edition was available early");
+if (editions.pool(bistro, [], "2027-01-15", "")[0].id !== "MC-000001") throw new Error("January was not the single active edition");
+if (editions.pool(bistro, [], "2027-02-01", "")[0].id !== "MC-000002") throw new Error("the permanent QR did not roll to February");
+if (editions.pool(bistro, [], "2027-03-01", "").some((item) => item.id === "MC-000001")) throw new Error("an expired edition stayed in the draw pool");
+const january = rewards.draw(bistro, [], { now: new Date("2027-01-15T03:00:00.000Z"), random: 0 });
+if (!january.awarded || january.collectible.id !== "MC-000001") throw new Error("the first January draw failed");
+const sameDay = rewards.draw(bistro, [], { now: new Date("2027-01-15T10:00:00.000Z"), random: 0.9 });
+if (sameDay.awarded || !sameDay.replay) throw new Error("a second draw on the same Tokyo day was allowed");
+const nextDay = rewards.draw(bistro, [], { now: new Date("2027-01-16T03:00:00.000Z"), random: 0 });
+if (!nextDay.duplicate || nextDay.qty !== 2) throw new Error("a later day did not record a duplicate quantity");
+const owned = JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1"));
+if (owned.merchantRewards[0] !== "MR-000001" || owned.ids[0] !== "turbo" || owned.merchantCollectibles["MC-000001"].qty !== 2) {
+  throw new Error("a draw replaced the legacy inventory");
+}
+if (rewards.quantities()["MC-000001"] !== 2) throw new Error("an expired-path quantity was dropped");
+const poolShop = { id: "TS-pool", plan: "standard", rewardMode: "pool", pool: ["lola", "turbo"], editions: [] };
+const cast = [{ id: "lola", file: "/lola.webp", ja: "ローラ", en: "Lola" }, { id: "turbo", file: "/turbo.webp", ja: "ターボ", en: "Turbo" }];
+if (editions.pool(poolShop, cast, "2026-11-30", "").length !== 2) throw new Error("the standard pool was not available");
+const firstPool = rewards.draw(poolShop, cast, { now: new Date("2026-11-30T01:00:00.000Z"), random: 0 });
+const otherPool = rewards.draw(poolShop, cast, { now: new Date("2026-12-01T01:00:00.000Z"), random: 0.99 });
+if (firstPool.collectible.id !== "CC-lola" || otherPool.collectible.id !== "CC-turbo") throw new Error("pool selection was not random");
+const preview = rewards.draw(bistro, [], { now: new Date("2026-11-30T01:00:00.000Z"), previewId: "MC-000001", storage: "preview", random: 0 });
+if (!preview.awarded) throw new Error("localhost preview could not draw a future edition");
+if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantCollectibles["MC-000001"].qty !== 2) {
+  throw new Error("preview wrote the player inventory");
+}
+context.window.TURBO_COLLECTION.clearAll();
+if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantCollectibles["MC-000001"].qty !== 2) {
+  throw new Error("a puzzle reset cleared merchant quantities");
+}
+rewards.clearDemo();
+if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantRewards[0] !== "MR-000001") {
+  throw new Error("demo reset changed production rewards");
+}
+
 console.log("player data persistence: ok");

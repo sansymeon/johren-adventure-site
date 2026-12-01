@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -8,74 +7,52 @@
 <link rel="icon" href="/media/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/en/manifest.webmanifest">
-<meta name="theme-color" content="#0e7884">
-<link rel="stylesheet" href="/css/stickers.css?v=20261128g">
+<meta name="theme-color" content="#111D2D">
+<link rel="stylesheet" href="/css/midnight.css">
 <meta name="apple-mobile-web-app-title" content="Turbo">
-<meta content="Turbo Adventures. Japanese is the default. Find places on the map and check in by GPS. Shop listings appear after an application is reviewed." name="description"/>
-<title>Discover Turbo Adventures</title>
+<meta content="A digital stamp rally across Japan. Visit railway stations, sightseeing spots and local businesses. Free to play. No app download required." name="description"/>
+<title>Turbo Adventures</title>
 <style>
-:root{color-scheme:light;--ink:#26364a;--red:#e85043;--cream:#fff9ed;--soft:#fff2d9;--line:#f1dfc7}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(170deg,#fff6e6 0%,#fffdf8 55%,#edf6f5 100%);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-main{max-width:690px;margin:0 auto;padding:38px 22px 66px}.eyebrow{text-align:center;color:#ad6855;letter-spacing:.13em;font-size:.75rem;font-weight:850;text-transform:uppercase}.mark{text-align:center;margin:5px 0 0}.mark img{height:180px;width:auto}h1{font-size:clamp(2.05rem,6vw,3.4rem);line-height:1.08;text-align:center;letter-spacing:-.045em;margin:10px 0 14px;color:#253b50}.lead{text-align:center;font-size:clamp(1.08rem,2.9vw,1.3rem);font-weight:750;color:#be523f;margin:0 0 27px}.intro{text-align:center;font-size:1.08rem;max-width:570px;margin:0 auto 30px}.intro p{margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0 25px}.card{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 36px 18px 17px;box-shadow:0 4px 18px #6a491408;text-decoration:none;color:inherit}.card:hover{border-color:#0e7884}.icon{font-size:1.7rem}.chevron{position:absolute;right:14px;top:18px;color:#0e7884;font-size:1.35rem;font-weight:850;line-height:1}h2{margin:7px 0 7px;font-size:1.04rem;line-height:1.25;color:#304b60}.card p{margin:0;font-size:.91rem;color:#4d5c66}.outro{text-align:center;font-weight:680;font-size:1.07rem;margin:24px auto 12px;max-width:570px}.question{text-align:center;font-size:1.35rem;font-weight:850;margin:19px 0 18px}.cta{display:block;max-width:420px;margin:0 auto;padding:16px 20px;border-radius:999px;text-align:center;text-decoration:none;color:#fff;background:var(--red);font-weight:850;letter-spacing:.02em;box-shadow:0 7px 0 #af352c;transition:transform .12s}.cta:hover{transform:translateY(-2px)}.merchant{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:4px 0 22px;text-align:center}.merchant h2{margin:0 0 8px}.merchant p{margin:0}.merchant-actions{display:grid;gap:10px;max-width:420px;margin:16px auto 0}.merchant-actions a{display:block;padding:14px 16px;border-radius:999px;text-decoration:none;font-weight:850}.merchant-actions a.quiet{background:#fff;color:#0e7884;border:2px solid #0e7884}.merchant-actions a.primary{background:var(--red);color:#fff;box-shadow:0 7px 0 #af352c}.caption{text-align:center;font-size:.8rem;color:#68737b;margin:17px 0 0}.footnote{text-align:center;font-size:.74rem;color:#879093;margin:18px 0 0}@media(max-width:520px){main{padding:24px 17px 45px}.grid{grid-template-columns:1fr;gap:10px}.card{display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:13px 32px 13px 15px}.icon{grid-row:span 2}.chevron{top:50%;transform:translateY(-50%)}h2{margin:0 0 3px}.intro{font-size:1rem}}
-.page-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 24px}.page-nav a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;text-decoration:none;font-size:.88rem;font-weight:750;color:var(--ink)}.page-nav a[aria-current=page]{background:#253b50;color:#fff}a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:690px;margin:0 auto;padding:12px 18px 56px}
+.opening{text-align:center}
+.mark{margin:0} .mark img{height:56px;width:auto}
+h1{font-size:clamp(1.45rem,5.4vw,2.15rem);line-height:1.25;letter-spacing:-.03em;margin:8px 0 8px;color:var(--ink)}
+.lead{font-size:1.02rem;font-weight:750;color:var(--gold);margin:0 0 14px}
+.cta{display:block;max-width:420px;margin:0 auto;padding:15px 16px;border-radius:999px;text-align:center;text-decoration:none;font-weight:850}
+.support{margin:10px 0 0;font-size:.92rem;font-weight:750;color:var(--muted)}
+.secondary{display:inline-block;margin-top:10px;font-weight:850}
+.more{margin-top:36px} .more h2{font-size:1.05rem;margin:0 0 10px;text-align:center;color:var(--ink)}
+.grid{display:grid;gap:10px}
+.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.card strong{display:block;margin-bottom:3px;color:var(--ink)}
+.card span{font-size:.92rem;color:var(--muted)}
+.shops{margin-top:28px;text-align:center;font-size:.92rem}
+.footnote{text-align:center;font-size:.78rem;color:var(--muted);margin:22px 0 0}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body>
+<body class="midnight">
 <main>
-<p class="eyebrow">Welcome to Turbo Adventures</p>
-<div aria-hidden="true" class="mark"><img src="/media/turbo/turbo-confident-hero.webp" alt="" width="420" height="525"></div>
-<h1>Where in the World<br/>Is Turbo?</h1>
-<p class="lead">An adventure could be waiting just around the corner!</p>
-<div class="intro">
-<p>Explore your world. Share your discoveries!</p>
-<p>Turbo Adventures encourages you to explore the world around you, discover new places, rediscover familiar ones and share your discoveries with others. Collecting is part of the fun, but the real adventure is what you discover along the way.</p>
-<p>Find a destination, check in when you are there, complete collectible pictures, and make scenes with the characters. Basic play is free and does not need a player account. Coverage is growing across Japan.</p>
-</div>
-<section class="sticker-showcase">
-<h2>Who will you meet?</h2>
-<p>Explore the town and collect characters with personalities all their own. The friends you collect are always waiting in My Collection.</p>
-<ul class="sticker-row">
-<li><img src="/media/turbo/poses/turbo_confident_transparent.webp" alt=""><span>No. 143<br>Turbo</span></li>
-<li><img src="/media/heroes/transparent/captain_seagull_flying.webp" alt=""><span>No. 023<br>Captain Seagull</span></li>
-<li><img src="/media/heroes/transparent/nibbles_dragon.webp" alt=""><span>No. 088<br>Nibbles</span></li>
-<li><img src="/media/heroes/transparent/madame_lola_flamingo_moviestar.webp" alt=""><span>No. 072<br>Lola</span></li>
-<li><img src="/media/heroes/transparent/sargeant_hooves_royalguard.webp" alt=""><span>No. 109<br>Sergeant Hooves</span></li>
-<li><img src="/media/heroes/transparent/dame_henrietta_cluckington_chicken.webp" alt=""><span>No. 036<br>Henrietta</span></li>
-<li><img src="/media/heroes/transparent/bubbles_babydragon.webp" alt=""><span>No. 017<br>Bubbles</span></li>
-<li><img src="/media/heroes/transparent/sir_humphrey_proboscis.webp" alt=""><span>No. 127<br>Humphrey</span></li>
-</ul>
+<section class="opening">
+<p class="mark"><img src="/media/turbo/turbo-confident-hero.webp" alt="Turbo" width="420" height="525"></p>
+<h1>Explore the world around you.<br>Collect Digital Stamps!</h1>
+<p class="lead">Visit railway stations, sightseeing spots and local businesses across Japan.</p>
+<a class="cta" href="/map/index-en.html?map=turbo" id="find-turbo-map">Open the Map &amp; Start Exploring</a>
+<p class="support">Free to play. No app download required.</p>
+<p><a class="secondary" href="/en/guide/">How to Play</a></p>
 </section>
-<section class="stage-invite">
-<h2>Watch your characters take the stage!</h2>
-<p>Wonder what happens as your collection grows? Take a sneak peek!</p>
-<p><a href="/en/collection-demo/">Visit the Theatre</a></p>
-</section>
+<section class="more">
+<h2>There is more to discover after the first stamp</h2>
 <div class="grid">
-<a class="card" href="/map/index-en.html?map=turbo"><span aria-hidden="true" class="icon">🗺️</span><h2>Explore the Map</h2><p>Explore railway stations, airports, cultural and historic places, scenic spots, and shops across Japan. You can look at the map without allowing location access.</p><span class="chevron" aria-hidden="true">›</span></a>
-<a class="card" href="/map/index-en.html?map=turbo"><span aria-hidden="true" class="icon">🚉</span><h2>GPS Check-in</h2><p>Check in at places you actually visit and collect puzzle pieces!</p><span class="chevron" aria-hidden="true">›</span></a>
-<a class="card" href="/map/index-en.html?map=turbo#collection"><span aria-hidden="true" class="icon">🧩</span><h2>Complete the Pictures</h2><p>From 5, to 10, to 25, and on to 50 pieces! Finished pictures stay in your collection, and a new adventure begins.</p><span class="chevron" aria-hidden="true">›</span></a>
-<a class="card" href="/map/index-en.html?map=turbo#collection"><span aria-hidden="true" class="icon">🎭</span><h2>Your collected characters take the stage!</h2><p>Enjoy the cheerful stage show of the friends in your collection!</p><span class="chevron" aria-hidden="true">›</span></a>
-<a class="card" href="/create/index-en.html"><span aria-hidden="true" class="icon">🎨</span><h2>Make Your Own Picture</h2><p>Combine a background you like with the characters and make a picture that is yours alone!</p><span class="chevron" aria-hidden="true">›</span></a>
-</div>
-<section class="merchant">
-<h2>Turbo Spots Wanted!</h2>
-<p>Could your shop join the Turbo Adventures?</p>
-<p>From a free place on the map to promoting your shop with characters and puzzles, there are several ways to take part.</p>
-<div class="merchant-actions">
-<a class="quiet" href="/en/shops/demo/">See a shop listing</a>
-<a class="quiet" href="/demo/merchant-qr/">Try the shop experience</a>
-<a class="primary" href="/en/shops/">Ask about a free listing</a>
+<a class="card" href="/en/demo/gps/"><strong>Collect digital stamps</strong><span>See what a visit stamp looks like.</span></a>
+<a class="card" href="/en/guide/#puzzle"><strong>Complete the pictures</strong><span>Stamps become pieces of a picture.</span></a>
+<a class="card" href="/en/collection-demo/"><strong>Collect characters</strong><span>New places introduce new friends.</span></a>
+<a class="card" href="/en/collection-demo/"><strong>Enjoy My Theatre</strong><span>Collected friends take the stage.</span></a>
+<a class="card" href="/create/index-en.html?mode=demo"><strong>Make an original scene</strong><span>Arrange a background and characters.</span></a>
 </div>
 </section>
-<p class="outro">Big cities, tiny villages, famous landmarks, hidden treasures—everywhere has a story.</p>
-<p class="question">Where will you find Turbo first?</p>
-<a class="cta" href="/map/index-en.html?map=turbo" id="find-turbo-map">🗺️ FIND TURBO ON THE MAP!</a>
-<p class="caption">Free to play. No registration and no purchase. Collected places and finished pictures stay in this browser.</p>
-<section class="growing">
-<h2>Turbo Adventures keeps growing!</h2>
-<p>New places, new friends, and new ways to play. A little more arrives all the time. We hope you will enjoy what comes next!</p>
-<p class="growing-sign">Little by little, full of delight!</p>
-</section>
+<p class="shops"><a href="/en/shops/">For shops</a></p>
 <p class="footnote"><a href="/en/about/">What is Turbo Adventures</a> · <a href="/en/guide/">How to play</a> · <a href="/en/shops/">For shops</a></p>
 </main>
 <script src="/js/nav.js"></script>

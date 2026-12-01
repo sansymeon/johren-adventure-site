@@ -125,6 +125,13 @@
     ensureIcons();
     if (document.querySelector(".turbo-nav")) return;
     var mapPage = onMap();
+    if (!mapPage) document.body.classList.add("midnight");
+    if (!document.querySelector("link[href='/css/midnight.css']")) {
+      var theme = document.createElement("link");
+      theme.rel = "stylesheet";
+      theme.href = "/css/midnight.css";
+      document.head.appendChild(theme);
+    }
     var style = document.createElement("style");
     style.textContent =
       ".turbo-chrome{position:relative;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-sizing:border-box;width:100%;margin:0;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:rgba(255,249,237,.96)}" +
@@ -148,7 +155,7 @@
       "@media (min-width:701px){.turbo-chrome-map{flex-wrap:wrap;padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.turbo-chrome-map .turbo-nav{flex-wrap:nowrap;width:auto}}";
     document.head.appendChild(style);
     var chrome = document.createElement("header");
-    chrome.className = "turbo-chrome";
+    chrome.className = "turbo-chrome midnight";
     var top = document.createElement("div");
     top.className = "turbo-top";
     var brand = document.createElement("p");

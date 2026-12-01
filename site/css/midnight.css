@@ -1,0 +1,233 @@
+/* Midnight Adventure. Opt in with class="midnight" on body. */
+body.midnight{
+  color-scheme:dark;
+  --night:#111D2D;
+  --surface:#203247;
+  --ink:#F6F0E4;
+  --gold:#E5B94F;
+  --action:#C92E39;
+  --muted:#C5D0DC;
+  --line:rgba(246,240,228,.16);
+  --link:#E5B94F;
+  --link-visited:#F0D9A0;
+  background:var(--night);
+  color:var(--ink);
+}
+body.midnight a{color:var(--link)}
+body.midnight a:visited{color:var(--link-visited)}
+body.midnight a:hover{text-decoration:underline}
+body.midnight a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+body.midnight .cta,
+body.midnight .cta:visited{
+  color:#fff;
+  background:var(--action);
+  box-shadow:none;
+  text-decoration:none;
+}
+body.midnight .cta:hover{text-decoration:none}
+body.midnight .card,
+body.midnight .card:visited{color:inherit;text-decoration:none}
+body.midnight .card:hover{text-decoration:none;border-color:rgba(229,185,79,.55)}
+
+body.midnight .turbo-chrome,
+.turbo-chrome.midnight{
+  background:#111D2D;
+  border-bottom:1px solid rgba(229,185,79,.28);
+}
+body.midnight .turbo-brand,
+.turbo-chrome.midnight .turbo-brand{color:#F6F0E4}
+body.midnight .turbo-nav a,
+body.midnight .turbo-nav a:visited,
+.turbo-chrome.midnight .turbo-nav a,
+.turbo-chrome.midnight .turbo-nav a:visited{
+  background:#203247;
+  color:#F6F0E4;
+  border:1px solid var(--line);
+  box-shadow:none;
+  text-decoration:none;
+}
+body.midnight .turbo-nav a[aria-current=page],
+body.midnight .turbo-nav a[aria-current=page]:visited,
+.turbo-chrome.midnight .turbo-nav a[aria-current=page],
+.turbo-chrome.midnight .turbo-nav a[aria-current=page]:visited{
+  background:var(--gold);
+  color:#111D2D;
+  border-color:var(--gold);
+}
+body.midnight .turbo-nav a.turbo-shop,
+.turbo-chrome.midnight .turbo-nav a.turbo-shop{box-shadow:inset 0 0 0 2px var(--gold)}
+body.midnight .turbo-nav a.turbo-shop[aria-current=page],
+.turbo-chrome.midnight .turbo-nav a.turbo-shop[aria-current=page]{box-shadow:none}
+body.midnight .turbo-lang a,
+body.midnight .turbo-lang a:visited,
+.turbo-chrome.midnight .turbo-lang a,
+.turbo-chrome.midnight .turbo-lang a:visited{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+  text-decoration:none;
+}
+body.midnight .turbo-lang a[aria-current=true],
+body.midnight .turbo-lang a[aria-current=true]:visited,
+.turbo-chrome.midnight .turbo-lang a[aria-current=true],
+.turbo-chrome.midnight .turbo-lang a[aria-current=true]:visited{
+  background:var(--gold);
+  color:#111D2D;
+  border-color:var(--gold);
+}
+body.midnight .turbo-legal a,
+body.midnight .turbo-legal a:visited,
+body.midnight .turbo-legal button,
+.turbo-chrome.midnight .turbo-legal a,
+.turbo-chrome.midnight .turbo-legal a:visited,
+.turbo-chrome.midnight .turbo-legal button{color:#F6F0E4 !important}
+body.midnight .turbo-legal a:visited,
+.turbo-chrome.midnight .turbo-legal a:visited{color:var(--link-visited)}
+body.midnight .turbo-menu-btn,
+.turbo-chrome.midnight .turbo-menu-btn{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+
+body.midnight{
+  --paper:var(--night);
+  --card:var(--surface);
+  --muted:#C5D0DC;
+}
+body.midnight .shell,
+body.midnight .album,
+body.midnight .cast-page,
+body.midnight main{
+  color:var(--ink);
+}
+body.midnight .note,
+body.midnight .status,
+body.midnight .aside,
+body.midnight .shops .band,
+body.midnight .shops .welcome,
+body.midnight .shops .listing,
+body.midnight .shops .more,
+body.midnight .shops .close,
+body.midnight .shops .reassure,
+body.midnight .card,
+body.midnight .slot,
+body.midnight .growing,
+body.midnight .spot,
+body.midnight article{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+body.midnight .hero{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:none;
+}
+body.midnight .lang a,
+body.midnight .return,
+body.midnight .demo-link{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+body.midnight .lang a[aria-current=true]{
+  background:var(--gold);
+  color:#111D2D;
+  border-color:var(--gold);
+}
+body.midnight .button,
+body.midnight a.action,
+body.midnight #shop button,
+body.midnight .actions button,
+body.midnight .apply button,
+body.midnight .cast-go,
+body.midnight a.back,
+body.midnight a.home{
+  background:var(--action);
+  color:#fff;
+  box-shadow:none;
+}
+body.midnight .button:visited,
+body.midnight a.action:visited,
+body.midnight .cast-go:visited{color:#fff}
+body.midnight button.ghost,
+body.midnight .line-apply,
+body.midnight .line-button{
+  color:#fff;
+}
+body.midnight button.ghost{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+body.midnight .line-apply,
+body.midnight .line-button{background:#06C755}
+body.midnight .demo-label,
+body.midnight .sample,
+body.midnight .badge{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+body.midnight input,
+body.midnight textarea,
+body.midnight select{
+  background:#111D2D;
+  color:var(--ink);
+  border:1px solid rgba(246,240,228,.35);
+}
+body.midnight .footer,
+body.midnight .fact strong{color:var(--muted)}
+body.midnight .sticker-album,
+body.midnight #sticker-album-view{
+  background:var(--night);
+  color:var(--ink);
+}
+body.midnight .sticker-card,
+body.midnight .sticker-card .who,
+body.midnight .sticker-card .no{color:var(--ink)}
+body.midnight .sticker-card .frame,
+body.midnight .sticker-card.is-empty .frame{
+  background:var(--surface);
+}
+body.midnight #sticker-detail .playbill{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--gold);
+}
+body.midnight #sticker-detail .stage{
+  background-color:#111D2D;
+}
+
+.collection-view.overlay-view{
+  background:#111D2D;
+  color:#F6F0E4;
+}
+.collection-menu button,
+.collection-note{
+  background:#203247;
+  color:#F6F0E4;
+  border-color:rgba(246,240,228,.16);
+}
+.collection-menu strong{color:#E5B94F}
+.collection-back,
+.collection-demo-link a{
+  background:#C92E39;
+  color:#fff;
+}
+.collection-view .sticker-album{
+  background:#203247;
+  color:#F6F0E4;
+  box-shadow:none;
+  border:1px solid rgba(246,240,228,.16);
+}
+.collection-view .sticker-card,
+.collection-view .sticker-card .who,
+.collection-view .sticker-card .no{color:#F6F0E4}
+.collection-view .sticker-card .frame{background:#111D2D}
+.collection-view #sticker-detail .stage,
+.collection-view .stage{
+  background-color:#111D2D;
+  background-image:url("/map/media/cast/stage.webp");
+}
