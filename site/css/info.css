@@ -39,7 +39,7 @@ ul { padding-left: 1.2em; }
 .shops .keep { white-space: nowrap; }
 .shops .postcard { display: block; width: 100%; height: auto; margin: 10px 0 0; border-radius: 16px; }
 @media (min-width: 900px) {
-  .shops .postcard { width: min(600px, 100%); max-width: 600px; margin-left: auto; margin-right: auto; object-fit: contain; }
+  .shops .postcard { width: min(420px, 100%); max-width: 420px; margin-left: auto; margin-right: auto; object-fit: contain; }
 }
 .shops h3 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.35; }
 .shops .qr-note { margin: 0 0 12px; }

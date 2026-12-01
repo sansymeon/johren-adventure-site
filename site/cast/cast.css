@@ -25,8 +25,8 @@ body {
 }
 @media (min-width: 900px) {
   .cast-group img {
-    width: auto;
-    max-width: min(100%, 420px);
+    width: min(420px, 100%);
+    max-width: 420px;
     max-height: calc(100dvh - 9rem);
     height: auto;
     object-fit: contain;
