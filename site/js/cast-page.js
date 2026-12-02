@@ -16,8 +16,9 @@
     .then(function (data) {
       root.innerHTML = (data.groups || []).map(function (group) {
         var title = text(group.title);
+        var src = group.image;
         return '<article class="cast-group">' +
-          '<img src="' + group.image + '" alt="' + title.replace(/"/g, "&quot;") + '" width="' + (group.width || 1672) + '" height="' + (group.height || 941) + '">' +
+          '<a href="' + src + '"><img src="' + src + '" alt="' + title.replace(/"/g, "&quot;") + '" width="' + (group.width || 1672) + '" height="' + (group.height || 941) + '"></a>' +
           "<h2>" + title + "</h2>" +
           "<p>" + text(group.text) + "</p>" +
           "</article>";

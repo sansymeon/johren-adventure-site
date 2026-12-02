@@ -1,6 +1,6 @@
 /**
  * Fictional seaside bistro for the shop showcase.
- * Replace this object to present another restaurant, such as ビストロ・ミーヌ.
+ * Replace this object to present another sample shop.
  */
 window.TURBO_MERCHANT_DEMO = {
   id: "bistro-turbo",

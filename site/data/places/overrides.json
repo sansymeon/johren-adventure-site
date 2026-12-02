@@ -58,25 +58,6 @@
       "postcardId": "",
       "disabled": false
     },
-    "p_d9087d006ccbe087": {
-      "id": "p_d9087d006ccbe087",
-      "country": "japan",
-      "area": "fukuoka",
-      "type": "landmark",
-      "name": "ビストロ・ミーヌフランス料理",
-      "nameEn": "Bistro Mine Restaurant",
-      "description": "ビストロ・ミーヌレストラン",
-      "descriptionEn": "Bistro Mine French Restaurant",
-      "lat": 33.590699,
-      "lng": 130.377083,
-      "address": "荒戸二丁目, 黒門, 中央区, 福岡市, 福岡県, 810-0062, 日本",
-      "line": "",
-      "website": "",
-      "image": "",
-      "serviceTier": "",
-      "postcardId": "",
-      "disabled": false
-    },
     "p_861a7bdb9034551e": {
       "id": "p_861a7bdb9034551e",
       "country": "japan",
@@ -342,6 +323,26 @@
       "serviceTier": "",
       "postcardId": "",
       "disabled": false
+    },
+    "p_e5fa4b919ebcf03e": {
+      "id": "p_e5fa4b919ebcf03e",
+      "country": "japan",
+      "area": "fukuoka",
+      "type": "landmark",
+      "name": "大濠公園",
+      "nameEn": "Ōhori Park",
+      "description": "大濠公園",
+      "descriptionEn": "Ohori Park",
+      "lat": 33.586126,
+      "lng": 130.376327,
+      "address": "大濠公園, 中央区, 福岡市, 福岡県, 810-0051, 日本",
+      "line": "",
+      "website": "",
+      "image": "",
+      "serviceTier": "",
+      "postcardId": "",
+      "disabled": false,
+      "radiusMeters": 400
     }
   }
 }

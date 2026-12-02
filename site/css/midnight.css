@@ -194,6 +194,16 @@ body.midnight #sticker-album-view{
   background:var(--night);
   color:var(--ink);
 }
+body.midnight .sticker-album h2,
+body.midnight .act-label,
+body.midnight #sticker-detail h2,
+body.midnight #sticker-detail h3,
+.collection-view .sticker-album h2,
+.collection-view .act-label,
+.collection-view #sticker-detail h2,
+.collection-view #sticker-detail h3{
+  color:#E5B94F;
+}
 body.midnight .sticker-card,
 body.midnight .sticker-card .who,
 body.midnight .sticker-card .no{color:var(--ink)}

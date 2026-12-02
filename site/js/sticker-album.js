@@ -90,12 +90,20 @@
     host.appendChild(burst);
     setTimeout(function () { burst.remove(); }, 1600);
   }
+  function visibleNumber(item) {
+    if (!item) return "";
+    var value = String(item.displayNumber || "");
+    if (!value && /^\d{1,4}$/.test(String(item.number || ""))) value = String(item.number);
+    if (!value || value === item.id) return "";
+    return value;
+  }
   function card(item, owned, highlight, pageCast) {
     var text = words();
     var got = owned[item.id];
     var name = got ? (got.name[lang()] || got.name.ja || item[lang()] || item.ja || "") : "";
     var file = got ? (got.file || item.file || "") : "";
     var fresh = got && highlight === item.id;
+    var number = visibleNumber(item);
     var button = document.createElement("button");
     button.type = "button";
     button.className = "sticker-card" + (got ? " is-owned" : " is-empty") + (fresh ? " is-new" : "");
@@ -104,7 +112,7 @@
     if (got && !portrait) portrait = got.file || item.file || "";
     button.innerHTML = "<span class=\"frame\">" +
       (portrait ? "<img alt=\"\" src=\"" + esc(portrait) + "\" loading=\"lazy\">" : "<span class=\"mystery\">?</span>") +
-      "</span><span class=\"no\">No. " + esc(item.number) + "</span>" +
+      "</span>" + (number ? "<span class=\"no\">No. " + esc(number) + "</span>" : "") +
       "<span class=\"who\">" + esc(got ? name : "") + "</span>" +
       (fresh ? "<span class=\"fresh\">" + text.fresh + "</span>" : "") +
       (got && got.qty > 1 ? "<span class=\"fresh\">× " + got.qty + "</span>" : "");
@@ -313,9 +321,11 @@
     if (page >= pages) page = pages - 1;
     var slice = list.slice(page * pageSize, page * pageSize + pageSize);
     if (options.source === "show") showPageCast = slice;
-    var first = slice[0] ? slice[0].number : "";
-    var last = slice.length ? slice[slice.length - 1].number : "";
-    var pageLabel = text.page + (page + 1) + text.actWord + " · No. " + first + "–" + last;
+    var first = visibleNumber(slice[0]);
+    var last = visibleNumber(slice[slice.length - 1]);
+    var pageLabel = options.source === "presentation"
+      ? text.page + (page + 1) + text.actWord + (lang() === "en" ? " · Shop collection" : "・店舗コレクション")
+      : text.page + (page + 1) + text.actWord + (first || last ? " · No. " + first + "–" + last : "");
     var heading = options.heading === "" ? "" : "<h2>" + esc(options.heading || text.title) + "</h2>";
     host.innerHTML = heading + "<p class=\"sticker-progress\">" + text.progress + " " +
       count + " / " + (options.total || list.length) + "</p><div class=\"progress\" aria-hidden=\"true\"><i style=\"width:" +
@@ -415,9 +425,11 @@
       var list = data.characters || [];
       if (options.source === "presentation") {
         var shown = presentationOwned();
+        var presentationNumbers = { "show-bistro-mine": "001" };
         list = Object.keys(shown).map(function (id) {
           var item = shown[id];
-          return { id: id, number: id, file: item.file, ja: item.name.ja, en: item.name.en, kind: "collectible" };
+          var displayNumber = presentationNumbers[id] || (/^\d{1,4}$/.test(String(item.displayNumber || "")) ? String(item.displayNumber) : "");
+          return { id: id, number: displayNumber, displayNumber: displayNumber, file: item.file, ja: item.name.ja, en: item.name.en, kind: "collectible" };
         });
       }
       if (options.source === "merchant" || options.source === "preview") {
@@ -430,10 +442,11 @@
             if (!qty[edition.id]) return;
             list.push({
               id: edition.id,
-              number: edition.id,
+              number: /^\d{1,4}$/.test(String(edition.displayNumber || "")) ? String(edition.displayNumber) : "",
+              displayNumber: /^\d{1,4}$/.test(String(edition.displayNumber || "")) ? String(edition.displayNumber) : "",
               file: edition.file || "",
-              ja: ((edition.title && edition.title.ja) || edition.id) + (edition.edition && edition.edition.ja ? " · " + edition.edition.ja : ""),
-              en: ((edition.title && edition.title.en) || edition.id) + (edition.edition && edition.edition.en ? " · " + edition.edition.en : ""),
+              ja: ((edition.title && edition.title.ja) || "") + (edition.edition && edition.edition.ja ? " · " + edition.edition.ja : ""),
+              en: ((edition.title && edition.title.en) || "") + (edition.edition && edition.edition.en ? " · " + edition.edition.en : ""),
               kind: "collectible",
               qty: qty[edition.id]
             });
@@ -441,15 +454,16 @@
           (data.characters || []).forEach(function (character) {
             var cid = "CC-" + character.id;
             if (!qty[cid]) return;
-            list.push({ id: cid, number: cid, file: character.file, ja: character.ja, en: character.en, kind: "collectible", qty: qty[cid] });
+            list.push({ id: cid, number: /^\d{1,4}$/.test(String(character.number || "")) ? String(character.number) : "", displayNumber: /^\d{1,4}$/.test(String(character.number || "")) ? String(character.number) : "", file: character.file, ja: character.ja, en: character.en, kind: "collectible", qty: qty[cid] });
           });
           if (shop.rewardId && qty[shop.rewardId]) {
             list.push({
               id: shop.rewardId,
-              number: shop.rewardId,
+              number: "",
+              displayNumber: "",
               file: shop.sticker || "",
-              ja: (shop.name && shop.name.ja) || shop.rewardId,
-              en: (shop.name && shop.name.en) || shop.rewardId,
+              ja: (shop.name && shop.name.ja) || "",
+              en: (shop.name && shop.name.en) || "",
               kind: "collectible",
               qty: qty[shop.rewardId]
             });
