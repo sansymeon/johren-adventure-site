@@ -1256,3 +1256,22 @@ body.overlay-open .top-bar {
     padding-bottom: calc(8px + var(--safe-bottom));
   }
 }
+
+.merchant-puzzles { display: grid; gap: 18px; }
+.merchant-puzzle { margin: 0; }
+.merchant-puzzle-title { margin: 0 0 6px; font-size: 1.05rem; }
+.merchant-puzzle .puzzle-finished { margin-top: 4px; }
+.merchant-puzzle .btn-ghost { background: rgba(255, 255, 255, 0.16); color: #fff; margin: 6px 8px 0 0; }
+
+/* Optional Turbo introduction; independent of the map engine. */
+#app-title.turbo-about-trigger { display:flex; align-items:center; justify-content:center; gap:6px; min-height:40px; font-family:inherit; color:#173043; cursor:pointer; }
+#app-title.turbo-about-trigger img { height:25px; width:auto; flex:none; }
+#app-title.turbo-about-trigger:focus-visible { outline:3px solid #E5B94F; outline-offset:2px; }
+#turbo-about { box-sizing:border-box; width:min(420px, calc(100% - 32px)); max-height:calc(100% - 32px); overflow:auto; margin:auto; padding:24px; border:1px solid #E5B94F; border-radius:18px; background:#203247; color:#F6F0E4; box-shadow:0 12px 40px #0006; font-family:inherit; }
+#turbo-about::backdrop { background:rgba(0,0,0,.55); }
+#turbo-about .turbo-about-heading { display:flex; align-items:center; gap:12px; }
+#turbo-about .turbo-about-heading img { height:60px; width:auto; }
+#turbo-about h2 { margin:0; color:#E5B94F; font-size:1.35rem; }
+#turbo-about p { line-height:1.7; margin:16px 0; }
+#turbo-about button { width:100%; min-height:44px; border:0; border-radius:999px; background:#C92E39; color:white; font:inherit; font-weight:700; cursor:pointer; }
+#turbo-about a { display:block; text-align:center; margin-top:16px; color:#E5B94F; font-size:14px; }

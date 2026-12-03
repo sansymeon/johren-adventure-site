@@ -25,7 +25,7 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
 <link href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" rel="stylesheet"/>
 <link href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" rel="stylesheet"/>
-<link href="./css/discovery-map.css?v=20261201k" rel="stylesheet"/>
+<link href="./css/discovery-map.css?v=20261204a" rel="stylesheet"/>
 <link href="/css/midnight.css?v=20261201k" rel="stylesheet"/>
 <link href="./css/welcome.css" rel="stylesheet"/>
 </head>
@@ -128,7 +128,7 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <div aria-label="Where's Turbo discovery map" id="map" role="application"></div>
 <div class="top-bar">
 <div class="brand-row">
-<div class="brand" id="app-title"><img src="../media/turbo/turbo-standing-mark.webp" alt="" width="160" height="200" style="height:1.15em;width:auto;vertical-align:-0.25em" loading="lazy"> Where's Turbo?</div>
+<button class="brand turbo-about-trigger" id="app-title" type="button" aria-haspopup="dialog" aria-controls="turbo-about"><img src="../media/turbo/turbo-standing-mark.webp" alt="" width="160" height="200"> <span>Who's Turbo?</span> <span aria-hidden="true">ⓘ</span></button>
 <button aria-controls="map-filters" aria-expanded="false" class="controls-summary" id="controls-summary" type="button"><span id="controls-summary-text">Region &amp; Type</span></button>
 </div>
 <div class="map-filters" hidden="" id="map-filters">
@@ -242,7 +242,21 @@ html.skip-welcome #map-app{display:block!important;visibility:visible!important;
 <script src="/js/merchant-rewards.js?v=20261130b"></script>
 <script src="/js/sticker-album.js?v=20261130a"></script>
 <script src="./js/collection-screen.js?v=20261201k"></script>
-<script src="/js/nav.js"></script>
+<script src="/js/nav.js?v=20261204a"></script>
 <script src="./js/welcome.js"></script>
+<dialog id="turbo-about" aria-labelledby="turbo-about-title">
+  <div class="turbo-about-heading"><img src="../media/turbo/turbo-standing-mark.webp" alt="" width="160" height="200"><h2 id="turbo-about-title">Who's Turbo?</h2></div>
+  <p>Turbo is your adventure companion! Explore stations, churches, cultural landmarks, scenic places and shops. Check in at locations to collect puzzle pieces. Free to join, with no app download required.</p>
+  <form method="dialog"><button type="submit" autofocus>Back to map</button></form>
+  <a href="/en/">Learn more about Turbo Adventures</a>
+</dialog>
+<script>
+(function () {
+  var trigger = document.getElementById('app-title');
+  var dialog = document.getElementById('turbo-about');
+  trigger.addEventListener('click', function () { if (!dialog.open) dialog.showModal(); });
+  dialog.addEventListener('close', function () { trigger.focus(); });
+})();
+</script>
 </body>
 </html>
