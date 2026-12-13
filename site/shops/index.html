@@ -9,7 +9,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0e7884">
 <meta name="apple-mobile-web-app-title" content="ターボ">
-<meta name="description" content="ターボスポットへようこそ。マップへの無料掲載は、LINEまたはメールで申し込めます。"/>
+<meta name="description" content="ターボスポットへようこそ。無料掲載やオリジナルBGMについて、お気軽にご相談ください。"/>
 <title>お店の皆様へ · ターボアドベンチャーズ</title>
 <link rel="stylesheet" href="/css/info.css?v=shops19"/>
 </head>
@@ -23,36 +23,33 @@
 <p id="welcome-line">お店や施設を、ターボのマップの立ち寄り先としてお迎えします。</p>
 </div>
 </div>
-<p class="reassure">無料掲載から始められます。<br>有料サービスへのお申し込みは必要ありません。</p>
-<img class="postcard" src="/media/shops/postcard-front.jpg" width="641" height="433" alt="お手元のはがき">
+<p class="reassure">無料掲載から始められます。<br>まずはお気軽にご相談ください。</p>
+<img class="postcard"
+src="/media/shops/postcard-front.jpg"
+width="641" height="433"
+alt="ターボアドベンチャーズ紹介カード"
+style="display:block;width:100%;max-width:280px;height:auto;margin:16px auto;">
 </section>
 <section class="band listing">
 <div class="cast">
 <div class="copy">
 <h2>無料掲載</h2>
-<p>マップへの掲載は無料です。LINEでもメールでも申し込めます。掲載内容を確認してから、地図に追加します。LINE公式<span class="keep">アカウント</span>の友だち追加は任意です。</p>
+<p>ターボのマップへの基本掲載は無料です。お店や施設の新しい魅力を、一緒に発信してみませんか？</p>
 <div class="story">
 <p>ターボアドベンチャーズは、日本各地を巡りながら、発見・コレクション・パズル・作品づくりを楽しむサービスです。</p>
 <p>あなたのお店も、そんな冒険の立ち寄り先になりませんか？</p>
 <p><a href="/map/">ターボのマップを見る</a></p>
 </div>
-<div class="qr-note">
-<h3>このはがきのQRコードがお店専用に！</h3>
-<p>お手元のはがきのQRコードは、ご希望に応じて、後からお店専用のQRコードとしてご利用いただけます。</p>
-<p>まずは無料掲載から、お気軽にご参加ください。</p>
-</div>
-<div class="fields" id="apply">
-<label>はがき番号 <input id="card" name="card" type="text" inputmode="text" autocomplete="off"></label>
-<label>店舗名 <input id="shop" name="shop" type="text" autocomplete="organization"></label>
-<label>所在地 <input id="place" name="place" type="text" autocomplete="street-address"></label>
-<label>備考（任意） <textarea id="notes" name="notes"></textarea></label>
+<div class="qr-note" id="apply">
+<h3>まずはお気軽にご相談ください</h3>
+<p>無料掲載、オリジナルBGM、お店専用のキャラクターなど、ご興味のあるサービスについてご案内します。</p>
+<p>お問い合わせだけでも大歓迎です。</p>
 </div>
 <div class="apply">
-<button type="button" class="line-apply" id="line">LINEで申し込む</button>
-<a class="button" id="list" href="mailto:info@sansymeon.com">メールで申し込む</a>
+<a class="button line-apply" id="line" href="https://lin.ee/ygrO1oK" target="_blank" rel="noopener">LINEで相談する</a>
+<a class="button" href="mailto:info@sansymeon.com?subject=%E3%82%BF%E3%83%BC%E3%83%9C%20%E5%BA%97%E8%88%97%E5%90%91%E3%81%91%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%E3%82%BF%E3%83%BC%E3%83%9C%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC%E3%82%BA%E3%81%AE%E5%BA%97%E8%88%97%E5%90%91%E3%81%91%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AB%E8%88%88%E5%91%B3%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82%E8%A9%B3%E3%81%97%E3%81%84%E5%86%85%E5%AE%B9%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで相談する</a>
 </div>
-<p class="line-hint">LINEが開いたら、入力内容をご確認のうえ、送信ボタンを押してください。</p>
-<p class="note" id="copy-note" hidden></p>
+<p class="line-hint">LINEからお気軽にメッセージをお送りください。</p>
 </div>
 <img src="/media/heroes/transparent/colonel_blunderbuss_military.webp" width="1100" height="1100" alt="カーネル・ブランダーバス" loading="lazy">
 </div>
@@ -61,14 +58,26 @@
 <div class="cast cast-left">
 <img src="/media/heroes/transparent/miyabi_the_kimono_fox.webp" width="619" height="1100" alt="雅" loading="lazy">
 <div class="copy">
-<h2>さらに広がる楽しみ</h2>
-<p>ご希望があれば、こんなこともご一緒できます。</p>
+<h2>オリジナルBGM ＋ ターボ</h2>
+<p><strong>お店の魅力を、音楽と冒険で。</strong></p>
+<p>SanSymeon Productionsとの連携により、お店の雰囲気や季節に合わせたオリジナルBGMをご提供します。</p>
+
+<h3>月額 4,980円（税込）</h3>
+
 <ul class="offer">
-<li>オリジナルキャラクター</li>
+<li>毎月10曲のオリジナルBGM</li>
+<li>季節やお店の雰囲気に合わせたインストゥルメンタル8曲</li>
+<li>店舗名や地域名などを取り入れたオリジナルソング2曲</li>
+<li>お店専用のターボキャラクター</li>
 <li>お店専用QRコード</li>
 <li>月替わりカレンダー</li>
 <li>スポンサーパズル</li>
 </ul>
+
+<p>音楽だけでなく、お客様との新しいつながりも。</p>
+<p>ターボの店舗向け特典を追加料金なしでお楽しみいただけるプランです。</p>
+<p><a href="https://sansymeon.com/music/" target="_blank" rel="noopener">オリジナルBGMのサンプルを聴く</a></p>
+<p><small>サービス開始準備中。詳細はお気軽にお問い合わせください。</small></p>
 <p><a class="demo-link" id="demo" href="/shops/demo/">ビストロ・ターボの体験デモを見る</a></p>
 <p><a href="/shops/reward-demo/">お店のごほうび見本を見る</a></p>
 </div>
@@ -77,99 +86,14 @@
 <section class="band close">
 <div class="cast">
 <div class="copy">
-<p class="signoff">まずは無料掲載から。<br>お気軽にお問い合わせください！</p>
-<p class="again"><a href="#apply">申し込みへ戻る</a><a href="#line">LINEで申し込む</a></p>
+<p class="signoff">お店の魅力を、もっと楽しく。<br>まずはお気軽にご相談ください！</p>
+<p class="again"><a href="#apply">お問い合わせへ</a><a href="https://lin.ee/ygrO1oK" target="_blank" rel="noopener">LINEで相談する</a></p>
 </div>
 <img src="/media/heroes/transparent/dame_henrietta_cluckington_chicken.webp" width="942" height="1100" alt="ヘンリエッタ" loading="lazy">
 </div>
 </section>
 </main>
 <script src="/js/nav.js"></script>
-<script>
-(function () {
-  var found = (location.search || "").match(/[?&]card=(TA-\d{6})\b/);
-  var number = found ? found[1] : "";
-  var card = document.getElementById("card");
-  var welcome = document.getElementById("welcome-line");
-  if (number) {
-    card.value = number;
-    card.readOnly = true;
-    welcome.innerHTML = "はがきのQRコードを読み取って<span class=\"keep\">いただき</span>、ありがとうございます。";
-    document.getElementById("demo").href = "/shops/demo/?card=" + number;
-  }
-  function fields() {
-    return {
-      card: card.value.trim(),
-      shop: document.getElementById("shop").value.trim(),
-      place: document.getElementById("place").value.trim(),
-      notes: document.getElementById("notes").value.trim()
-    };
-  }
-  function message() {
-    var data = fields();
-    var lines = [
-      "はがき番号: " + data.card,
-      "店舗名: " + data.shop,
-      "所在地: " + data.place
-    ];
-    if (data.notes) lines.push("備考: " + data.notes);
-    lines.push("無料掲載希望");
-    return lines.join("\n");
-  }
-  function lineMessage() {
-    var data = fields();
-    return [
-      "ターボスポットへの無料掲載を希望します。",
-      "",
-      "はがき番号：" + data.card,
-      "店舗名：" + data.shop,
-      "所在地：" + data.place,
-      "備考：" + data.notes
-    ].join("\n");
-  }
-  var draftKey = "turbo.shopApply.v1";
-  function saveDraft() {
-    try { sessionStorage.setItem(draftKey, JSON.stringify(fields())); } catch (e) {}
-  }
-  function restoreDraft() {
-    var raw = "";
-    try { raw = sessionStorage.getItem(draftKey) || ""; } catch (e) { return; }
-    if (!raw) return;
-    var data = {};
-    try { data = JSON.parse(raw); } catch (e) { return; }
-    if (!number && data.card && !card.value) card.value = data.card;
-    ["shop", "place", "notes"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el.value && data[id]) el.value = data[id];
-    });
-    if (sessionStorage.getItem(draftKey + ".tried") === "1") {
-      var note = document.getElementById("copy-note");
-      note.hidden = false;
-      note.textContent = "入力内容は残っています。友だち追加のあとで戻った場合は、もう一度「LINEで申し込む」を押すと、同じ内容でチャットを開けます。";
-    }
-  }
-  restoreDraft();
-  function refreshMail() {
-    var subject = encodeURIComponent("マップへの無料掲載" + (number ? " " + number : ""));
-    document.getElementById("list").href = "mailto:info@sansymeon.com?subject=" + subject + "&body=" + encodeURIComponent(message());
-    var typed = card.value.trim();
-    document.getElementById("demo").href = /^TA-\d{6}$/.test(typed) ? "/shops/demo/?card=" + typed : "/shops/demo/";
-  }
-  ["shop", "place", "notes", "card"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", function () {
-      saveDraft();
-      refreshMail();
-    });
-  });
-  refreshMail();
-  document.getElementById("line").addEventListener("click", function () {
-    saveDraft();
-    try { sessionStorage.setItem(draftKey + ".tried", "1"); } catch (e) {}
-    refreshMail();
-    var url = "https://line.me/R/oaMessage/" + encodeURIComponent("@066ywqza") + "/?" + encodeURIComponent(lineMessage());
-    window.location.href = url;
-  });
-})();
-</script>
+
 </body>
 </html>

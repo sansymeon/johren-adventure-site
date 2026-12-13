@@ -9,7 +9,7 @@
 <link rel="manifest" href="/en/manifest.webmanifest">
 <meta name="theme-color" content="#0e7884">
 <meta name="apple-mobile-web-app-title" content="Turbo">
-<meta name="description" content="Welcome to Turbo Spots. Apply for a free map listing by LINE or by email."/>
+<meta name="description" content="Welcome to Turbo Spots. Contact us about free listings and personalized background music."/>
 <title>For shops · Turbo Adventures</title>
 <link rel="stylesheet" href="/css/info.css?v=shops19"/>
 </head>
@@ -23,36 +23,30 @@
 <p id="welcome-line">Shops and venues are welcome as stops on the Turbo map.</p>
 </div>
 </div>
-<p class="reassure">You can start with a free listing.<br>There is no need to apply for a paid service.</p>
-<img class="postcard" src="/media/shops/postcard-front.jpg" width="641" height="433" alt="The postcard you scanned">
+<p class="reassure">Start with a free listing.<br>Feel free to contact us.</p>
+<img class="postcard" src="/media/shops/postcard-front.jpg" width="641" height="433" alt="Turbo Adventures promotional postcard" style="display:block;width:100%;max-width:280px;height:auto;margin:16px auto;">
 </section>
 <section class="band listing">
 <div class="cast">
 <div class="copy">
 <h2>Free listing</h2>
-<p>A place on the map is free. Apply by LINE or by email. We review the application before the listing appears. Following the LINE account is optional.</p>
+<p>A basic listing on the Turbo map is free. Let us help more people discover your business.</p>
 <div class="story">
 <p>Turbo Adventures is a way to travel around Japan while enjoying discovery, collecting, puzzles, and making pictures.</p>
 <p>Could your shop be a stop on that adventure?</p>
 <p><a href="/map/index-en.html">See Turbo’s map</a></p>
 </div>
-<div class="qr-note">
-<h3>This postcard’s QR code can become your shop’s own!</h3>
-<p>The QR code on the postcard you have can later be used as your shop’s own QR code, if you wish. It does not change unless you ask.</p>
-<p>Please start with the free listing, and join in your own time.</p>
-</div>
-<div class="fields" id="apply">
-<label>Postcard number <input id="card" name="card" type="text" inputmode="text" autocomplete="off"></label>
-<label>Business name <input id="shop" name="shop" type="text" autocomplete="organization"></label>
-<label>Business address <input id="place" name="place" type="text" autocomplete="street-address"></label>
-<label>Additional comments (optional) <textarea id="notes" name="notes"></textarea></label>
+<div class="qr-note" id="apply">
+<h3>Let's start a conversation</h3>
+<p>Interested in a free listing, personalized background music or your own Turbo character? We'd love to hear from you.</p>
+<p>No registration or commitment is required.</p>
 </div>
 <div class="apply">
-<button type="button" class="line-apply" id="line">Apply via LINE</button>
-<a class="button" id="list" href="mailto:info@sansymeon.com">Apply via email</a>
+<a class="button line-apply" id="line" href="https://lin.ee/ygrO1oK" target="_blank" rel="noopener">Contact us via LINE</a>
+<a class="button" href="mailto:info@sansymeon.com?subject=Turbo%20Adventures%20-%20Business%20inquiry&amp;body=I%20am%20interested%20in%20your%20business%20services.%20Please%20tell%20me%20more.">Contact us by email</a>
 </div>
-<p class="line-hint">When LINE opens, please check the details and tap Send.</p>
-<p class="note" id="copy-note" hidden></p>
+<p class="line-hint">Feel free to send us a message on LINE.</p>
+
 </div>
 <img src="/media/heroes/transparent/colonel_blunderbuss_military.webp" width="1100" height="1100" alt="Colonel Blunderbuss" loading="lazy">
 </div>
@@ -61,14 +55,26 @@
 <div class="cast cast-left">
 <img src="/media/heroes/transparent/miyabi_the_kimono_fox.webp" width="619" height="1100" alt="Miyabi" loading="lazy">
 <div class="copy">
-<h2>More to enjoy</h2>
-<p>If you wish, we can also prepare these together.</p>
+<h2>Original BGM + Turbo</h2>
+<p><strong>Bring your business to life through music and adventure.</strong></p>
+<p>In collaboration with SanSymeon Productions, we provide original background music tailored to your business and the seasons.</p>
+
+<h3>¥4,980 per month (tax included)</h3>
+
 <ul class="offer">
-<li>Original characters</li>
-<li>A QR code of your own</li>
+<li>10 original music tracks every month</li>
+<li>8 instrumental tracks suited to your business and the season</li>
+<li>2 personalized songs featuring your business or local area</li>
+<li>Your own Turbo character</li>
+<li>A dedicated business QR code</li>
 <li>A monthly calendar</li>
-<li>A sponsored puzzle</li>
+<li>Sponsored puzzles</li>
 </ul>
+
+<p>More than music — new ways to connect with your customers.</p>
+<p>Enjoy Turbo's merchant benefits at no additional charge.</p>
+<p><a href="https://sansymeon.com/music/" target="_blank" rel="noopener">Listen to our original music samples</a></p>
+<p><small>Service launch in preparation. Please contact us for details.</small></p>
 <p><a class="demo-link" id="demo" href="/en/shops/demo/">See the Bistro Turbo demonstration</a></p>
 <p><a href="/en/shops/reward-demo/">See the shop reward demonstration</a></p>
 </div>
@@ -77,99 +83,14 @@
 <section class="band close">
 <div class="cast">
 <div class="copy">
-<p class="signoff">Start with the free listing.<br>Please just get in touch!</p>
-<p class="again"><a href="#apply">Back to the application</a><a href="#line">Apply via LINE</a></p>
+<p class="signoff">Bring more enjoyment to your business.<br>Let’s start a conversation!</p>
+<p class="again"><a href="#apply">Contact us</a><a href="https://lin.ee/ygrO1oK" target="_blank" rel="noopener">Contact us via LINE</a></p>
 </div>
 <img src="/media/heroes/transparent/dame_henrietta_cluckington_chicken.webp" width="942" height="1100" alt="Henrietta" loading="lazy">
 </div>
 </section>
 </main>
 <script src="/js/nav.js"></script>
-<script>
-(function () {
-  var found = (location.search || "").match(/[?&]card=(TA-\d{6})\b/);
-  var number = found ? found[1] : "";
-  var card = document.getElementById("card");
-  var welcome = document.getElementById("welcome-line");
-  if (number) {
-    card.value = number;
-    card.readOnly = true;
-    welcome.textContent = "Thank you for scanning the postcard QR code.";
-    document.getElementById("demo").href = "/en/shops/demo/?card=" + number;
-  }
-  function fields() {
-    return {
-      card: card.value.trim(),
-      shop: document.getElementById("shop").value.trim(),
-      place: document.getElementById("place").value.trim(),
-      notes: document.getElementById("notes").value.trim()
-    };
-  }
-  function message() {
-    var data = fields();
-    var lines = [
-      "Postcard: " + data.card,
-      "Business name: " + data.shop,
-      "Business address: " + data.place
-    ];
-    if (data.notes) lines.push("Additional comments: " + data.notes);
-    lines.push("Request for free map listing");
-    return lines.join("\n");
-  }
-  function lineMessage() {
-    var data = fields();
-    return [
-      "I would like a free listing on Turbo Spots.",
-      "",
-      "Postcard: " + data.card,
-      "Business name: " + data.shop,
-      "Business address: " + data.place,
-      "Additional comments: " + data.notes
-    ].join("\n");
-  }
-  var draftKey = "turbo.shopApply.v1";
-  function saveDraft() {
-    try { sessionStorage.setItem(draftKey, JSON.stringify(fields())); } catch (e) {}
-  }
-  function restoreDraft() {
-    var raw = "";
-    try { raw = sessionStorage.getItem(draftKey) || ""; } catch (e) { return; }
-    if (!raw) return;
-    var data = {};
-    try { data = JSON.parse(raw); } catch (e) { return; }
-    if (!number && data.card && !card.value) card.value = data.card;
-    ["shop", "place", "notes"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (!el.value && data[id]) el.value = data[id];
-    });
-    if (sessionStorage.getItem(draftKey + ".tried") === "1") {
-      var note = document.getElementById("copy-note");
-      note.hidden = false;
-      note.textContent = "Your details are still here. If adding the account interrupted the message, tap Apply via LINE again to open the chat with the same details.";
-    }
-  }
-  restoreDraft();
-  function refreshMail() {
-    var subject = encodeURIComponent("Free map listing" + (number ? " " + number : ""));
-    document.getElementById("list").href = "mailto:info@sansymeon.com?subject=" + subject + "&body=" + encodeURIComponent(message());
-    var typed = card.value.trim();
-    document.getElementById("demo").href = /^TA-\d{6}$/.test(typed) ? "/en/shops/demo/?card=" + typed : "/en/shops/demo/";
-  }
-  ["shop", "place", "notes", "card"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", function () {
-      saveDraft();
-      refreshMail();
-    });
-  });
-  refreshMail();
-  document.getElementById("line").addEventListener("click", function () {
-    saveDraft();
-    try { sessionStorage.setItem(draftKey + ".tried", "1"); } catch (e) {}
-    refreshMail();
-    var url = "https://line.me/R/oaMessage/" + encodeURIComponent("@066ywqza") + "/?" + encodeURIComponent(lineMessage());
-    window.location.href = url;
-  });
-})();
-</script>
+
 </body>
 </html>

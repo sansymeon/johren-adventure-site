@@ -24,7 +24,7 @@ window.TURBO_MERCHANT_DEMO = {
     en: "11:30–15:00 and 18:00–21:00 (closed Tuesday)"
   },
   mapUrl: "https://www.openstreetmap.org/search?query=%E7%B3%B8%E5%B3%B6%E5%B8%82",
-  lineUrl: "https://lin.ee/OaRJIzz",
+  lineUrl: "https://lin.ee/ygrO1oK",
   website: "yourstore.jp",
   artwork: {
     restaurant: "/shops/demo/bistro-turbo-cafe.jpg",

@@ -32,7 +32,7 @@
       calendarBody: "A calendar each month, combining a new illustration with a QR code. Use it in the shop, and as a reason for guests to come back.",
       puzzleTitle: "お店オリジナル応援パズル",
       puzzleBody: "An original five-piece puzzle for the shop. This Bistro Turbo example uses the Itoshima café illustration.",
-      recruiting: "Shops are invited to join. The paid extras are planned to begin once enough shops are taking part.",
+      recruiting: "Service launch in preparation. Please contact us for details.",
       storyTitle: "Visit a shop and collect a digital sticker!",
       storyBody: "Turbo Adventures is a collection game about exploring the city and gathering characters and pictures.",
       storyVisit: "Visit a participating shop and scan its QR code to receive a digital sticker as a memento of your visit.",
@@ -41,21 +41,21 @@
       stepSticker: "Receive a sticker",
       storyClose: "Guests leave with a memento, and a reason to come back.",
       storyEasy: "No app to install. No account to create.",
-      offer: "Early shops only · introductory price",
+      offer: "Two simple plans",
       guaranteeTitle: "Early shops · 12-month price guarantee",
       guarantee: "From the day a paid service starts, an early shop keeps the introductory price for 12 months.",
       noLock: "No minimum term and no cancellation fee.",
       noCharge: "There is no charge until the paid service begins.",
       monthlyNote: "The same in-store QR code reveals a new character every month, and gives guests a reason to come back.",
       later: "Any later price change will be announced in advance.",
-      choose: "Free listings use a blue discovery pin. Standard and Premium use the gold Turbo Spot pin. Character collection is part of Standard and Premium, through the shop’s QR.",
+      choose: "Free listings use a blue discovery pin. The Original BGM + Turbo package includes a gold merchant pin and in-store QR character collection.",
       studioTitle: "Give your shop a clearer shape.",
       studioBody: "Original music, shop artwork, character design, promotional videos, and other creative work can be made for your shop.",
       fictional: "Bistro Turbo is a fictional demonstration shop.",
       showTitle: "What this page demonstrates",
-      showItems: ["How Free, Standard and Premium listings can look", "The visit-and-collect experience for guests"],
+      showItems: ["Free listing and Original BGM + Turbo examples", "The visit-and-collect experience for guests"],
       laterTitle: "Paid services in preparation",
-      laterItems: ["Monthly plans", "Choosing a character", "A custom poster, calendar, sponsored puzzle and completion celebration"],
+      laterItems: ["Monthly plans", "Choosing a character", "A custom QR poster, calendar and sponsored puzzle"],
     } : {
       demo: "デモページ",
       preparing: "準備中",
@@ -72,7 +72,7 @@
       calendarBody: "毎月新しいイラストとQRコードを組み合わせたカレンダーをご用意します。店頭でのご案内や、お客様の再来店のきっかけづくりにご活用いただけます。",
       puzzleTitle: "お店オリジナル応援パズル",
       puzzleBody: "お店の魅力を伝えるオリジナルの5ピースパズルです。ビストロ・ターボの見本は、糸島のカフェのイラストです。",
-      recruiting: "参加店舗募集中！一定数の参加店舗が集まり次第、サービスを開始する予定です。",
+      recruiting: "サービス開始準備中。詳細はお気軽にお問い合わせください。",
       storyTitle: "お店を訪れて、デジタルステッカーを集めよう！",
       storyBody: "ターボ・アドベンチャーズは、街を探検しながらキャラクターや絵を集める、体験型コレクションゲームです。",
       storyVisit: "参加店舗を訪れ、お店のQRコードを読み取ることで、来店記念のデジタルステッカーを獲得できます。",
@@ -81,21 +81,21 @@
       stepSticker: "ステッカー獲得",
       storyClose: "お客様に、来店の記念と、また訪れたくなる楽しみを提供します。",
       storyEasy: "アプリのインストール・会員登録不要",
-      offer: "先行参加店舗限定・お試し価格",
+      offer: "2つのシンプルなプラン",
       guaranteeTitle: "先行参加店舗限定・12か月間の価格保証",
       guarantee: "先行参加店舗は、有料サービスのご利用開始から12か月間、お試し価格でご利用いただけます。",
       noLock: "最低契約期間・解約金なし。",
       noCharge: "有料サービスの提供開始までは、料金は発生しません。",
       monthlyNote: "同じ店内QRコードで毎月新しいキャラクターをゲット！お客様がまた訪れたくなる楽しみを提供します。",
       later: "その後の価格変更は、事前にお知らせします。",
-      choose: "無料掲載は青い発見ピンです。スタンダードとプレミアムは、ゴールドのターボスポットピンです。キャラクター集めは、店内のQRから。スタンダードとプレミアムのごほうびです。",
+      choose: "無料掲載は青い発見ピンです。オリジナルBGM ＋ ターボでは、ゴールドの店舗ピンと店内QRによるキャラクター集めをお楽しみいただけます。",
       studioTitle: "お店の魅力を、もっとカタチに。",
       studioBody: "オリジナルBGM、店舗アート、キャラクターデザイン、PR動画など、お店に合わせたクリエイティブサービスもご用意しています。",
       fictional: "ビストロ・ターボは、架空の見本店です。",
       showTitle: "このページでご覧いただくこと",
-      showItems: ["無料・スタンダード・プレミアムの掲載イメージ", "来店してステッカーを集める体験のご説明"],
+      showItems: ["無料掲載とオリジナルBGM ＋ ターボの掲載イメージ", "来店してステッカーを集める体験のご説明"],
       laterTitle: "準備中の有料サービス",
-      laterItems: ["月額のご利用", "キャラクターの選択", "オリジナルポスター、カレンダー、応援パズル、完成時のお祝い演出"],
+      laterItems: ["月額のご利用", "キャラクターの選択", "オリジナルQRポスター、カレンダー、応援パズル"],
     };
   }
 
@@ -167,8 +167,7 @@
       html += "</ul></section>";
     });
     html += "</div><p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
-    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"https://sansymeon.com/\">SanSymeon Studio</a></p></section>";
-    html += "<section class=\"guarantee\"><h2>" + text.guaranteeTitle + "</h2><p>" + text.guarantee + "</p><p>" + text.noLock + "</p><p>" + text.noCharge + "</p><p>" + text.later + "</p></section>";
+    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"https://sansymeon.com/music/\">SanSymeon Productions</a></p></section>";
     html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";
     html += "<p class=\"eyebrow\">" + t(merchant.category) + "</p>";
