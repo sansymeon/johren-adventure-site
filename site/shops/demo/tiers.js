@@ -87,6 +87,7 @@ window.TURBO_MERCHANT_TIERS = [
         "充実した店舗紹介ページ",
         "お店専用のキャラクター",
         "オリジナルQRポスター",
+        "店舗オリジナルのコレクションスタンプ",
         "月替わりカレンダー",
         "5ピースの応援パズル",
         "ウェブサイト・SNSへのリンク"
@@ -100,6 +101,7 @@ window.TURBO_MERCHANT_TIERS = [
         "Enhanced business profile",
         "Your own Turbo character",
         "Custom QR poster",
+        "Branded collectible stamps",
         "Monthly calendar",
         "Five-piece sponsored puzzle",
         "Website and social media links"
