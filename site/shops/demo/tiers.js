@@ -28,11 +28,50 @@ window.TURBO_MERCHANT_TIERS = [
     }
   },
   {
+    id: "light",
+    preparing: true,
+    label: {
+      ja: "ライトプラン",
+      en: "Light Plan"
+    },
+    price: {
+      ja: "月額2,980円（税込）",
+      en: "¥2,980 per month, tax included"
+    },
+    points: {
+      ja: [
+        "カタログ楽曲10曲",
+        "BGM利用証明書",
+        "ゴールドのターボスポットピン",
+        "店舗紹介ページ",
+        "店舗専用QRコード",
+        "ランダムなコレクションスタンプ"
+      ],
+      en: [
+        "10 catalogue tracks",
+        "BGM Usage Certificate",
+        "Gold Turbo Spot pin",
+        "Dedicated business profile",
+        "Dedicated merchant QR code",
+        "Random collectible stamps"
+      ]
+    },
+    features: {
+      intro: true,
+      enhanced: true,
+      hours: true,
+      map: true,
+      line: true,
+      restaurant: true,
+      collectible: true
+    }
+  },
+  {
     id: "premium",
     preparing: true,
     label: {
-      ja: "オリジナルBGM ＋ ターボ",
-      en: "Original BGM + Turbo"
+      ja: "シグネチャープラン",
+      en: "Signature Plan"
     },
     price: {
       ja: "月額4,980円（税込）",
@@ -40,9 +79,10 @@ window.TURBO_MERCHANT_TIERS = [
     },
     points: {
       ja: [
-        "毎月10曲のオリジナルBGM",
-        "インストゥルメンタル8曲",
+        "カタログ楽曲8曲",
         "お店に合わせたオリジナルソング2曲",
+        "毎月1本の縦型プロモーション動画とキャプション案",
+        "BGM利用証明書",
         "ゴールドのターボスポットピン",
         "充実した店舗紹介ページ",
         "お店専用のキャラクター",
@@ -52,9 +92,10 @@ window.TURBO_MERCHANT_TIERS = [
         "ウェブサイト・SNSへのリンク"
       ],
       en: [
-        "10 original music tracks every month",
-        "8 instrumental tracks",
+        "8 catalogue tracks",
         "2 personalized songs",
+        "One monthly vertical promotional video and suggested caption",
+        "BGM Usage Certificate",
         "Gold Turbo Spot pin",
         "Enhanced business profile",
         "Your own Turbo character",

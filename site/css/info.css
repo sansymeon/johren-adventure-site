@@ -71,7 +71,8 @@ ul { padding-left: 1.2em; }
   .shops .close p.signoff { grid-column: 1; grid-row: 2; margin: 0 0 8px; text-align: center; line-break: strict; font-size: 1rem; line-height: 1.45; }
   .shops .close p:not(.signoff) { grid-row: 3; }
   .shops h1 { font-size: 1.45rem; }
-  .shops p, .shops .offer, .shops .fields, .shops .apply, .shops .note, .shops .story, .shops .qr-note, .shops .again { grid-column: 1 / -1; }
+  .shops p, .shops h3, .shops .offer, .shops .fields, .shops .apply, .shops .note, .shops .story, .shops .qr-note, .shops .again, .shops details, .shops small { grid-column: 1 / -1; }
+  .shops h3 { margin: 10px 0 6px; }
   .shops .postcard { grid-column: 1 / -1; }
   .shops { line-height: 1.45; }
   .shops p, .shops li, .shops h3, .shops .reassure { line-height: 1.45; }

@@ -24,13 +24,13 @@
       line: "LINEでお問い合わせ",
       website: "Official Website",
       websiteNote: "A link to the shop’s own website. Not domain registration or hosting.",
-      qrTitle: "オリジナルQRコードポスター",
+      qrTitle: "Original QR poster",
       qrBody: "A cheerful illustrated QR poster for the counter or a table.",
-      collectTitle: "月替わりのコレクション",
+      collectTitle: "Monthly collection",
       collectBody: "Guests can collect a character as a memento of their visit. The shop chooses which character to feature.",
-      calendarTitle: "月替わりオリジナルカレンダー",
+      calendarTitle: "Monthly original calendar",
       calendarBody: "A calendar each month, combining a new illustration with a QR code. Use it in the shop, and as a reason for guests to come back.",
-      puzzleTitle: "お店オリジナル応援パズル",
+      puzzleTitle: "Original shop puzzle",
       puzzleBody: "An original five-piece puzzle for the shop. This Bistro Turbo example uses the Itoshima café illustration.",
       recruiting: "Service launch in preparation. Please contact us for details.",
       storyTitle: "Visit a shop and collect a digital sticker!",
@@ -41,21 +41,21 @@
       stepSticker: "Receive a sticker",
       storyClose: "Guests leave with a memento, and a reason to come back.",
       storyEasy: "No app to install. No account to create.",
-      offer: "Two simple plans",
+      offer: "Free listing, Light, and Signature",
       guaranteeTitle: "Early shops · 12-month price guarantee",
       guarantee: "From the day a paid service starts, an early shop keeps the introductory price for 12 months.",
       noLock: "No minimum term and no cancellation fee.",
       noCharge: "There is no charge until the paid service begins.",
       monthlyNote: "The same in-store QR code reveals a new character every month, and gives guests a reason to come back.",
       later: "Any later price change will be announced in advance.",
-      choose: "Free listings use a blue discovery pin. The Original BGM + Turbo package includes a gold merchant pin and in-store QR character collection.",
-      studioTitle: "Give your shop a clearer shape.",
-      studioBody: "Original music, shop artwork, character design, promotional videos, and other creative work can be made for your shop.",
+      choose: "Free listings use a blue discovery pin. Light and Signature include a gold merchant pin and in-store QR character collection. Signature adds a monthly vertical promotional video and suggested caption. Ongoing SNS account management is not included.",
+      studioTitle: "We don't just add music to your business. We create music for your business.",
+      studioBody: "See examples of our promotional work on the official SanSymeon YouTube channel and Facebook reels. Optional one-time Facebook business page setup is available; the price is on request.",
       fictional: "Bistro Turbo is a fictional demonstration shop.",
       showTitle: "What this page demonstrates",
-      showItems: ["Free listing and Original BGM + Turbo examples", "The visit-and-collect experience for guests"],
+      showItems: ["Free listing, Light Plan, and Signature Plan examples", "The visit-and-collect experience for guests"],
       laterTitle: "Paid services in preparation",
-      laterItems: ["Monthly plans", "Choosing a character", "A custom QR poster, calendar and sponsored puzzle"],
+      laterItems: ["Light and Signature monthly plans", "Choosing a character", "A custom QR poster, calendar and sponsored puzzle", "A monthly vertical promotional video with a suggested caption"],
     } : {
       demo: "デモページ",
       preparing: "準備中",
@@ -81,21 +81,21 @@
       stepSticker: "ステッカー獲得",
       storyClose: "お客様に、来店の記念と、また訪れたくなる楽しみを提供します。",
       storyEasy: "アプリのインストール・会員登録不要",
-      offer: "2つのシンプルなプラン",
+      offer: "無料掲載、ライト、シグネチャー",
       guaranteeTitle: "先行参加店舗限定・12か月間の価格保証",
       guarantee: "先行参加店舗は、有料サービスのご利用開始から12か月間、お試し価格でご利用いただけます。",
       noLock: "最低契約期間・解約金なし。",
       noCharge: "有料サービスの提供開始までは、料金は発生しません。",
       monthlyNote: "同じ店内QRコードで毎月新しいキャラクターをゲット！お客様がまた訪れたくなる楽しみを提供します。",
       later: "その後の価格変更は、事前にお知らせします。",
-      choose: "無料掲載は青い発見ピンです。オリジナルBGM ＋ ターボでは、ゴールドの店舗ピンと店内QRによるキャラクター集めをお楽しみいただけます。",
-      studioTitle: "お店の魅力を、もっとカタチに。",
-      studioBody: "オリジナルBGM、店舗アート、キャラクターデザイン、PR動画など、お店に合わせたクリエイティブサービスもご用意しています。",
+      choose: "無料掲載は青い発見ピンです。ライトとシグネチャーでは、ゴールドの店舗ピンと店内QRによるキャラクター集めをお楽しみいただけます。シグネチャーには毎月1本の縦型プロモーション動画とキャプション案が含まれます。SNSアカウントの継続運用は含みません。",
+      studioTitle: "お店に音楽をつけるのではなく、お店のために音楽をつくる。",
+      studioBody: "制作例は、サンシメオン・プロダクションの公式YouTubeとFacebookのリールでご覧いただけます。Facebookビジネスページの初回セットアップは任意で、料金はご相談ください。",
       fictional: "ビストロ・ターボは、架空の見本店です。",
       showTitle: "このページでご覧いただくこと",
-      showItems: ["無料掲載とオリジナルBGM ＋ ターボの掲載イメージ", "来店してステッカーを集める体験のご説明"],
+      showItems: ["無料掲載、ライトプラン、シグネチャープランの掲載イメージ", "来店してステッカーを集める体験のご説明"],
       laterTitle: "準備中の有料サービス",
-      laterItems: ["月額のご利用", "キャラクターの選択", "オリジナルQRポスター、カレンダー、応援パズル"],
+      laterItems: ["ライトとシグネチャーの月額プラン", "キャラクターの選択", "オリジナルQRポスター、カレンダー、応援パズル", "毎月1本の縦型プロモーション動画とキャプション案"],
     };
   }
 
@@ -167,7 +167,7 @@
       html += "</ul></section>";
     });
     html += "</div><p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
-    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"https://sansymeon.com/music/\">SanSymeon Productions</a></p></section>";
+    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"" + (lang === "en" ? "https://sansymeon.com/en/music/" : "https://sansymeon.com/music/") + "\">SanSymeon Productions</a> · <a href=\"https://www.youtube.com/@SanSymeonProductions\">YouTube</a> · <a href=\"https://www.facebook.com/profile.php?id=61570959950917&amp;sk=reels_tab\">Facebook</a></p></section>";
     html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";
     html += "<p class=\"eyebrow\">" + t(merchant.category) + "</p>";
@@ -190,7 +190,7 @@
     if (f.collectible) html += block(text.collectTitle, "<p>" + text.collectBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.collectible + "\" alt=\"\">");
     if (f.calendar) html += block(text.calendarTitle, "<p>" + text.calendarBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.calendar + "\" alt=\"\">");
     if (f.puzzle) html += block(text.puzzleTitle, "<p>" + text.puzzleBody + "</p><p class=\"soon\">" + text.recruiting + "</p><img class=\"natural\" src=\"" + merchant.artwork.puzzle + "\" alt=\"\"><p><a href=\"" + (lang === "en" ? "/en/guide/#puzzle" : "/guide/#puzzle") + "\">" + (lang === "en" ? "See how the 5, 10, 25 and 50 piece levels work" : "5・10・25・50ピースの進み方を見る") + "</a></p>");
-    if (card) html += "<p class=\"status\">" + (lang === "en" ? "Postcard " : "はがき ") + card + "</p>";
+    if (card) html += "<p class=\"status\">" + (lang === "en" ? "Card " : "カード ") + card + "</p>";
     html += "<section class=\"status\"><h2>" + text.showTitle + "</h2><ul>";
     text.showItems.forEach(function (item) { html += "<li>" + item + "</li>"; });
     html += "</ul><h2>" + text.laterTitle + "</h2><ul>";
