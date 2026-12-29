@@ -140,6 +140,23 @@
     return "<section class=\"card\"><h2>" + title + "</h2>" + body + "</section>";
   }
 
+  function musicStory(story) {
+    var example = story.example;
+    var image = "<img src=\"" + example.image + "\" width=\"" + example.width + "\" height=\"" + example.height + "\" alt=\"" + t(example.alt) + "\" loading=\"lazy\">";
+    var media = "<span class=\"k-media\">" + image + "</span>";
+    var link = "";
+    if (example.videoId) {
+      var url = "https://www.youtube.com/shorts/" + example.videoId;
+      media = "<a class=\"k-media\" href=\"" + url + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"" + t(example.watch) + "\">" + image + "<span class=\"k-play\" aria-hidden=\"true\">▶</span></a>";
+      link = "<div class=\"k-links\"><a class=\"k-link\" href=\"" + url + "\" target=\"_blank\" rel=\"noopener\">" + t(example.watch) + "</a></div>";
+    }
+    return "<section class=\"kyushu-theme k-feature k-demo\" id=\"signature-story\">" + media +
+      "<div class=\"k-body\"><div class=\"k-head\"><p class=\"k-series\">" + story.series + "</p><h2 class=\"k-title\">" + t(story.title) + "</h2></div>" +
+      "<p class=\"k-example\">" + t(example.label) + "</p>" +
+      "<p>" + t(story.body) + "</p><p>" + t(story.approach) + "</p>" + link +
+      "<p class=\"k-disclaimer\">" + t(story.disclaimer) + "</p></div></section>";
+  }
+
   function paint() {
     var tier = tierById(current);
     var f = tier.features;
@@ -162,11 +179,14 @@
     html += "<div class=\"plans\">";
     tiers.forEach(function (item) {
       html += "<section class=\"plan" + (item.id === tier.id ? " is-on" : "") + "\"><h2>" + t(item.label) + "</h2><p class=\"price\">" + t(item.price) + "</p><ul>";
-      t(item.points).forEach(function (point) { html += "<li>" + point + "</li>"; });
+      var featured = item.featuredPoint ? t(item.featuredPoint) : "";
+      t(item.points).forEach(function (point) { html += (point === featured ? "<li class=\"gold-point\">" : "<li>") + point + "</li>"; });
       if (item.highlight) html += "<li class=\"gold-point\">" + t(item.highlight) + "</li>";
       html += "</ul></section>";
     });
-    html += "</div><p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
+    html += "</div>";
+    if (f.musicStory && tier.musicStory) html += musicStory(tier.musicStory);
+    html += "<p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
     html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"" + (lang === "en" ? "https://sansymeon.com/en/music/" : "https://sansymeon.com/music/") + "\">SanSymeon Productions</a> · <a href=\"https://www.youtube.com/@SanSymeonProductions\">YouTube</a> · <a href=\"https://www.facebook.com/profile.php?id=61570959950917&amp;sk=reels_tab\">Facebook</a></p></section>";
     html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";
