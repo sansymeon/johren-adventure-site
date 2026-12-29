@@ -107,7 +107,50 @@ window.TURBO_MERCHANT_TIERS = [
         "Website and social media links"
       ]
     },
+    featuredPoint: {
+      ja: "毎月1本の縦型プロモーション動画とキャプション案",
+      en: "One monthly vertical promotional video and suggested caption"
+    },
+    musicStory: {
+      series: "Our Kyushu Love Story — 九州をめぐる恋物語",
+      title: {
+        ja: "音楽と物語で、お店の魅力を発信。",
+        en: "Share what makes your business special through music and story."
+      },
+      body: {
+        ja: "お店の写真や魅力を活かした、音楽付きの縦型プロモーション動画を毎月1本制作。SNSでお店を知ってもらう新しいきっかけをつくります。",
+        en: "Each month, we create one vertical promotional video with music, built around your photos and what makes your business special. It gives people a new way to discover you on social media."
+      },
+      approach: {
+        ja: "Ji-Ho（ジホ）などのバーチャルアーティストが登場する演出も、制作の方向性のひとつとしてご相談いただけます。毎月お届けするのは短い縦型動画です。",
+        en: "Featuring a virtual artist such as Ji-Ho is one possible creative approach, subject to consultation. Each monthly video is a short vertical clip."
+      },
+      disclaimer: {
+        ja: "※バーチャルアーティストの物語は、実在の観光地をモチーフにしたフィクションです。登場する施設や店舗との公式な提携を示すものではありません。",
+        en: "This virtual artist story is fictional and does not imply an official partnership with any featured establishment."
+      },
+      example: {
+        // Production example. Leave videoId empty to show only the preview image.
+        videoId: "Dvzjt7hzxCw",
+        image: "/media/shops/kyushu-love-story/itoshima.webp",
+        width: 720,
+        height: 1279,
+        label: {
+          ja: "制作例：Ji-Ho（ジホ）in 糸島",
+          en: "Production example: Ji-Ho in Itoshima"
+        },
+        alt: {
+          ja: "糸島の海辺で自撮りするバーチャルアーティスト、ジホとユイ",
+          en: "Virtual artists Ji-Ho and Yui taking a selfie by the sea in Itoshima"
+        },
+        watch: {
+          ja: "YouTubeで制作例を見る",
+          en: "Watch the example on YouTube"
+        }
+      }
+    },
     features: {
+      musicStory: true,
       intro: true,
       enhanced: true,
       hours: true,

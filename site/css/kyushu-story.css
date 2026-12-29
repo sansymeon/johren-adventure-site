@@ -1,0 +1,161 @@
+/* Musical storytelling for the merchant pages. Follows the SanSymeon homepage palette.
+   Replace /media/shops/kyushu-love-story/furuyu.webp to update the temporary Furuyu image. */
+.kyushu-theme {
+  --k-bg: #0e0d0b;
+  --k-card: #14120f;
+  --k-text: #f3ead6;
+  --k-soft: #d8d2c6;
+  --k-muted: #b7b1a6;
+  --k-gold: #d0aa5c;
+  --k-line: rgba(201, 164, 88, 0.4);
+  --k-serif: "Iowan Old Style", Palatino, "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  background: radial-gradient(ellipse 90% 50% at 50% 0, rgba(201, 164, 88, 0.14), transparent 70%), var(--k-bg);
+  color: var(--k-text);
+  border: 1px solid var(--k-line);
+}
+.shops section.kyushu-story {
+  margin: 0 0 18px;
+  padding: clamp(18px, 3.5vw, 32px);
+  border-radius: 28px;
+  min-width: 0;
+}
+.kyushu-theme p.k-series {
+  margin: 0 0 8px;
+  color: var(--k-gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+.kyushu-theme h2.k-title,
+.kyushu-theme h4.k-title {
+  margin: 0;
+  color: #fff8ea;
+  font-family: var(--k-serif);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  line-height: 1.4;
+}
+.kyushu-theme p.k-alt {
+  margin: 6px 0 0;
+  color: var(--k-muted);
+  font-family: var(--k-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.kyushu-theme ol.k-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.kyushu-theme ol.k-cards > li { margin: 0; min-width: 0; }
+.kyushu-theme a.k-card,
+.kyushu-theme a.k-card:visited {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 164, 88, 0.3);
+  border-radius: 14px;
+  background: var(--k-card);
+  color: var(--k-text);
+  text-decoration: none;
+}
+.kyushu-theme a.k-card:hover { border-color: var(--k-gold); text-decoration: none; }
+.kyushu-theme .k-media { position: relative; display: block; background: #000; }
+.kyushu-theme .k-media img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 0; }
+.kyushu-theme .k-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(12, 11, 10, 0.72);
+  border: 1px solid rgba(240, 217, 160, 0.8);
+  color: #fff8ea;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.kyushu-theme .k-caption { display: grid; gap: 3px; padding: 10px 12px 12px; min-width: 0; overflow-wrap: anywhere; }
+.kyushu-theme .k-place { color: var(--k-gold); font-size: 0.74rem; letter-spacing: 0.04em; line-height: 1.4; }
+.kyushu-theme .k-beat { color: var(--k-text); font-family: var(--k-serif); font-size: 0.98rem; line-height: 1.4; }
+.kyushu-theme .k-beat-alt { color: var(--k-muted); font-size: 0.8rem; line-height: 1.4; }
+.kyushu-theme .k-copy { margin: 22px 0 0; }
+.kyushu-theme p { color: var(--k-soft); }
+.kyushu-theme .k-copy p { margin: 0 0 0.8em; }
+.kyushu-theme .k-copy p.k-lead { color: #fff8ea; font-family: var(--k-serif); font-size: 1.12rem; line-height: 1.55; }
+.kyushu-theme .k-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 16px 0 0; }
+.kyushu-theme a.k-link,
+.kyushu-theme a.k-link:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid rgba(201, 164, 88, 0.7);
+  border-radius: 4px;
+  background: rgba(201, 164, 88, 0.16);
+  color: var(--k-text);
+  text-align: center;
+  text-decoration: none;
+}
+.kyushu-theme a.k-link:hover { background: rgba(201, 164, 88, 0.28); color: #fff8ea; text-decoration: none; }
+.kyushu-theme p.k-free { margin: 12px 0 0; font-size: 0.88rem; }
+.kyushu-theme a.k-link:focus-visible { outline: 2px solid var(--k-gold); outline-offset: 3px; }
+.kyushu-theme p.k-disclaimer { margin: 14px 0 0; color: var(--k-muted); font-size: 0.76rem; line-height: 1.55; }
+
+/* Signature Plan video callout and demo */
+.shops .offer li.k-featured-point { color: #E5B94F; font-weight: 800; }
+.k-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin: 6px 0 18px;
+  padding: 16px;
+  border-radius: 16px;
+  min-width: 0;
+}
+.k-feature .k-media { overflow: hidden; border-radius: 12px; border: 1px solid var(--k-line); }
+.k-feature a.k-media,
+.k-feature a.k-media:visited,
+.k-feature a.k-media:hover { color: #fff8ea; text-decoration: none; }
+.kyushu-theme h4.k-title { font-size: 1.2rem; margin: 0 0 8px; }
+.kyushu-theme.k-feature h2.k-title { font-size: 1.3rem; }
+.kyushu-theme .k-head .k-series { margin-bottom: 4px; }
+.k-feature p { margin: 0 0 0.7em; font-size: 0.95rem; }
+.k-feature .k-body { min-width: 0; }
+.kyushu-theme .k-head + p { margin-top: 10px; }
+.kyushu-theme p.k-example { color: var(--k-gold); font-weight: 700; font-size: 0.86rem; }
+.kyushu-theme h4.k-title { margin-bottom: 0; }
+.shops .offer li.k-featured-point::marker { color: #E5B94F; }
+.kyushu-theme .k-head h2.k-title { margin: 0; }
+
+.showcase .k-feature.k-demo {
+  grid-template-columns: 220px minmax(0, 1fr);
+  margin: 12px 0;
+  padding: 18px;
+}
+
+@media (max-width: 640px) {
+  .shops section.kyushu-story { margin-bottom: 10px; padding: 18px 14px; }
+  .kyushu-theme ol.k-cards { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  .kyushu-theme ol.k-cards a.k-card { flex-direction: row; align-items: center; }
+  .kyushu-theme ol.k-cards .k-media { flex: 0 0 124px; }
+  .k-feature,
+  .showcase .k-feature.k-demo { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .k-feature .k-body { display: contents; }
+  .k-feature .k-body > * { grid-column: 1 / -1; margin: 0; }
+  .kyushu-theme .k-head + p { margin-top: 0; }
+  .k-feature .k-body > .k-head { grid-column: 2; grid-row: 1; align-self: center; }
+  .k-feature .k-body > .k-disclaimer { margin-top: 2px; }
+  .kyushu-theme a.k-link { width: 100%; }
+}
