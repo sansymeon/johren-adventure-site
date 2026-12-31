@@ -41,21 +41,22 @@
       stepSticker: "Receive a sticker",
       storyClose: "Guests leave with a memento, and a reason to come back.",
       storyEasy: "No app to install. No account to create.",
-      offer: "Free listing, Light, and Signature",
+      offer: "Free basic listing",
       guaranteeTitle: "Early shops · 12-month price guarantee",
       guarantee: "From the day a paid service starts, an early shop keeps the introductory price for 12 months.",
       noLock: "No minimum term and no cancellation fee.",
-      noCharge: "There is no charge until the paid service begins.",
-      monthlyNote: "The same in-store QR code reveals a new character every month, and gives guests a reason to come back.",
+      noCharge: "A basic map listing is free.",
+      monthlyNote: "The same in-store QR code can reveal a new character and give guests a reason to come back.",
       later: "Any later price change will be announced in advance.",
-      choose: "Free listings use a blue discovery pin. Light and Signature include a gold merchant pin and in-store QR character collection. Signature adds a monthly vertical promotional video and suggested caption. Ongoing SNS account management is not included.",
-      studioTitle: "We don't just add music to your business. We create music for your business.",
-      studioBody: "See examples of our promotional work on the official SanSymeon YouTube channel and Facebook reels. Optional one-time Facebook business page setup is available; the price is on request.",
+      choose: "A free listing uses a blue discovery pin. Gold pins, in-store QR collections and other advanced features are optional examples, not part of the free listing.",
+      studioTitle: "Music, video, artwork and social media content",
+      studioBody: "Creative production is handled by SanSymeon Productions. Ongoing SNS account management is not included.",
       fictional: "Bistro Turbo is a fictional demonstration shop.",
       showTitle: "What this page demonstrates",
-      showItems: ["Free listing, Light Plan, and Signature Plan examples", "The visit-and-collect experience for guests"],
-      laterTitle: "Paid services in preparation",
-      laterItems: ["Light and Signature monthly plans", "Choosing a character", "A custom QR poster, calendar and sponsored puzzle", "A monthly vertical promotional video with a suggested caption"],
+      showItems: ["A free basic map listing", "The visit-and-collect experience for guests"],
+      laterTitle: "Optional examples",
+      laterItems: ["Gold merchant pin", "Choosing a character", "A custom QR poster, calendar and sponsored puzzle", "Promotional video and social media content from SanSymeon Productions"],
+      optionalNote: "These are examples of future or optional opportunities. They are not included in the free listing.",
     } : {
       demo: "デモページ",
       preparing: "準備中",
@@ -81,21 +82,22 @@
       stepSticker: "ステッカー獲得",
       storyClose: "お客様に、来店の記念と、また訪れたくなる楽しみを提供します。",
       storyEasy: "アプリのインストール・会員登録不要",
-      offer: "無料掲載、ライト、シグネチャー",
+      offer: "無料の基本掲載",
       guaranteeTitle: "先行参加店舗限定・12か月間の価格保証",
       guarantee: "先行参加店舗は、有料サービスのご利用開始から12か月間、お試し価格でご利用いただけます。",
       noLock: "最低契約期間・解約金なし。",
-      noCharge: "有料サービスの提供開始までは、料金は発生しません。",
-      monthlyNote: "同じ店内QRコードで毎月新しいキャラクターをゲット！お客様がまた訪れたくなる楽しみを提供します。",
+      noCharge: "地図への基本掲載は無料です。",
+      monthlyNote: "同じ店内QRコードで、毎月新しいキャラクターを楽しめる見本です。",
       later: "その後の価格変更は、事前にお知らせします。",
-      choose: "無料掲載は青い発見ピンです。ライトとシグネチャーでは、ゴールドの店舗ピンと店内QRによるキャラクター集めをお楽しみいただけます。シグネチャーには毎月1本の縦型プロモーション動画とキャプション案が含まれます。SNSアカウントの継続運用は含みません。",
-      studioTitle: "お店に音楽をつけるのではなく、お店のために音楽をつくる。",
-      studioBody: "制作例は、サンシメオン・プロダクションの公式YouTubeとFacebookのリールでご覧いただけます。Facebookビジネスページの初回セットアップは任意で、料金はご相談ください。",
+      choose: "無料掲載は青い発見ピンです。ゴールドの店舗ピン、店内QRのコレクション、そのほかの発展的な機能は任意の見本であり、無料掲載には含まれません。",
+      studioTitle: "音楽、映像、アート、SNS向けコンテンツ",
+      studioBody: "制作はSanSymeon Productionsが担当します。SNSアカウントの継続運用は含みません。",
       fictional: "ビストロ・ターボは、架空の見本店です。",
       showTitle: "このページでご覧いただくこと",
-      showItems: ["無料掲載、ライトプラン、シグネチャープランの掲載イメージ", "来店してステッカーを集める体験のご説明"],
-      laterTitle: "準備中の有料サービス",
-      laterItems: ["ライトとシグネチャーの月額プラン", "キャラクターの選択", "オリジナルQRポスター、カレンダー、応援パズル", "毎月1本の縦型プロモーション動画とキャプション案"],
+      showItems: ["無料の基本掲載", "来店してステッカーを集める体験のご説明"],
+      laterTitle: "任意の見本",
+      laterItems: ["ゴールドの店舗ピン", "キャラクターの選択", "オリジナルQRポスター、カレンダー、応援パズル", "SanSymeon Productionsによるプロモーション映像とSNS向けコンテンツ"],
+      optionalNote: "これらは今後の任意のご案内や見本です。無料掲載に含まれる特典ではありません。",
     };
   }
 
@@ -158,9 +160,8 @@
   }
 
   function paint() {
-    var tier = tierById(current);
+    var tier = tierById("free");
     var f = tier.features;
-    var look = f.puzzle ? "card distinctive" : (f.enhanced ? "card enhanced" : "card");
     var html = "";
     html += "<p><span class=\"badge\">" + text.fictional + "</span></p>";
     html += "<section class=\"story\"><h2>" + text.storyTitle + "</h2><p>" + text.storyBody + "</p><p>" + text.storyVisit + "</p>";
@@ -168,48 +169,31 @@
     html += "<p>" + text.storyClose + "</p><p class=\"easy\">" + text.storyEasy + "</p></section>";
     html += stickerStrip(lang);
     html += "<p class=\"offer\">" + text.offer + "</p>";
-    html += "<div class=\"selector\" role=\"group\" aria-label=\"" + text.demo + "\">";
-    tiers.forEach(function (item) {
-      var pressed = item.id === tier.id;
-      html += "<button type=\"button\" data-tier=\"" + item.id + "\" aria-pressed=\"" + pressed + "\"><strong>" + t(item.label) + "</strong><br>" + t(item.price);
-      if (item.preparing) html += "<br><small>" + text.preparing + "</small>";
-      html += "</button>";
-    });
-    html += "</div>";
-    html += "<div class=\"plans\">";
-    tiers.forEach(function (item) {
-      html += "<section class=\"plan" + (item.id === tier.id ? " is-on" : "") + "\"><h2>" + t(item.label) + "</h2><p class=\"price\">" + t(item.price) + "</p><ul>";
-      var featured = item.featuredPoint ? t(item.featuredPoint) : "";
-      t(item.points).forEach(function (point) { html += (point === featured ? "<li class=\"gold-point\">" : "<li>") + point + "</li>"; });
-      if (item.highlight) html += "<li class=\"gold-point\">" + t(item.highlight) + "</li>";
-      html += "</ul></section>";
-    });
-    html += "</div>";
-    if (f.musicStory && tier.musicStory) html += musicStory(tier.musicStory);
-    html += "<p class=\"monthly-note\">" + text.monthlyNote + "</p><p class=\"choose\">" + text.choose + "</p>";
-    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"" + (lang === "en" ? "https://sansymeon.com/en/music/" : "https://sansymeon.com/music/") + "\">SanSymeon Productions</a> · <a href=\"https://www.youtube.com/@SanSymeonProductions\">YouTube</a> · <a href=\"https://www.facebook.com/profile.php?id=61570959950917&amp;sk=reels_tab\">Facebook</a></p></section>";
-    html += "<div class=\"shop-profile\"><article class=\"" + look + "\">";
+    html += "<section class=\"plan is-on\"><h2>" + t(tier.label) + "</h2><p class=\"price\">" + t(tier.price) + "</p><ul>";
+    t(tier.points).forEach(function (point) { html += "<li>" + point + "</li>"; });
+    html += "</ul></section>";
+    html += "<p class=\"choose\">" + text.choose + "</p>";
+    html += "<section class=\"studio-note\"><h2>" + text.studioTitle + "</h2><p>" + text.studioBody + "</p><p><a href=\"" + (lang === "en" ? "https://sansymeon.com/en/shops/" : "https://sansymeon.com/shops/") + "\">SanSymeon Productions</a></p></section>";
+    html += "<div class=\"shop-profile\"><article class=\"card\">";
     if (f.restaurant) html += "<img class=\"wide\" src=\"" + merchant.artwork.restaurant + "\" alt=\"\">";
     html += "<p class=\"eyebrow\">" + t(merchant.category) + "</p>";
     html += "<h1>" + t(merchant.name) + "</h1>";
-    if (f.enhanced) html += "<p>" + t(merchant.introEnhanced) + "</p>";
-    else if (f.intro) html += "<p>" + t(merchant.intro) + "</p>";
+    if (f.intro) html += "<p>" + t(merchant.intro) + "</p>";
     html += "<p>" + t(merchant.address) + "</p>";
     if (f.hours) html += "<p><strong>" + text.hours + "</strong><br>" + t(merchant.hours) + "</p>";
     html += "</article>";
-    if (f.map || f.line || (f.website && merchant.website)) {
+    if (f.map || f.line) {
       html += "<div class=\"contact-row\">";
       if (f.map) html += "<a class=\"map-btn\" href=\"" + merchant.mapUrl + "\">" + text.map + "</a>";
       if (f.line) html += "<a class=\"line-btn\" href=\"" + merchant.lineUrl + "\">LINEでお問い合わせ</a>";
-      if (f.website && merchant.website) html += "<span class=\"site-btn\" role=\"group\" aria-label=\"" + text.website + "\"><span>" + text.website + "</span><span>" + merchant.website + "</span></span>";
       html += "</div>";
-      if (f.website && merchant.website) html += "<p class=\"hint\">" + text.websiteNote + "</p>";
     }
     html += "</div>";
-    if (f.qrPoster) html += block(text.qrTitle, "<p>" + text.qrBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.qrPoster + "\" alt=\"\">");
-    if (f.collectible) html += block(text.collectTitle, "<p>" + text.collectBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.collectible + "\" alt=\"\">");
-    if (f.calendar) html += block(text.calendarTitle, "<p>" + text.calendarBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.calendar + "\" alt=\"\">");
-    if (f.puzzle) html += block(text.puzzleTitle, "<p>" + text.puzzleBody + "</p><p class=\"soon\">" + text.recruiting + "</p><img class=\"natural\" src=\"" + merchant.artwork.puzzle + "\" alt=\"\"><p><a href=\"" + (lang === "en" ? "/en/guide/#puzzle" : "/guide/#puzzle") + "\">" + (lang === "en" ? "See how the 5, 10, 25 and 50 piece levels work" : "5・10・25・50ピースの進み方を見る") + "</a></p>");
+    html += "<p class=\"choose\">" + text.optionalNote + "</p>";
+    html += block(text.qrTitle, "<p>" + text.qrBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.qrPoster + "\" alt=\"\">");
+    html += block(text.collectTitle, "<p>" + text.collectBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.collectible + "\" alt=\"\">");
+    html += block(text.calendarTitle, "<p>" + text.calendarBody + "</p><img class=\"compact\" src=\"" + merchant.artwork.calendar + "\" alt=\"\">");
+    html += block(text.puzzleTitle, "<p>" + text.puzzleBody + "</p><img class=\"natural\" src=\"" + merchant.artwork.puzzle + "\" alt=\"\"><p><a href=\"" + (lang === "en" ? "/en/guide/#puzzle" : "/guide/#puzzle") + "\">" + (lang === "en" ? "See how the 5, 10, 25 and 50 piece levels work" : "5・10・25・50ピースの進み方を見る") + "</a></p>");
     if (card) html += "<p class=\"status\">" + (lang === "en" ? "Card " : "カード ") + card + "</p>";
     html += "<section class=\"status\"><h2>" + text.showTitle + "</h2><ul>";
     text.showItems.forEach(function (item) { html += "<li>" + item + "</li>"; });
@@ -217,12 +201,6 @@
     text.laterItems.forEach(function (item) { html += "<li>" + item + "</li>"; });
     html += "</ul><p>" + text.noCharge + "</p></section>";
     root.innerHTML = html;
-    root.querySelectorAll("[data-tier]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        current = button.getAttribute("data-tier");
-        paint();
-      });
-    });
   }
 
   paint();
