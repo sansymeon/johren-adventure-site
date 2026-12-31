@@ -62,7 +62,7 @@ ul { padding-left: 1.2em; }
   .shops .welcome img, .shops .more img { grid-column: 1; }
   .shops .listing img { grid-column: 2; }
   .shops .close img { grid-column: 1; grid-row: 1; width: 128px; }
-  .shops .more h2 { font-size: 1.08rem; white-space: nowrap; }
+  .shops .more h2 { font-size: 1.08rem; white-space: normal; }
   .shops .keep { white-space: nowrap; }
   .shops h1, .shops h2, .shops .signoff, .shops p, .shops .offer, .shops .fields, .shops .apply, .shops .note { min-width: 0; }
   .shops h1, .shops h2 { grid-row: 1; align-self: center; margin: 0; line-break: strict; }
