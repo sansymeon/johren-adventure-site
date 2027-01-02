@@ -21,6 +21,10 @@ The Git branch above now matches the public files on the 2 January 2027 producti
 
 Do not deploy a Johren change until the pending reconciliation has been reviewed and approved.
 
+Netlify is still configured with production branch `main` and publish directory `/`. Those settings have not been changed. See `docs/NETLIFY.md`.
+
+The intended permanent branch is `main`, but only after automatic production deployment is stopped, the publish directory is `site`, and the consolidation is approved. Until then, `cursor/turbo-merchant-discovery-ac84` remains the working production branch.
+
 ## Commercial split
 
 - SanSymeon Productions: merchant acquisition, music, art, and SNS promotion.

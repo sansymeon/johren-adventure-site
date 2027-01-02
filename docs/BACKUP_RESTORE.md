@@ -27,7 +27,15 @@ GitHub is not a backup of those files.
 4. Keep the public merchant file with the same date.
 5. Do not put `admin.secret` in the dated public backup that might be shared.
 
-A public-only copy of the live merchant registry and media was taken on 2 January 2027. It is not a substitute for the private postcard registry.
+A public-only copy of the live merchant registry and media was taken on 2 January 2027. The downloadable archive is `johren-production-backup-2027-01-02.tar.gz`. Check it with `sha256sum -c SHA256SUMS` after unpacking. It is not a substitute for the private postcard registry.
+
+To back up the whole published website, without deploying:
+
+```sh
+python3 tools/backup-published-site.py /path/to/backup-folder
+```
+
+That records the current Netlify deploy id. Keep that id for rollback. Some English pages are rewritten when downloaded, so the deploy id is the reliable restore point for the live site.
 
 ## Restore
 

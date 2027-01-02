@@ -11,6 +11,9 @@ Read these before changing Johren / Turbo Adventures.
 Rules:
 
 - Do not deploy Johren except with `tools/publish-site.sh`, and not until Steve approves.
+- Run `sh tools/publish-site.sh --dry-run` before any publish.
+- Do not change Netlify production settings without Steve's approval.
+- Do not merge Johren onto `main` until automatic production deployment is stopped and the publish directory is `site`.
 - Do not commit `admin.secret`, artwork masters, or the private postcard registry.
 - Do not delete or renumber TS-000004, TA-000099, or any other existing merchant or QR id.
 - Do not treat GitHub `main` as the live Johren site.

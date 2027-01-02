@@ -16,6 +16,8 @@ SanSymeon Productions is a separate site. The split is in `docs/CROSS_SITE_GUIDE
 | Start Admin | `docs/ADMIN_TOOLS.md` |
 | Publish or roll back | `docs/DEPLOYMENT.md` |
 | Backup | `docs/BACKUP_RESTORE.md` |
+| Netlify settings | `docs/NETLIFY.md` |
+| Update the ThinkPad | `docs/THINKPAD_UPDATE.md` |
 | If something fails | `docs/TROUBLESHOOTING.md` |
 | Player progress | `docs/player-data.md` |
 
@@ -32,7 +34,7 @@ Check the office computer with `sh tools/check-operations.sh`.
 
 ## Publish
 
-Publish Johren only with `tools/publish-site.sh`, after review. Do not use a direct `netlify deploy` command. GitHub `main` is not the live Johren site.
+Publish Johren only with `tools/publish-site.sh`, after a successful `sh tools/publish-site.sh --dry-run` and after review. Do not use a direct `netlify deploy` command. GitHub `main` is not yet the live Johren site.
 
 ## Private files
 

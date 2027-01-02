@@ -15,10 +15,15 @@ GitHub does not publish this site. Publishing uploads the local `site/` folder.
 Use only:
 
 ```sh
-tools/publish-site.sh
+sh tools/publish-site.sh --dry-run
+sh tools/publish-site.sh
 ```
 
-That script checks player progress, then uploads `site/` only. Do not run `netlify deploy` yourself.
+The dry run checks the repository, the `site/` folder, private-file rules, and the public merchant and QR records. It does not publish. A failed check stops publication.
+
+The publish script then checks player progress and uploads `site/` only. Do not run `netlify deploy` yourself.
+
+Netlify's current Git settings are recorded in `docs/NETLIFY.md`. Those settings have not been changed. Do not merge to `main` until automatic production deployment is stopped and the publish directory is `site`.
 
 Admin home can run the same script after the word `PUBLISH` is typed.
 
