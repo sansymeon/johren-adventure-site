@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/media/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111D2D">
+<link rel="stylesheet" href="/css/midnight.css">
+<meta name="apple-mobile-web-app-title" content="ターボ">
+<meta content="ターボ・アドベンチャーズの遊び方。日本全国のデジタルスタンプラリーです。マップを開いて、現地でスタンプを集めます。" name="description"/>
+<title>ターボ・アドベンチャーズの遊び方</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{max-width:720px;margin:auto;padding:16px 16px 64px}
+h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.25;margin:8px 0 12px}
+.cta{display:block;max-width:420px;margin:0 auto 8px;padding:15px 16px;border-radius:999px;text-align:center;text-decoration:none;font-weight:850}
+.support{text-align:center;margin:0 0 8px;font-weight:750;color:var(--muted)}
+h2{font-size:1.25rem;margin:28px 0 8px}
+.pin{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pin img{width:36px;height:36px;object-fit:contain;flex:none}
+.pin p{margin:4px 0 0;color:var(--muted)}
+.note{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pair figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pair img{width:100%;height:auto;display:block;border-radius:10px}
+@media(min-width:900px){.pair img{width:auto;max-width:100%;max-height:min(42vh,320px);object-fit:contain;margin-inline:auto}}
+.pair figcaption{margin-top:6px;font-weight:750;font-size:.92rem;text-align:center;line-height:1.35}
+.imagine{margin:0;color:var(--muted);font-size:.9rem}
+.links{display:grid;gap:8px;margin-top:8px}
+.links a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;font-weight:750}
+.demo{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:.75rem}
+.foot{text-align:center;margin-top:28px;font-size:.88rem}
+</style>
+</head>
+<body class="midnight">
+<main class="shell">
+<p class="support">ターボ・アドベンチャーズ</p>
+<h1>ターボ・アドベンチャーズの遊び方</h1>
+<p>日本全国で楽しめるデジタルスタンプラリーです。駅、空港、文化・歴史の場所、景勝地、参加しているお店を巡って、スタンプを集めます。</p>
+<a class="cta" href="/map/?map=turbo">マップを開いて冒険スタート！</a>
+<p class="support">参加無料・登録不要・アプリのダウンロード不要</p>
+
+<h2>1. マップを開こう</h2>
+<p>地図で、鉄道の駅、空港、文化・歴史の場所、景勝地、参加しているお店を探せます。地図を見るだけなら、位置情報の許可はいりません。</p>
+
+<h2>2. 現地でスタンプを集めよう</h2>
+<p>マップのピンを目印に、現地でGPSチェックイン！訪れた場所のスタンプがマイコレクションに残ります。</p>
+<p>スタンプは1か所につき1回集めることができます。</p>
+<p>列車内や建物内では、GPSが届きにくい場合があります。そんなときは、外に出て周辺を探検してみましょう！</p>
+
+<h2>3. マップのピンを見分けよう</h2>
+<div class="pin"><img src="/img/map/station.webp" alt=""><div><strong>鉄道の駅</strong><p>駅のピンです。現地でGPSチェックインすると、鉄道のスタンプになります。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_green_pin.webp" alt=""><div><strong>文化・歴史</strong><p>緑のピンです。敷地の中に入らなくても、現地でGPSチェックインできます。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_blue_pin.webp" alt=""><div><strong>発見スポット</strong><p>青のピンは、景勝地や地域のおすすめスポットです。近くでGPSチェックイン！敷地内に入ったり、入店したりする必要はありません。</p></div></div>
+<div class="pin"><span style="font-size:28px;line-height:1" aria-hidden="true">✈</span><div><strong>空港</strong><p>飛行機の印です。現地でGPSチェックインすると、空港のスタンプになります。</p></div></div>
+<div class="pin"><img src="/img/map/turbo/turbo_gold_pin.webp" alt=""><div><strong>ターボスポット</strong><p>金のピンは、キャラクターがもらえるお店の目印です。営業時間内にお店を訪れて、店内のQRコードからキャラクターをゲット！</p><p><a href="/shops/reward-demo/">店内QRコードでキャラクターをゲットする体験はこちら！ <span class="demo">見本</span></a></p></div></div>
+
+<h2 id="puzzle">4. パズルを完成させよう</h2>
+<div class="pair">
+<figure>
+<img src="/media/guide/shop_puzzle_before.png" alt="ピースが3つ開いたカフェの絵" width="1254" height="1254">
+<figcaption>ピースを集めよう！（3/5）</figcaption>
+</figure>
+<figure>
+<img src="/media/guide/shop_puzzle_after.png" alt="完成したカフェの絵" width="1254" height="1254">
+<figcaption>パズル完成！（5/5）</figcaption>
+</figure>
+</div>
+<p class="imagine">イメージです。実際のパズルは、四角いタイルで進みます。</p>
+<p>新しい場所でスタンプを集めるたびに、パズルのピースが1つ開きます。</p>
+<p>まずは5ピースからスタート！</p>
+<p>10ピース、25ピース、50ピースと、レベルごとに異なる絵が登場します。その後も新しい50ピースのパズルにチャレンジできます。</p>
+<p>完成した絵はマイコレクションに残ります。</p>
+<p>5 → 10 → 25 → 50 → 50 → …</p>
+<p>鉄道・空港・文化や歴史・発見スポット、それぞれのパズルを楽しめます。</p>
+
+<h2>5. キャラクターを集めよう</h2>
+<p>お店を巡って、個性豊かなキャラクターを集めよう！集めた仲間はマイコレクションでいつでも楽しめます。</p>
+<p><a href="/shops/reward-demo/">お店のごほうびを見る <span class="demo">見本</span></a></p>
+
+<h2>6. マイシアターを楽しもう</h2>
+<p>集めた仲間がステージに大集合！あなただけのマイシアターを楽しもう！</p>
+<p><a href="/collection-demo/">ステージを見る <span class="demo">見本</span></a></p>
+
+<h2>7. オリジナルシーンをつくろう</h2>
+<p>お気に入りのキャラクターと背景を組み合わせて、あなただけのオリジナルシーンをつくろう！</p>
+<p><a href="/create/?mode=demo">シーンをつくってみる <span class="demo">見本</span></a></p>
+
+<h2>楽しく遊ぶために</h2>
+<div class="note">
+<p>参加は無料です。登録も、アプリのダウンロードもいりません。マイルやポイントは貯まりません。</p>
+<p>集めた場所、パズル、キャラクターは、このブラウザの中に保存されます。別の端末には移りません。</p>
+<p>ブラウザのデータを削除すると、コレクションも消える場合があります。</p>
+<p>駅、お店、神社やお寺など、その場所のルールと、周りの人への思いやりを守って遊んでください。</p>
+</div>
+<p class="foot"><a href="/shops/">お店として参加する方は、お店のページをご覧ください。</a></p>
+
+<a class="cta" href="/map/?map=turbo">マップを開いて冒険スタート！</a>
+<p class="foot"><a href="/">ホーム</a> · <a href="/about/">このサービスについて</a> · <a href="/en/guide/" lang="en">English</a></p>
+</main>
+<script src="/js/nav.js"></script>
+</body>
+</html>

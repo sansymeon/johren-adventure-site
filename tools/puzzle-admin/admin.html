@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbo Admin · Puzzle</title>
+  <style>
+    :root { color-scheme: light; --ink:#16332f; --bar:#123e3a; --paper:#f6f3ec; --line:#d5d0c4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+    header { background: var(--bar); color: #f4fbf8; padding: 16px 20px; }
+    header p { margin: 4px 0 0; opacity: .85; }
+    main { max-width: 960px; margin: 0 auto; padding: 20px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+    nav span, nav button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; }
+    nav .soon { opacity: .45; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    img.preview { max-width: 100%; height: auto; background: #eee; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff; cursor: pointer; }
+    .card.is-on { outline: 3px solid #0e7884; }
+    .card img { width: 100%; height: 90px; object-fit: cover; }
+    button, input[type=password] { font: inherit; }
+    button { background: #0e7884; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; }
+    button.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    label { display: block; margin: 8px 0; }
+    .hidden { display: none; }
+    code { font-size: 14px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .tabs button.is-on { outline: 3px solid #0e7884; }
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .panels { grid-template-columns: 1fr; } }
+    .panel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; }
+    .panel img.preview { width: 100%; min-height: 220px; max-height: 360px; object-fit: contain; background: #123e3a; }
+    .panel img.preview.portrait { display: block; width: auto; max-width: 220px; min-height: 0; height: auto; max-height: 420px; aspect-ratio: 9 / 16; object-fit: contain; }
+    .panel .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    #picker { position: fixed; inset: 0; background: rgba(0,0,0,.45); }
+    #picker .sheet { max-width: 920px; margin: 40px auto; background: var(--paper); border-radius: 12px; padding: 16px; max-height: calc(100vh - 80px); overflow: auto; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Turbo Admin Centre</strong>
+  <p>Local only. This page is not on johrenadventure.com.</p>
+</header>
+<main>
+  <form id="login">
+    <section>
+      <h1>Admin sign-in</h1>
+      <label>Password <input id="password" name="password" type="password" autocomplete="current-password"></label>
+      <button type="submit">Sign in</button>
+      <p id="login-error"></p>
+    </section>
+  </form>
+  <div id="app" class="hidden">
+    <nav>
+      <a href="/studio/">Creator Studio</a>
+      <a href="#puzzle">Puzzle Manager</a>
+      <a href="/create-demo">Create Demo</a>
+      <a href="/artwork">Artwork Library</a>
+      <a href="/map">Map Manager</a>
+      <a href="/postcards">Postcard Studio</a>
+      <a href="/postcards/registry">QR Registry</a>
+      <a href="/merchant">Merchant Manager</a>
+      <a href="/demo-merchants">Merchant rewards</a>
+      <a href="http://127.0.0.1:8765/demo/merchant-qr/">Demonstration QR sheet</a>
+      <a href="/settings">Settings</a>
+      <a href="/backup">Backup / Restore</a>
+      <button type="button" class="ghost" id="logout">Sign out</button>
+    </nav>
+    <section>
+      <h1>Turbo Admin</h1>
+      <p id="admin-status">Loading server status…</p>
+      <p>Everything for routine work is in this project folder. Master images are the local copy in <code>artwork/</code>, taken from <code>japanese.jp/turbo_adventure</code>. The originals were not deleted.</p>
+      <h2>Publish the public site</h2>
+      <p>This publishes only <code>site/</code>. Artwork, this admin, passwords, and backups stay on this computer.</p>
+      <label>Type PUBLISH to confirm <input id="publish-confirm" type="text" autocomplete="off"></label>
+      <button type="button" id="publish">Publish to johrenadventure.com</button>
+      <p id="publish-status"></p>
+    </section>
+    <section id="puzzle">
+      <h1>Puzzle Manager</h1>
+      <p>Each level has a primary picture, a final reveal, and a 9:16 wallpaper reward. Choosing one does not change the other. A puzzle already in progress keeps the reward it was given. A level can still be saved without a wallpaper. Publishing stays on the Admin Centre publish control.</p>
+      <div class="tabs" id="level-tabs">
+        <button type="button" data-level="5">5 pieces</button>
+        <button type="button" data-level="10">10 pieces</button>
+        <button type="button" data-level="25">25 pieces</button>
+        <button type="button" data-level="50">50 pieces</button>
+      </div>
+      <div class="panels">
+        <div class="panel">
+          <h2>Primary Puzzle Image</h2>
+          <img id="primary-img" class="preview" alt="">
+          <p id="primary-path"></p>
+          <div class="actions">
+            <button type="button" id="choose-primary">Choose from Library</button>
+            <button type="button" class="ghost" id="upload-primary">Upload Image</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Final Reveal Image (optional)</h2>
+          <img id="reveal-img" class="preview" alt="">
+          <p id="reveal-path"></p>
+          <div class="actions">
+            <button type="button" id="choose-reveal">Choose from Library</button>
+            <button type="button" class="ghost" id="upload-reveal">Upload Image</button>
+            <button type="button" class="ghost" id="remove-reveal">Remove Image</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Wallpaper Reward (9:16)</h2>
+          <img id="wallpaper-img" class="preview portrait" alt="">
+          <p id="wallpaper-path"></p>
+          <p id="wallpaper-warning"></p>
+          <div class="actions">
+            <button type="button" id="choose-wallpaper">Choose from Library</button>
+            <button type="button" class="ghost" id="upload-wallpaper">Upload Image</button>
+            <button type="button" class="ghost" id="remove-wallpaper">Remove Image</button>
+          </div>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button type="button" id="save-level">Save Configuration</button>
+        <button type="button" class="ghost" id="test-level">Test Puzzle</button>
+      </div>
+      <p id="status"></p>
+      <input id="file-primary" type="file" accept="image/jpeg,image/png" hidden>
+      <input id="file-reveal" type="file" accept="image/jpeg,image/png" hidden>
+      <input id="file-wallpaper" type="file" accept="image/jpeg,image/png" hidden>
+    </section>
+    <section>
+      <h2>Backup</h2>
+      <button type="button" class="ghost" id="backup">Export settings</button>
+      <label>Restore <input id="restore" type="file" accept="application/json"></label>
+    </section>
+    <div id="picker" class="hidden">
+      <div class="sheet">
+        <h2 id="picker-title">Choose from Library</h2>
+        <div id="library" class="grid"></div>
+        <button type="button" class="ghost" id="picker-close">Close</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+var state = { config: null, library: [], level: "5", drafts: {}, target: "image" };
+
+function show(id, on) {
+  document.getElementById(id).classList.toggle("hidden", !on);
+}
+
+async function api(path, options) {
+  options = options || {};
+  options.credentials = "include";
+  var response = await fetch(path, options);
+  var body = await response.json();
+  if (!response.ok) throw new Error(body.error || "Error");
+  return body;
+}
+
+function copyLevel(row) {
+  var copy = {
+    image: row.image,
+    imageWidth: row.imageWidth,
+    imageHeight: row.imageHeight
+  };
+  if (row.revealImage) {
+    copy.revealImage = row.revealImage;
+    copy.revealImageWidth = row.revealImageWidth;
+    copy.revealImageHeight = row.revealImageHeight;
+  }
+  if (row.wallpaper) {
+    copy.wallpaper = row.wallpaper;
+    copy.wallpaperWidth = row.wallpaperWidth;
+    copy.wallpaperHeight = row.wallpaperHeight;
+  }
+  return copy;
+}
+
+function draft() {
+  return state.drafts[state.level];
+}
+
+function paint() {
+  document.querySelectorAll("#level-tabs button").forEach(function (button) {
+    button.classList.toggle("is-on", button.getAttribute("data-level") === state.level);
+  });
+  var row = draft();
+  document.getElementById("primary-img").src = "/preview" + row.image + "?t=" + Date.now();
+  document.getElementById("primary-path").textContent = row.image + " · " + row.imageWidth + "×" + row.imageHeight;
+  var reveal = document.getElementById("reveal-img");
+  if (row.revealImage) {
+    reveal.hidden = false;
+    reveal.src = "/preview" + row.revealImage + "?t=" + Date.now();
+    document.getElementById("reveal-path").textContent = row.revealImage + " · " + row.revealImageWidth + "×" + row.revealImageHeight;
+  } else {
+    reveal.hidden = true;
+    reveal.removeAttribute("src");
+    document.getElementById("reveal-path").textContent = "No final reveal image";
+  }
+  var wall = document.getElementById("wallpaper-img");
+  if (row.wallpaper) {
+    wall.hidden = false;
+    wall.src = "/preview" + row.wallpaper + "?t=" + Date.now();
+    document.getElementById("wallpaper-path").textContent = row.wallpaper + " · " + row.wallpaperWidth + "×" + row.wallpaperHeight;
+  } else {
+    wall.hidden = true;
+    wall.removeAttribute("src");
+    document.getElementById("wallpaper-path").textContent = "No wallpaper yet";
+  }
+  document.getElementById("wallpaper-warning").textContent = row.wallpaper
+    ? ""
+    : "This level has no wallpaper. Saving is still allowed, and a puzzle already started keeps its assigned reward.";
+}
+
+function openPicker(target) {
+  state.target = target;
+  var titles = {
+    reveal: "Final reveal image for the " + state.level + "-piece level",
+    wallpaper: "Wallpaper reward for the " + state.level + "-piece level"
+  };
+  document.getElementById("picker-title").textContent = titles[target]
+    || ("Primary image for the " + state.level + "-piece level");
+  var box = document.getElementById("library");
+  box.innerHTML = "";
+  state.library.forEach(function (item) {
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.innerHTML = '<img alt="" src="/preview' + item.path + '"><div>' + item.name + '</div>';
+    card.addEventListener("click", function () {
+      applyImage(target, item);
+      show("picker", false);
+    });
+    box.appendChild(card);
+  });
+  show("picker", true);
+}
+
+function applyImage(target, item) {
+  var row = draft();
+  if (target === "reveal") {
+    row.revealImage = item.path;
+    row.revealImageWidth = item.width;
+    row.revealImageHeight = item.height;
+  } else if (target === "wallpaper") {
+    row.wallpaper = item.path;
+    row.wallpaperWidth = item.width;
+    row.wallpaperHeight = item.height;
+  } else {
+    row.image = item.path;
+    row.imageWidth = item.width;
+    row.imageHeight = item.height;
+  }
+  document.getElementById("status").textContent = "Draft updated. Save Configuration to keep it.";
+  paint();
+}
+
+document.getElementById("login").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  try {
+    await api("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: document.getElementById("password").value })
+    });
+    await openApp();
+  } catch (error) {
+    document.getElementById("login-error").textContent = error.message;
+  }
+});
+
+async function openApp() {
+  var data = await api("/api/puzzle");
+  state.config = data.config;
+  state.library = data.library;
+  ["5", "10", "25", "50"].forEach(function (level) {
+    state.drafts[level] = copyLevel(data.config.levels[level]);
+  });
+  show("login", false);
+  show("app", true);
+  paint();
+}
+
+document.querySelectorAll("#level-tabs button").forEach(function (button) {
+  button.addEventListener("click", function () {
+    state.level = button.getAttribute("data-level");
+    document.getElementById("status").textContent = "";
+    paint();
+  });
+});
+
+document.getElementById("choose-primary").addEventListener("click", function () { openPicker("image"); });
+document.getElementById("choose-reveal").addEventListener("click", function () { openPicker("reveal"); });
+document.getElementById("choose-wallpaper").addEventListener("click", function () { openPicker("wallpaper"); });
+document.getElementById("picker-close").addEventListener("click", function () { show("picker", false); });
+
+document.getElementById("upload-primary").addEventListener("click", function () {
+  document.getElementById("file-primary").click();
+});
+document.getElementById("upload-reveal").addEventListener("click", function () {
+  document.getElementById("file-reveal").click();
+});
+document.getElementById("upload-wallpaper").addEventListener("click", function () {
+  document.getElementById("file-wallpaper").click();
+});
+
+async function uploadInto(input, target) {
+  var file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  var raw = await fetch("/api/upload", {
+    method: "POST",
+    headers: { "Content-Type": "multipart/form-data; boundary=turboadmin" },
+    body: fileForm(file)
+  });
+  var payload = await raw.json();
+  if (!raw.ok) {
+    document.getElementById("status").textContent = payload.error;
+    return;
+  }
+  state.library.unshift(payload);
+  applyImage(target, payload);
+}
+
+document.getElementById("file-primary").addEventListener("change", function () { uploadInto(this, "image"); });
+document.getElementById("file-reveal").addEventListener("change", function () { uploadInto(this, "reveal"); });
+document.getElementById("file-wallpaper").addEventListener("change", function () { uploadInto(this, "wallpaper"); });
+
+document.getElementById("remove-reveal").addEventListener("click", function () {
+  delete draft().revealImage;
+  delete draft().revealImageWidth;
+  delete draft().revealImageHeight;
+  document.getElementById("status").textContent = "Final reveal removed from this draft. Save Configuration to apply it.";
+  paint();
+});
+document.getElementById("remove-wallpaper").addEventListener("click", function () {
+  delete draft().wallpaper;
+  delete draft().wallpaperWidth;
+  delete draft().wallpaperHeight;
+  document.getElementById("status").textContent = "Wallpaper removed from this draft. Save Configuration to apply it.";
+  paint();
+});
+
+document.getElementById("save-level").addEventListener("click", async function () {
+  var row = draft();
+  var data = await api("/api/puzzle-level", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      level: state.level,
+      image: row.image,
+      revealImage: row.revealImage || "",
+      wallpaper: row.wallpaper || ""
+    })
+  });
+  state.config = data.config;
+  state.drafts[state.level] = copyLevel(data.config.levels[state.level]);
+  document.getElementById("status").textContent = row.wallpaper
+    ? "Saved the " + state.level + "-piece level. Publish from Admin Centre when you want it on the public site."
+    : "Saved the " + state.level + "-piece level without a wallpaper. Add a 9:16 wallpaper when you have one. Publish from Admin Centre when you want it on the public site.";
+  paint();
+});
+
+document.getElementById("test-level").addEventListener("click", function () {
+  var saved = state.config.levels[state.level];
+  var row = draft();
+  var dirty = saved.image !== row.image ||
+    (saved.revealImage || "") !== (row.revealImage || "") ||
+    (saved.wallpaper || "") !== (row.wallpaper || "");
+  if (dirty && !window.confirm("This level has unsaved changes. Test the saved pictures?")) return;
+  location.href = "/puzzle-test?level=" + state.level;
+});
+
+function fileForm(file) {
+  var boundary = "turboadmin";
+  var head = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"" + file.name + "\"\r\nContent-Type: " + file.type + "\r\n\r\n";
+  return new Blob([head, file, "\r\n--" + boundary + "--\r\n"]);
+}
+
+document.getElementById("backup").addEventListener("click", function () {
+  var blob = new Blob([JSON.stringify(state.config, null, 2)], { type: "application/json" });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "puzzle-config-backup.json";
+  link.click();
+});
+
+document.getElementById("restore").addEventListener("change", async function () {
+  var text = await this.files[0].text();
+  var data = await api("/api/restore", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: text
+  });
+  state.config = data.config;
+  ["5", "10", "25", "50"].forEach(function (level) {
+    state.drafts[level] = copyLevel(data.config.levels[level]);
+  });
+  document.getElementById("status").textContent = "Restored.";
+  paint();
+});
+
+document.getElementById("publish").addEventListener("click", async function () {
+  var word = document.getElementById("publish-confirm").value;
+  var status = document.getElementById("publish-status");
+  if (word !== "PUBLISH") {
+    status.textContent = "Type PUBLISH before deploying.";
+    return;
+  }
+  status.textContent = "Publishing site/ …";
+  try {
+    var data = await api("/api/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirm: "PUBLISH" })
+    });
+    status.textContent = data.ok ? "Published." : "Publish failed. " + (data.output || "");
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+
+document.getElementById("logout").addEventListener("click", async function () {
+  await api("/api/logout", { method: "POST" });
+  show("app", false);
+  show("login", true);
+});
+
+api("/api/session").then(function (data) {
+  if (data.ok) openApp();
+}).catch(function () {});
+fetch("/api/status").then(function (response) { return response.json(); }).then(function (data) {
+  var line = document.getElementById("admin-status");
+  if (line) line.textContent = data.address + " · started " + data.started + " · code " + data.version;
+}).catch(function () {});
+</script>
+</body>
+</html>

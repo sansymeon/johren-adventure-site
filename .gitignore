@@ -1,0 +1,15 @@
+# Local master artwork. Not part of the site and not deployed.
+# Public web images stay in site/ (including site/media, site/img/map, and pin/mascot WebP files).
+/artwork/
+/admin.secret
+/tools/puzzle-admin/backups/
+/tools/puzzle-admin/data/
+/tools/postcard-studio/data/
+/tools/merchant-register/
+
+# Local Netlify folder
+.netlify
+
+# Railway audit downloads and generated previews. Not part of the site.
+/tools/railway-import/cache/
+/tools/railway-import/preview/

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/media/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/en/manifest.webmanifest">
+<meta name="theme-color" content="#0e7884">
+<meta name="apple-mobile-web-app-title" content="Turbo">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Create · Turbo Adventures</title>
+  <link rel="stylesheet" href="/create/engine/studio.css">
+  <link rel="stylesheet" href="/create/engine/play.css?v=20261201q">
+</head>
+<body class="play-page" data-scene-format="landscape">
+  <div id="play-gate" class="play-gate">
+    <div class="play-gate-card">
+      <p class="play-kicker">Turbo Adventures</p>
+      <h1>Create</h1>
+      <p class="play-invite">Make a picture with your favorite characters.</p>
+      <a class="play-go" href="?mode=demo">Try It Now</a>
+      <a class="play-go play-go-second" href="?mode=collection">My Collection</a>
+      <a class="play-more" href="/map/index-en.html?map=turbo">Collect More Pictures!</a>
+    </div>
+  </div>
+  <div id="play-welcome" class="play-welcome" hidden></div>
+  <div id="play-choose" class="play-choose" hidden>
+    <header class="play-top">
+      <p class="play-kicker">Turbo Adventures</p>
+      <h1>My Art Studio</h1>
+      <p class="play-format-note">Play freely with the pictures you've collected!</p>
+      <h2 class="play-subhead">Let's choose a picture!</h2>
+    </header>
+    <div class="play-grid" id="play-grid"></div>
+    <footer class="play-foot">
+      <p class="play-bg-note" id="play-bg-note">Background</p>
+      <button type="button" class="play-go" id="play-arrange-btn">Arrange My Scene</button>
+      <a class="play-more" href="/map/index-en.html?map=turbo">Collect More Pictures!</a>
+    </footer>
+    <p class="creator-soon"><strong>Calling All Creators!</strong><span>Bring your artwork into the world of Turbo Adventures!</span><b>COMING SOON</b></p>
+  </div>
+  <div id="play-arrange" class="play-arrange" hidden>
+    <div class="stage-column">
+      <div class="stage-fit">
+        <div class="stage" id="stage" data-format="landscape">
+          <p class="stage-hint"></p>
+          <div class="layers"></div>
+        </div>
+      </div>
+    </div>
+    <aside class="play-side">
+      <p class="play-format-note">16:9</p>
+      <div class="play-tools" id="play-tools" hidden>
+        <p class="play-selected" id="play-selected-name"></p>
+        <div class="play-tool-row play-group-scale">
+          <button type="button" class="play-tool" data-action="resize-up">Larger</button>
+          <button type="button" class="play-tool" data-action="resize-down">Smaller</button>
+        </div>
+        <div class="play-tool-row play-group-art">
+          <button type="button" class="play-tool" data-action="flip">Flip</button>
+          <button type="button" class="play-tool" data-action="shadow">Shadow</button>
+          <button type="button" class="play-tool" data-action="send-backward">Back</button>
+          <button type="button" class="play-tool" data-action="bring-forward">Forward</button>
+          <button type="button" class="play-tool" data-action="remove-layer">Remove</button>
+        </div>
+      </div>
+      <div class="play-bg-tools" id="play-bg-tools" hidden>
+        <div class="play-tool-row">
+          <button type="button" class="play-tool" data-action="bg-zoom-out">Zoom −</button>
+          <button type="button" class="play-tool" data-action="bg-zoom-in">Zoom +</button>
+          <button type="button" class="play-tool" data-action="bg-reset">Reset</button>
+        </div>
+      </div>
+      <div class="play-bar">
+        <div class="play-group">
+          <button type="button" class="play-bar-btn" id="play-add-btn">Choose Assets</button>
+        </div>
+        <div class="play-group play-group-orient">
+          <button type="button" class="play-bar-btn" id="play-format-land">Landscape</button>
+          <button type="button" class="play-bar-btn" id="play-format-port">Portrait</button>
+        </div>
+        <div class="play-group play-group-save">
+          <button type="button" class="play-bar-btn play-bar-primary" data-action="export-jpeg">Save Image</button>
+          <button type="button" class="play-bar-btn" data-action="share-jpeg">Share Image</button>
+        </div>
+        <a class="play-more" href="/map/index-en.html?map=turbo">Collect More Pictures!</a>
+      </div>
+      <p class="creator-soon"><strong>Calling All Creators!</strong><span>Bring your artwork into the world of Turbo Adventures!</span><b>COMING SOON</b></p>
+    </aside>
+  </div>
+  <div id="play-preview" class="play-preview" hidden>
+    <div class="play-preview-card">
+      <button type="button" class="play-preview-close" data-action="close-preview">Close</button>
+      <div class="play-preview-figure"><img id="play-preview-img" alt=""></div>
+      <p id="play-preview-name" class="play-preview-name"></p>
+      <button type="button" class="play-go" id="play-preview-add" data-action="preview-use">Add to Scene</button>
+    </div>
+  </div>
+  <p id="play-status" class="play-status" role="status" hidden></p>
+  <button type="button" id="play-welcome-start" hidden></button>
+  <script src="/map/js/image-share.js"></script>
+  <script src="/create/engine/catalogue-data.js"></script>
+  <script src="/create/engine/cutout.js"></script>
+  <script src="/create/engine/editor.js"></script>
+  <script src="/create/engine/play.js?v=20261201p"></script>
+  <script src="/js/nav.js"></script>
+</body>
+</html>

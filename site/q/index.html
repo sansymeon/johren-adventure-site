@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/media/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e7884">
+<meta name="apple-mobile-web-app-title" content="ターボ">
+  <link rel="stylesheet" href="/css/midnight.css">
+<title>ターボアドベンチャーズ</title>
+  <style>
+    body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: #f6f3ec; color: #17332f; }
+    main { max-width: 36rem; margin: 0 auto; padding: 32px 20px; }
+    a { color: #0e7884; }
+  </style>
+</head>
+<body class="midnight">
+<main>
+  <h1>ターボアドベンチャーズ</h1>
+  <p id="message">カードを確認しています。</p>
+  <div id="fallback" hidden>
+    <p lang="ja">ご利用ありがとうございます。このQRコードは、まだお店につながっていないか、準備中です。お店や施設の皆様は、下のご案内をご覧ください。</p>
+    <p lang="en">Thank you for scanning. This QR code is not linked to a shop yet, or it is still being prepared. If you run a shop or venue, please see our introduction below.</p>
+  </div>
+  <p><a id="shops" href="/shops/">お店の皆様へ（ご案内）</a><br><a id="shops-en" href="/en/shops/">For shops and venues (English)</a></p>
+</main>
+<script>
+(function () {
+  var id = location.pathname.replace(/\/+$/, "").split("/").pop();
+  var message = document.getElementById("message");
+  var fallback = document.getElementById("fallback");
+  function friendly() {
+    message.hidden = true;
+    fallback.hidden = false;
+  }
+  if (!/^TA-\d{6}$/.test(id)) {
+    friendly();
+    return;
+  }
+  var shops = document.getElementById("shops");
+  var shopsEn = document.getElementById("shops-en");
+  if (shops) shops.href = "/shops/?card=" + id;
+  if (shopsEn) shopsEn.href = "/en/shops/?card=" + id;
+  fetch("/data/qr/destinations.json", { cache: "no-cache" })
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var entry = data.entries && data.entries[id];
+      if (!entry || !entry.path) {
+        friendly();
+        return;
+      }
+      if (entry.status === "inactive") {
+        location.replace("/q/inactive.html");
+        return;
+      }
+      var path = entry.path;
+      if (path.charAt(0) === "/" && path.indexOf("//") !== 0 && !/[?&]card=TA-\d{6}/.test(path)) {
+        path += (path.indexOf("?") >= 0 ? "&" : "?") + "card=" + id;
+      }
+      location.replace(path);
+    })
+    .catch(function () {
+      message.textContent = "名簿を読み込めませんでした。通信を確認して、もう一度開いてください。 / The card list could not be loaded. Please check your connection and try again.";
+    });
+})();
+</script>
+</body>
+</html>
