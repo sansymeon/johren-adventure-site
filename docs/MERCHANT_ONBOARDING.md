@@ -60,7 +60,7 @@ Copy `docs/templates/merchant-register.blank.json` to that path when the office 
 7. Add the map pin with the map manager. A free listing uses the ordinary discovery pin. A gold pin is not automatic.
 8. Write the public QR file with **Write site/data/qr/destinations.json**.
 9. Review the local shop page, QR address, and map pin.
-10. Publish only after Steve approves, using `tools/publish-site.sh`.
+10. Press **Back up now**. Run `sh tools/publish-site.sh --dry-run`. Publish only after Steve approves, using `tools/publish-site.sh`. Opening Merchant rewards does not create or rewrite the merchant records.
 11. Send the shop the public page and QR only after the live page has been checked.
 12. Set the private register status to `active`.
 

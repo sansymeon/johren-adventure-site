@@ -21,6 +21,8 @@ SanSymeon Productions is a separate site. The split is in `docs/CROSS_SITE_GUIDE
 | Publish or roll back | `docs/DEPLOYMENT.md` |
 | Backup | `docs/BACKUP_RESTORE.md` |
 | Netlify settings | `docs/NETLIFY.md` |
+| Merchant backup and restore | `docs/merchant-backup-recovery.md` |
+| Separate ThinkPad checkout | `docs/THINKPAD_OPERATIONS_CHECKOUT.md` |
 | Update the ThinkPad | `docs/THINKPAD_UPDATE.md` |
 | If something fails | `docs/TROUBLESHOOTING.md` |
 | Player progress | `docs/player-data.md` |

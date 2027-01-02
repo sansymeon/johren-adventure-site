@@ -10,12 +10,13 @@ This sheet is for an active shop. Test Bistro Mine may be used for a rehearsal, 
 
 1. Open the private merchant register. List shops that are `active`.
 2. For each paid shop, confirm the month has been paid. If payment is missing, mark the private status `suspended` and do not publish the next month's paid content.
-3. In Admin → Merchant rewards, check **This month and next**.
-4. Prepare the next collectible, calendar, puzzle, and music only where that shop's plan includes them.
-5. Save the next edition as `scheduled`, with start and end dates in that month.
-6. Review the local shop page.
-7. Publish only after approval.
-8. After the live page shows the new month, record `content delivered` in the private register.
+3. Press **Back up now**. Opening Merchant rewards only reads the records.
+4. In Admin → Merchant rewards, check **This month and next**.
+5. Prepare the next collectible, calendar, puzzle, and music links only where that shop's plan includes them.
+6. Save the next edition as `scheduled`, with start and end dates in that month. A scheduled edition's artwork is public from the next deploy, before its start date.
+7. Review the local shop page.
+8. Run `sh tools/publish-site.sh --dry-run`. Publish only after approval. Do not publish while a restoration journal is unfinished.
+9. After the live page shows the new month, record `content delivered` in the private register.
 
 ## Payment confirmation
 
@@ -36,7 +37,7 @@ A renewal is the next paid month.
 
 1. Confirm payment for the new month.
 2. Confirm the next edition is ready.
-3. Publish.
+3. Run the publication dry run, then publish only after approval.
 4. Update the private register renewal month.
 
 If the shop does not renew, follow suspension below. Do not delete the merchant id or QR id.

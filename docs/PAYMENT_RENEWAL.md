@@ -96,7 +96,7 @@ Start the public service only after the private record is ready, and after any r
 6. In QR Registry, press **Write site/data/qr/destinations.json**.
 7. Prepare only the items that plan includes. See `docs/MERCHANT_WORKFLOW.md`.
 8. Review the local shop page, QR address, and map pin.
-9. Publish only after Steve approves, using `tools/publish-site.sh`.
+9. Press **Back up now**. Run `sh tools/publish-site.sh --dry-run`. Publish only after Steve approves, using `tools/publish-site.sh`. A private-data problem stops publication. Missing collectible artwork needs an explicit confirmation.
 10. Open the live page and the live QR.
 11. Send the shop the public page only after that check.
 12. Set the private status to `active`, and record the start month.
@@ -112,7 +112,7 @@ A renewal is the next paid month.
 3. When payment for the new month is confirmed, record it.
 4. Prepare the next month's public items.
 5. Review locally.
-6. Publish only after approval.
+6. Run the publication dry run. Publish only after approval, and only if the publish guard passes.
 7. After the live page shows the new month, record `content delivered` and the new renewal month.
 
 A free listing has no monthly payment. Still check that the listing should remain visible.

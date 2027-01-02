@@ -51,11 +51,13 @@ The check reports whether required files and tools are present. It does not prin
 
 ## ThinkPad rehearsal check
 
-On the ThinkPad, in the Johren folder:
+Do not start this check by updating the dirty `/home/sjnelson/johren-adventure-site` folder. After the separate checkout is approved, use `/home/sjnelson/johren-adventure-operations` as described in `docs/THINKPAD_OPERATIONS_CHECKOUT.md`.
+
+On the ThinkPad, in the checkout that is allowed to run Admin:
 
 1. Run `sh tools/check-operations.sh`.
 2. Confirm `admin.secret`, `artwork/`, and `tools/postcard-studio/data/` are present.
-3. Confirm the branch is `main`, and note any local changes.
+3. Confirm the branch is `main`, the working tree is clean, and no restoration journal is unfinished.
 4. Start the tools with `sh tools/start.sh`.
 5. Sign in at http://127.0.0.1:8770/.
 6. Open Merchant rewards and confirm TS-000004 and TA-000099 are still present.

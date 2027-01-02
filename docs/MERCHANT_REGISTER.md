@@ -94,12 +94,14 @@ If that command fails, restore the backup. Do not publish.
 
 GitHub is not a backup of this file.
 
-After each editing day, and before any ThinkPad update:
+After each editing day, and before any ThinkPad checkout change:
 
 1. Stop Admin.
 2. Copy `tools/merchant-register/` to a dated folder outside the project.
-3. Keep that copy with the other private backups: `admin.secret`, `artwork/`, and `tools/postcard-studio/data/`.
-4. Do not put the register in a public website backup.
+3. Keep that copy with the other private backups: `admin.secret`, `artwork/`, `tools/postcard-studio/data/`, and `tools/puzzle-admin/data/`.
+4. The merchant **Back up now** zip does not replace this register copy. The register is an office file, not a public merchant record.
+5. Do not put the register in a public website backup.
+6. Do not copy the register into a second running Admin checkout.
 
 ## Monthly operating workflow
 

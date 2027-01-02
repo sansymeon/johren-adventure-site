@@ -1,5 +1,7 @@
 # Update the ThinkPad repository safely
 
+Do not use this in-place update while `/home/sjnelson/johren-adventure-site` has local changes. The safer path is the separate checkout in `docs/THINKPAD_OPERATIONS_CHECKOUT.md`. That procedure is not approved to run yet. Leave the existing ThinkPad folder, its branches, and its backups intact.
+
 Do this on the ThinkPad. Do not overwrite local work. These commands are for the operator. They are not run remotely.
 
 The consolidated repository branch is `main`. Expected commit after Phase 1C is recorded in `docs/SYSTEM_STATUS.md`. Do not publish during this update.
