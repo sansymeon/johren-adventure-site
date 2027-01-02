@@ -466,6 +466,54 @@
     return global.TURBO_RAILWAY_PUZZLE.completedSizes(stations).length;
   }
 
+  function merchantPuzzleRecords() {
+    var module = global.TURBO_MERCHANT_PUZZLE;
+    return module ? module.list() : [];
+  }
+
+  function merchantPuzzleName(record) {
+    var en = global.TURBO_I18N.lang() === "en";
+    var shop = (record.shopName && (en ? record.shopName.en || record.shopName.ja : record.shopName.ja || record.shopName.en)) || record.merchantId;
+    var edition = record.editionName && (en ? record.editionName.en || record.editionName.ja : record.editionName.ja || record.editionName.en);
+    return edition ? shop + " · " + edition : shop;
+  }
+
+  function merchantPuzzleCard(record) {
+    var en = global.TURBO_I18N.lang() === "en";
+    var module = global.TURBO_MERCHANT_PUZZLE;
+    var count = module.pieces(record);
+    var done = module.isComplete(record);
+    var picture = { image: record.image, imageWidth: record.imageWidth || 941, imageHeight: record.imageHeight || 1672 };
+    var key = "merchant-" + record.merchantId + "-" + record.editionId;
+    var title = "<h3 class=\"merchant-puzzle-title\">" + escapeAttr(merchantPuzzleName(record)).replace(/</g, "&lt;") + "</h3>";
+    var line = "<p class=\"collection-line\">" + (done
+      ? (en ? "Complete! 5 / 5 pieces" : "完成！ 5 / 5 ピース")
+      : (en ? "Pieces " + count + " / 5. One new piece each day you visit." : "ピース " + count + " / 5。来店した日ごとに1ピース増えます。")) + "</p>";
+    if (done) {
+      return "<section class=\"merchant-puzzle is-complete\" data-merchant-puzzle=\"" + escapeAttr(key) + "\">" + title +
+        '<div class="puzzle-finished"><div class="puzzle-complete" style="' + frameVars(picture) + '">' +
+        '<button type="button" class="puzzle-zoom" data-zoom="' + escapeAttr(record.image) + '">' +
+        '<img alt="' + escapeAttr(t("puzzleAlt")) + '" src="' + escapeAttr(record.image) + '" width="941" height="1672"></button></div>' +
+        '<button type="button" class="btn btn-ghost" data-save-image="' + escapeAttr(record.image) + '">' + t("saveImage") + "</button>" +
+        '<button type="button" class="btn btn-ghost" data-share-image="' + escapeAttr(record.image) + '">' + t("shareImage") + "</button></div>" +
+        line + "</section>";
+    }
+    var grid = global.TURBO_RAILWAY_MOSAIC && global.TURBO_RAILWAY_MOSAIC.layout(5);
+    if (!grid || grid.size !== 5 || !global.TURBO_JIGSAW) return "<section class=\"merchant-puzzle\">" + title + line + "</section>";
+    var open = {};
+    global.TURBO_JIGSAW.pieces(count).forEach(function (piece) { if (piece.revealed) open[piece.index] = true; });
+    return "<section class=\"merchant-puzzle\" data-merchant-puzzle=\"" + escapeAttr(key) + "\">" + title +
+      mosaicMarkup(picture, grid, { open: open, count: count }, 5, key) + line + "</section>";
+  }
+
+  function merchantPuzzlesHtml() {
+    var en = global.TURBO_I18N.lang() === "en";
+    var rows = merchantPuzzleRecords();
+    if (!rows.length) return "";
+    return "<h2>" + (en ? "Shop puzzles" : "お店のパズル") + "</h2>" +
+      "<div class=\"merchant-puzzles\">" + rows.map(merchantPuzzleCard).join("") + "</div>";
+  }
+
   function menuItems() {
     var en = global.TURBO_I18N.lang() === "en";
     return [
@@ -473,7 +521,7 @@
       { id: "airports", icon: "✈️", label: en ? "My Airport Puzzles" : "マイ空港パズル", count: global.TURBO_COLLECTION.list("airport").length },
       { id: "cultural", icon: "🏯", label: en ? "My Culture & History Puzzles" : "マイ文化・歴史パズル", count: global.TURBO_COLLECTION.list("cultural").length },
       { id: "discoveries", icon: "🏞️", label: en ? "My Discovery Puzzles" : "マイ発見パズル", count: global.TURBO_COLLECTION.list("scenic").length + global.TURBO_COLLECTION.list("sabah").length },
-      { id: "merchants", icon: "🏪", label: en ? "Shop collection" : "店舗コレクション", count: global.TURBO_COLLECTION.list("merchant").length },
+      { id: "merchants", icon: "🏪", label: en ? "Shop collection" : "店舗コレクション", count: global.TURBO_COLLECTION.list("merchant").length + merchantPuzzleRecords().length },
       { id: "characters", icon: "🐢", label: en ? "Characters" : "キャラクター", count: characterCount() },
       { id: "puzzles", icon: "🧩", label: en ? "My Railway Puzzles" : "マイ鉄道パズル", count: puzzleCount() },
       { id: "creations", icon: "🎨", label: en ? "My Artwork" : "マイ作品", count: creationCount() }
@@ -565,7 +613,7 @@
           : "お店の仲間を集めよう！店のステッカーは、そのお店のQRから受け取ろう。") +
           '<p><a class="collection-next" href="' + (en ? "/en/shops/" : "/shops/") + '">' +
           (en ? "Find a shop!" : "お店を見に行こう！") + "</a></p>";
-      return places + stickerHost;
+      return places + stickerHost + merchantPuzzlesHtml();
     }
     if (id === "characters") {
       return characterCount()
@@ -641,7 +689,11 @@
     paint();
     root.hidden = false;
     document.body.classList.add("overlay-open");
-    if (global.TURBO_PUZZLE_REWARD) global.TURBO_PUZZLE_REWARD.present();
+    function presentNext() {
+      if (global.TURBO_PUZZLE_REWARD) global.TURBO_PUZZLE_REWARD.present();
+    }
+    if (global.TURBO_MERCHANT_PUZZLE) global.TURBO_MERCHANT_PUZZLE.syncCelebrations().then(presentNext, presentNext);
+    else presentNext();
   }
 
   function hide() {

@@ -227,9 +227,16 @@
           "status": "scheduled",
           "file": "/media/merchants/bistro_mine/chef_minou_transparent.webp",
           "wallpaper": "/media/merchants/bistro_mine/chef_minou_916.jpg",
-          "calendar": "",
+          "calendar": "/media/merchants/bistro_mine/bistro_mine_calendar.jpg",
           "puzzle": "",
-          "character": ""
+          "character": "",
+          "musicVideo": "https://sansymeon.com/music/",
+          "musicVideoEn": "https://sansymeon.com/en/music/",
+          "musicLabel": {
+            "ja": "検証用サンプル音楽を見る",
+            "en": "Watch the test sample music"
+          },
+          "musicCover": "/media/merchants/bistro_mine/bistro_mine_cdcover.jpg"
         },
         {
           "id": "MC-000002",

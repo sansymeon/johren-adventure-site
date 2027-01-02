@@ -1,0 +1,44 @@
+# Backup and restoration
+
+## What Git does not store
+
+These must be copied separately from the office computer:
+
+- `admin.secret`
+- `artwork/`
+- `tools/postcard-studio/data/`
+- `tools/merchant-register/` once the private register exists
+- `tools/puzzle-admin/backups/`
+
+GitHub is not a backup of those files.
+
+## Public files Git should store
+
+- `site/data/merchants/merchants.json`
+- `site/data/qr/destinations.json`
+- `site/media/merchants/`
+- the rest of `site/`
+
+## Make a backup
+
+1. Stop Admin.
+2. Copy the private folders above to a dated backup folder outside the project.
+3. From QR Registry, download the JSON backup and the zip if those buttons are available.
+4. Keep the public merchant file with the same date.
+5. Do not put `admin.secret` in the dated public backup that might be shared.
+
+A public-only copy of the live merchant registry and media was taken on 2 January 2027. It is not a substitute for the private postcard registry.
+
+## Restore
+
+1. Stop Admin.
+2. Put the private folders back in the same places.
+3. Start Admin with `sh tools/start.sh restart`.
+4. Confirm TS-000004 and TA-000099 are still present.
+5. Do not publish until the local pages look right.
+
+Restoring a website backup must not clear a visitor's browser collection. Player progress is not in the backup.
+
+## Puzzle backup
+
+Puzzle Manager copies the previous puzzle settings before a change. Restore from that page if a puzzle image change was a mistake.

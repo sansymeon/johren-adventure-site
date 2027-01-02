@@ -8,6 +8,9 @@ button, a.action { display: block; width: 100%; box-sizing: border-box; margin: 
 button.ghost { background: #203247; color: #F6F0E4; border: 1px solid rgba(229,185,79,.45); }
 .card { background: #203247; color: #F6F0E4; border-radius: 16px; padding: 12px; margin: 12px 0; }
 .card img { width: min(220px, 70%); display: block; margin: 0 auto; }
+.card img.wide { width: 100%; }
+.card.music { border: 2px solid #E5B94F; }
+.card.music h2, .card.calendar h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .board { position: relative; }
 .board span { position: absolute; top: 0; bottom: 0; background: rgba(23,48,67,.82); }
 .celebration { position: fixed; inset: 0; z-index: 40; background: #111; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
@@ -15,3 +18,11 @@ button.ghost { background: #203247; color: #F6F0E4; border: 1px solid rgba(229,1
 .celebration img { width: min(240px, 70vw); height: auto; }
 i.spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; animation: spark 900ms ease-out forwards; }
 @keyframes spark { to { transform: translate(var(--x), var(--y)); opacity: 0; } }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.highlights ul { margin: 4px 0 0; padding-left: 1.2em; }
+.highlights h2, .puzzle h2 { margin: 0 0 6px; font-size: 1.1rem; }
+a.ghost-link { background: #203247; color: #F6F0E4; border: 1px solid rgba(229,185,79,.45); }
+.puzzle .dots { display: flex; gap: 8px; margin: 4px 0 8px; }
+.puzzle .dots i { width: 28px; height: 28px; border-radius: 8px; border: 2px solid #E5B94F; background: transparent; }
+.puzzle .dots i.on { background: #E5B94F; }

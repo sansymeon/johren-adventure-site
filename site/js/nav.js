@@ -86,8 +86,8 @@
     if (path.indexOf("/cast") === 0 || path.indexOf("/en/cast") === 0) {
       return { ja: "/cast/", en: "/en/cast/" };
     }
-    var spot = path.match(/\/(?:en\/)?shops\/(demo-[abc]|TS-\d{6})\/?$/);
-    if (spot) return { ja: "/shops/" + spot[1] + "/", en: "/en/shops/" + spot[1] + "/" };
+    var spot = path.match(/\/(?:en\/)?shops\/(demo-[abc]|ts-\d{6})\/?$/i);
+    if (spot) return { ja: "/shops/" + spot[1] + "/" + location.search, en: "/en/shops/" + spot[1] + "/" + location.search };
     var pairs = [
       ["/shops/demo/", "/en/shops/demo/"],
       ["/collection-demo/", "/en/collection-demo/"],

@@ -5,6 +5,7 @@
 /tools/puzzle-admin/backups/
 /tools/puzzle-admin/data/
 /tools/postcard-studio/data/
+/tools/merchant-register/
 
 # Local Netlify folder
 .netlify
