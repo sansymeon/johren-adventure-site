@@ -87,5 +87,22 @@
     return [];
   }
 
-  global.TURBO_MERCHANT_EDITIONS = { tokyoDay: tokyoDay, pool: pool };
+  function current(shop, day, previewId) {
+    var editions = (shop && shop.editions) || [];
+    var available = editions.filter(function (edition) {
+      if (!edition || !edition.id) return false;
+      if (previewId && edition.id === previewId && edition.status !== "draft") return true;
+      if (edition.status === "draft" || edition.status === "archived") return false;
+      if (edition.status !== "active" && edition.status !== "scheduled") return false;
+      return inWindow(edition, day);
+    });
+    if ((shop.rewardMode || "single") === "single" && available.length > 1 && !previewId) {
+      var month = String(day || "").slice(0, 7);
+      var matched = available.filter(function (edition) { return edition.month === month; });
+      available = (matched.length ? matched : available).slice(0, 1);
+    }
+    return available[0] || null;
+  }
+
+  global.TURBO_MERCHANT_EDITIONS = { tokyoDay: tokyoDay, pool: pool, inWindow: inWindow, current: current };
 })(typeof window !== "undefined" ? window : global);
