@@ -74,6 +74,7 @@
     <label>Distribution location <input id="location" type="text"></label>
     <label>Destination for an assigned code <input id="destination" type="text" placeholder="/shops/ or https://example.com/"></label>
     <label>Note <input id="note" type="text"></label>
+    <p id="link-note" class="muted" hidden></p>
     <p>Created <span id="created"></span></p>
     <button type="button" id="save">Save registry record</button>
     <p id="status-line"></p>
@@ -131,7 +132,7 @@ function draw() {
   visibleRows().forEach(function (row) {
     const tr = document.createElement("tr");
     tr.innerHTML = "<td><input type=\"checkbox\" aria-label=\"Select " + escapeHtml(row.id) + "\"></td><td>" + row.id +
-      "</td><td>" + row.status + (row.purpose === "reward" ? " · customer reward" : row.purpose === "recruitment" ? " · recruitment" : "") + "</td><td>" + escapeHtml(row.merchant) +
+      "</td><td>" + row.status + (row.purpose === "reward" ? " · customer reward" : row.purpose === "recruitment" ? " · recruitment" : "") + "</td><td>" + escapeHtml(row.merchant) + (row.merchantId ? "<br><small>" + escapeHtml(row.merchantId) + " (managed in Merchant rewards)</small>" : "") +
       "</td><td>" + escapeHtml(row.location) + "</td><td>" + escapeHtml(row.destination || "(introduction page)") +
       "</td><td>" + escapeHtml(row.designId || "") + "</td><td><button type=\"button\">Edit</button></td>";
     const box = tr.querySelector("input");
@@ -163,6 +164,11 @@ function edit(row) {
   document.querySelector("#note").value = row.note || "";
   document.querySelector("#created").textContent = row.createdAt || "";
   document.querySelector("#editor").dataset.id = row.id;
+  const linked = !!row.merchantId;
+  document.querySelector("#status").disabled = linked;
+  document.querySelector("#destination").disabled = linked;
+  document.querySelector("#link-note").hidden = !linked;
+  document.querySelector("#link-note").textContent = linked ? row.id + " belongs to merchant " + row.merchantId + ". Its status and destination follow that merchant. Assign, move or remove it, or pause the merchant, on the Merchant rewards page." : "";
 }
 
 async function load() {

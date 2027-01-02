@@ -292,4 +292,28 @@ if (JSON.parse(box.localStorage.getItem("turbo.playerInventory.v1")).merchantRew
   throw new Error("demo reset changed production rewards");
 }
 
+load(context, "site/js/merchant-puzzle.js");
+const merchantPuzzle = context.window.TURBO_MERCHANT_PUZZLE;
+const puzzleShop = {
+  id: "TS-000004",
+  plan: "premium",
+  enabled: true,
+  name: { ja: "ミヌー", en: "Minou" },
+  editions: [{ id: "MC-000001", month: "2027-01", status: "scheduled", file: "/c.webp", puzzle: "/media/merchants/ts-000004/puzzle.webp" }]
+};
+const keysBeforeMerchantPuzzle = {};
+Object.keys(seed).forEach((key) => { keysBeforeMerchantPuzzle[key] = box.localStorage.getItem(key); });
+["2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06"].forEach((text) => {
+  merchantPuzzle.collect(puzzleShop, { now: new Date(text + "T03:00:00.000Z") });
+});
+if (!merchantPuzzle.isComplete(merchantPuzzle.get("TS-000004", "MC-000001"))) throw new Error("merchant puzzle did not complete");
+["turbo.railwayMosaic.v1", "turbo.finalReveal.v1", "tas.playScene.v1", "turbo.pendingCelebrations.v1"].forEach((key) => {
+  if (box.localStorage.getItem(key) !== keysBeforeMerchantPuzzle[key]) throw new Error("a merchant puzzle changed " + key);
+});
+context.window.TURBO_COLLECTION.clearAll();
+if (!merchantPuzzle.get("TS-000004", "MC-000001")) throw new Error("a collection reset removed a merchant puzzle");
+if (JSON.parse(box.localStorage.getItem("turbo.merchantPuzzles.v1")).puzzles["TS-000004|MC-000001"].days.length !== 5) {
+  throw new Error("merchant puzzle days changed");
+}
+
 console.log("player data persistence: ok");

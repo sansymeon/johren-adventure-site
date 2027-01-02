@@ -11,7 +11,8 @@ if str(VENDOR) not in sys.path:
     sys.path.insert(0, str(VENDOR))
 import segno
 
-from store import IMAGES, SITE_MEDIA, find_code, public_path_for
+import store
+from store import find_code, public_path_for
 
 FONT_PATH = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 FONT_BOLD = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -67,13 +68,13 @@ def resolve_image(ref):
         return None
     if ref.startswith("local:"):
         name = Path(ref.split(":", 1)[1]).name
-        path = (IMAGES / name).resolve()
-        if str(path).startswith(str(IMAGES.resolve())) and path.is_file():
+        path = (store.IMAGES / name).resolve()
+        if str(path).startswith(str(store.IMAGES.resolve())) and path.is_file():
             return path
         return None
     if ref.startswith("/media/"):
-        path = (SITE_MEDIA.parent / ref.lstrip("/")).resolve()
-        if str(path).startswith(str(SITE_MEDIA.resolve())) and path.is_file():
+        path = (store.SITE_MEDIA.parent / ref.lstrip("/")).resolve()
+        if str(path).startswith(str(store.SITE_MEDIA.resolve())) and path.is_file():
             return path
     return None
 

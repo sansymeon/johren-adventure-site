@@ -410,12 +410,27 @@ document.getElementById("publish").addEventListener("click", async function () {
   }
   status.textContent = "Publishing site/ …";
   try {
-    var data = await api("/api/publish", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ confirm: "PUBLISH" })
-    });
-    status.textContent = data.ok ? "Published." : "Publish failed. " + (data.output || "");
+    var request = { confirm: "PUBLISH" };
+    var data;
+    for (;;) {
+      var response = await fetch("/api/publish", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request)
+      });
+      data = await response.json();
+      if (response.status === 409 && data.needsConfirm && !request.confirmNoReward) {
+        if (!window.confirm(data.error)) {
+          status.textContent = "Cancelled. Nothing was published.";
+          return;
+        }
+        request.confirmNoReward = true;
+        continue;
+      }
+      break;
+    }
+    status.textContent = data.ok ? "Published." : "Publish failed. " + (data.output || data.error || "");
   } catch (error) {
     status.textContent = error.message;
   }

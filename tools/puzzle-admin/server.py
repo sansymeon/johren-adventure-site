@@ -42,6 +42,8 @@ POSTCARD = ROOT / "tools" / "postcard-studio"
 if str(POSTCARD) not in sys.path:
     sys.path.insert(0, str(POSTCARD))
 import api as postcard_api
+import demo_merchants
+import merchant_backup
 import places as placebook
 import store as postcard_store
 COOKIE = "turbo_admin"
@@ -374,11 +376,27 @@ class Handler(BaseHTTPRequestHandler):
             self.send_file(Path(__file__).resolve().parent / "demo-merchants.html", "text/html; charset=utf-8")
             return
         if path == "/api/demo-merchants":
-            import demo_merchants
-            self.send_json(200, demo_merchants.load())
+            self.send_json(200, demo_merchants.present(demo_merchants.read_only()))
+            return
+        if path == "/api/merchant-backups":
+            self.send_json(200, {"backups": merchant_backup.listing(), "folder": "tools/puzzle-admin/backups/merchants/"})
+            return
+        if path == "/api/merchant-backups/download":
+            name = (parse_qs(urlparse(self.path).query).get("name") or [""])[0]
+            target = merchant_backup.path_for(name)
+            if target is None:
+                self.send_json(404, {"error": "Unknown backup"})
+                return
+            data = target.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", "attachment; filename=\"%s\"" % target.name)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
             return
         if path == "/api/demo-merchants/qr.png":
-            import demo_merchants
             query = parse_qs(urlparse(self.path).query)
             mid = (query.get("m") or [""])[0]
             code = (query.get("code") or [""])[0]
@@ -448,6 +466,9 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/media/") or path.startswith("/data/") or path.startswith("/img/"):
             self.send_site_file(path.lstrip("/"))
             return
+        if path.startswith("/private-media/"):
+            self.send_private_media(path[len("/private-media/"):])
+            return
         if path.startswith("/preview/"):
             rel = path[len("/preview/"):]
             file_path = (SITE / rel).resolve()
@@ -514,6 +535,16 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def send_private_media(self, rel):
+        match = demo_merchants.PRIVATE_REF.match("/private-media/" + rel)
+        root = demo_merchants.PRIVATE_MEDIA.resolve()
+        file_path = (root / match.group(1) / match.group(2)).resolve() if match else None
+        if not file_path or not str(file_path).startswith(str(root) + os.sep) or not file_path.is_file():
+            self.send_json(404, {"error": "Missing file"})
+            return
+        kinds = {".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp3": "audio/mpeg", ".ogg": "audio/ogg"}
+        self.send_file(file_path, kinds.get(file_path.suffix.lower(), "application/octet-stream"))
+
     def send_site_file(self, rel):
         rel = rel.split("?", 1)[0]
         if not rel or rel.startswith(".") or ".." in rel.split("/"):
@@ -543,7 +574,7 @@ class Handler(BaseHTTPRequestHandler):
             "/map": ("Map Manager", "The player map is unchanged. Open the local site at <a href=\"http://127.0.0.1:8765/map/\">http://127.0.0.1:8765/map/</a>. Station data is <code>site/data/japan/map-data.js</code>."),
             "/merchant": ("Merchant Manager", "Postcard designs and QR assignment stay on this computer. Open <a href=\"/postcards\">Postcard Studio</a> and the <a href=\"/postcards/registry\">QR registry</a>. Printed codes use https://johrenadventure.com/q/TA-######. The live site reads them only after the public registry file is written and the site is published. There is no scanner and no payment model."),
             "/settings": ("Settings", "Admin listens on 127.0.0.1:8770. The public site folder is <code>site/</code>. The password file is <code>admin.secret</code> and is not deployed."),
-            "/backup": ("Backup and Restore", "Puzzle settings are copied into <code>tools/puzzle-admin/backups/</code> before each change. Restore from the Puzzle Manager. Backups are not deployed."),
+            "/backup": ("Backup and Restore", "Puzzle settings are copied into <code>tools/puzzle-admin/backups/</code> before each change. Restore from the Puzzle Manager. Merchant records, the QR registry and the published destinations have their own one-click backup on <a href=\"/demo-merchants\">Merchant rewards</a>; recovery steps are in <code>docs/merchant-backup-recovery.md</code>. Backups are not deployed."),
         }
         title, body = pages[path]
         html = (
@@ -610,7 +641,27 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": "Type PUBLISH to confirm a production deployment."})
             return
         script = ROOT / "tools" / "publish-site.sh"
-        completed = subprocess.run(["/bin/sh", str(script)], cwd="/tmp", capture_output=True, text=True)
+        environment = dict(os.environ)
+        try:
+            waiting = demo_merchants.operating_warnings()
+        except (OSError, ValueError, RuntimeError) as error:
+            self.send_json(500, {"ok": False, "error": "The merchant records could not be read: %s" % error})
+            return
+        if waiting and body.get("confirmNoReward") is not True:
+            lines = []
+            for item in waiting:
+                lines.append("%s (%s, %s)" % (item["name"], item["id"], item["plan"]))
+                lines.extend("  - " + message for message in item["messages"])
+            self.send_json(409, {
+                "ok": False,
+                "needsConfirm": True,
+                "kind": "no-reward",
+                "error": "These merchants are enabled but nothing can be collected from them today (Japan time):\n\n" + "\n".join(lines) + "\n\nPublish anyway?",
+            })
+            return
+        if waiting:
+            environment["PUBLISH_CONFIRM_NO_REWARD"] = "yes"
+        completed = subprocess.run(["/bin/sh", str(script)], cwd="/tmp", capture_output=True, text=True, env=environment)
         self.send_json(200 if completed.returncode == 0 else 500, {
             "ok": completed.returncode == 0,
             "output": (completed.stdout + completed.stderr)[-4000:],
@@ -733,7 +784,7 @@ class Handler(BaseHTTPRequestHandler):
             password = str(password).strip()
             expected = load_secret()
             if not hmac.compare_digest(password, expected):
-                self.send_json(401, {"error": "Wrong password. The saved password is %s characters." % len(expected)})
+                self.send_json(401, {"error": "Wrong password."})
                 return
             expiry = str(int(time.time()) + 12 * 3600)
             cookie = COOKIE + "=" + sign(expiry) + "; HttpOnly; SameSite=Lax; Path=/"
@@ -747,7 +798,6 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(401, {"error": "Sign in required"})
             return
         if path == "/api/demo-merchants":
-            import demo_merchants
             raw = self.read_body() or b""
             try:
                 body = json.loads(raw.decode() or "{}")
@@ -760,17 +810,37 @@ class Handler(BaseHTTPRequestHandler):
                     data = demo_merchants.create_merchant()
                 elif action == "add-qr":
                     data = demo_merchants.add_qr(body.get("id") or "", body.get("purpose") or "reward")
+                elif action == "assign-code":
+                    data = demo_merchants.assign_code(body.get("id") or "", body.get("code") or "", body.get("purpose") or "reward", body)
+                elif action == "remove-code":
+                    data = demo_merchants.remove_code(body.get("id") or "", body.get("code") or "")
                 elif action == "save-edition":
-                    data = demo_merchants.save_edition(body.get("id") or "", body.get("edition") or {})
+                    edition = dict(body.get("edition") or {})
+                    edition["confirmed"] = body.get("confirmed")
+                    data = demo_merchants.save_edition(body.get("id") or "", edition)
+                elif action == "remove-gallery":
+                    data = demo_merchants.remove_gallery(body.get("id") or "", body.get("index"))
                 else:
                     data = demo_merchants.update_merchant(body.get("id") or "", body)
+            except demo_merchants.NeedsConfirm as error:
+                self.send_json(409, {"error": str(error), "needsConfirm": True, "kind": error.kind})
+                return
             except ValueError as error:
                 self.send_json(400, {"error": str(error)})
                 return
-            self.send_json(200, data)
+            self.send_json(200, demo_merchants.present(data))
+            return
+        if path == "/api/merchant-backups":
+            try:
+                result = merchant_backup.create()
+            except OSError as error:
+                self.send_json(500, {"error": "The backup could not be written: %s" % error})
+                return
+            result["download"] = "/api/merchant-backups/download?name=" + result["name"]
+            result["backups"] = merchant_backup.listing()
+            self.send_json(200, result)
             return
         if path == "/api/demo-merchants/media":
-            import demo_merchants
             content_type = self.headers.get("Content-Type", "")
             if "multipart/form-data" not in content_type or "boundary=" not in content_type:
                 self.send_json(400, {"error": "Expected a file upload"})
@@ -791,10 +861,9 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as error:
                 self.send_json(400, {"error": str(error)})
                 return
-            self.send_json(200, data)
+            self.send_json(200, demo_merchants.present(data))
             return
         if path == "/api/demo-merchants/sticker":
-            import demo_merchants
             content_type = self.headers.get("Content-Type", "")
             if "multipart/form-data" not in content_type or "boundary=" not in content_type:
                 self.send_json(400, {"error": "Expected an image upload"})
@@ -815,7 +884,7 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError as error:
                 self.send_json(400, {"error": str(error)})
                 return
-            self.send_json(200, data)
+            self.send_json(200, demo_merchants.present(data))
             return
         if path == "/api/places":
             raw = self.read_body() or b""
