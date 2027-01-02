@@ -10,6 +10,16 @@ if [ "${1:-}" = "--dry-run" ]; then
   DRY_RUN=1
 fi
 
+if [ "${JOHREN_OPERATION_LOCK_HELD:-}" != "yes" ]; then
+  exec python3 "$ROOT/tools/puzzle-admin/hold_operation_lock.py" --recover -- /bin/sh "$ROOT/tools/publish-site.sh" "$@"
+fi
+
+echo "Checking for an unfinished merchant restoration..."
+if ! python3 "$ROOT/tools/puzzle-admin/restore-merchant-backup.py" --recover; then
+  echo "Publish stopped. An unfinished restoration could not be recovered. The live site was not changed."
+  exit 1
+fi
+
 echo "Running publish preflight..."
 if ! python3 "$ROOT/tools/publish-preflight.py"; then
   echo "Publish stopped. The live site was not changed."

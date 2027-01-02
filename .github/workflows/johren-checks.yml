@@ -1,0 +1,38 @@
+name: johren-checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test fonts and image support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          python3 -m pip install pillow
+      - name: Player persistence
+        run: node tools/player-data/persistence-test.js
+      - name: Merchant puzzle rules
+        run: node tools/player-data/merchant-puzzle-test.js
+      - name: Isolated merchant tests
+        run: python3 tools/puzzle-admin/test_merchants_isolated.py
+      - name: Isolated restoration tests
+        run: python3 tools/puzzle-admin/test_restore_transaction.py
+      - name: Postcard Studio self-check
+        run: python3 tools/postcard-studio/self-check.py
+      - name: Publication dry run
+        run: sh tools/publish-site.sh --dry-run

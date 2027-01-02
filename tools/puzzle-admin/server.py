@@ -44,6 +44,7 @@ if str(POSTCARD) not in sys.path:
 import api as postcard_api
 import demo_merchants
 import merchant_backup
+import restore_transaction
 import places as placebook
 import store as postcard_store
 COOKIE = "turbo_admin"
@@ -62,8 +63,8 @@ def load_secret():
         password = secrets.token_urlsafe(18)
         SECRET_PATH.write_text(password + "\n", encoding="utf-8")
         os.chmod(SECRET_PATH, 0o600)
-        print("Created admin.secret. This password is not deployed.")
-        print("Admin password:", password)
+        print("Created admin.secret. This password is not deployed and is not printed.")
+        print("Read the password from admin.secret and store it privately.")
     return SECRET_PATH.read_text(encoding="utf-8").strip()
 
 
@@ -640,8 +641,15 @@ class Handler(BaseHTTPRequestHandler):
         if body.get("confirm") != "PUBLISH":
             self.send_json(400, {"error": "Type PUBLISH to confirm a production deployment."})
             return
+        if restore_transaction.restoration_blocked(ROOT):
+            self.send_json(409, {"error": "An unfinished merchant restoration must be recovered before publishing."})
+            return
+        if self._op_lock is not None:
+            self._op_lock.release()
+            self._op_lock = None
         script = ROOT / "tools" / "publish-site.sh"
         environment = dict(os.environ)
+        environment.pop("JOHREN_OPERATION_LOCK_HELD", None)
         try:
             waiting = demo_merchants.operating_warnings()
         except (OSError, ValueError, RuntimeError) as error:
@@ -774,6 +782,15 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(200, {"config": config})
 
     def do_POST(self):
+        self._op_lock = None
+        try:
+            self.handle_post()
+        finally:
+            if self._op_lock is not None:
+                self._op_lock.release()
+                self._op_lock = None
+
+    def handle_post(self):
         path = urlparse(self.path).path
         if path == "/api/login":
             raw = self.read_body() or b""
@@ -796,6 +813,18 @@ class Handler(BaseHTTPRequestHandler):
             return
         if not self.authed():
             self.send_json(401, {"error": "Sign in required"})
+            return
+        if restore_transaction.restoration_blocked(ROOT):
+            self.send_json(409, {"error": "An unfinished merchant restoration must be recovered before editing."})
+            return
+        try:
+            self._op_lock = restore_transaction.OperationLock(ROOT)
+            self._op_lock.acquire(blocking=False)
+        except restore_transaction.RestoreError as error:
+            self.send_json(409, {"error": str(error)})
+            return
+        if restore_transaction.restoration_blocked(ROOT):
+            self.send_json(409, {"error": "An unfinished merchant restoration must be recovered before editing."})
             return
         if path == "/api/demo-merchants":
             raw = self.read_body() or b""
@@ -1163,6 +1192,16 @@ def parse_upload(raw, boundary):
 
 
 if __name__ == "__main__":
+    try:
+        with restore_transaction.OperationLock(ROOT):
+            recovered = restore_transaction.recover(ROOT)
+        if recovered != "idle":
+            print("Restoration recovery: " + recovered)
+        if restore_transaction.restoration_blocked(ROOT):
+            raise restore_transaction.RestoreError("An unfinished merchant restoration is still open.")
+    except restore_transaction.RestoreError as error:
+        print("Admin will not start until the unfinished restoration is repaired: %s" % error)
+        raise SystemExit(1)
     PUZZLE_DIR.mkdir(parents=True, exist_ok=True)
     print("Puzzle Admin: http://%s:%s/" % (HOST, PORT))
     print("This server is local only. Do not deploy tools/puzzle-admin.")

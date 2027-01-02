@@ -45,6 +45,12 @@ if [ "${1:-}" = "restart" ]; then
   sleep 1
 fi
 
+echo "Checking for an unfinished merchant restoration..."
+if ! python3 "$ROOT/tools/puzzle-admin/restore-merchant-backup.py" --recover; then
+  echo "Startup stopped. An unfinished restoration could not be recovered."
+  exit 1
+fi
+
 busy() {
   ss -ltn | awk '{print $4}' | grep -q ":$1$"
 }

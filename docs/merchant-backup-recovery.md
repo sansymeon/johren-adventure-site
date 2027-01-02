@@ -30,7 +30,28 @@ The folder `tools/puzzle-admin/backups/` is listed in `.gitignore`. Backups are 
 
 A merchant backup contains shared records: every merchant in `merchants.json`, the QR registry, the public destinations, map overrides, postcard designs and merchant media. Restoring it can change more than one merchant.
 
-Restoring replaces the current files with the backup's files. It does not delete files that are not in the zip. Before writing anything, restore checks every file against the manifest, then writes and verifies a fresh backup of the current state. If a replacement fails, the previous files are put back.
+Restoring replaces the current files with the backup's files. It does not delete files that are not in the zip. Staging alone does not make a multi-file restore atomic. The restore is a transaction:
+
+1. The chosen backup is checked against its manifest.
+2. A fresh backup of the current state is written and verified.
+3. A journal is written before any active file changes.
+4. Every replacement file is staged and checked.
+5. Only then are active files replaced.
+6. If the process stops during replacement or rollback, the next Admin start, publish, or restore rolls the unfinished transaction back from the verified fresh backup.
+7. Temporary `.restore-part` files and the staging folder are removed after a successful restore or a verified rollback.
+
+Admin editing and publication stay blocked while the journal is unfinished. One operation lock prevents a restore, an Admin write, and publication from running at the same time. Run only one Admin, and only against one checkout.
+
+An interrupted restore is rolled back to the pre-restoration backup, even if every replacement had already been written and the process stopped before the journal was cleared.
+
+These cases cannot be repaired automatically:
+
+- The journal and the pre-restoration backup are both lost.
+- The disk or filesystem loses writes that were reported as complete, including some network filesystems that do not honor `fsync`.
+- The only copy of the fresh backup is on a disk that has failed.
+- The backups folder itself is missing or unreadable.
+
+Keep the downloaded backup somewhere other than this computer. Do not copy an unfinished journal into another checkout. Recover it in the checkout that started the restore.
 
 1. **Stop Admin.** Press Ctrl+C in its terminal. The restore refuses to run while Admin is listening on port 8770.
 2. Look first. This changes nothing:
@@ -46,7 +67,7 @@ Restoring replaces the current files with the backup's files. It does not delete
    python3 tools/puzzle-admin/restore-merchant-backup.py ~/Downloads/merchant-backup-20261203-062330.zip --apply
    ```
 
-   Before writing, it copies each file it is about to replace into `tools/puzzle-admin/backups/pre-restore-YYYYMMDD-HHMMSS/`, so a restore can itself be undone by copying those files back.
+   Before writing, it makes and verifies a fresh merchant backup zip in `tools/puzzle-admin/backups/merchants/`. If the restore stops, recovery uses that zip. To undo a finished restore, restore that fresh zip.
 4. Start Admin again and open Merchant rewards. Check the merchant list and the QR codes.
 5. Do not publish the restored state until Steve approves that publish. Use `sh tools/publish-site.sh --dry-run` first. Never use a direct `netlify deploy`.
 

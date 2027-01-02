@@ -28,6 +28,14 @@ have tools/postcard-studio/data
 have tools/postcard-studio/data/registry.json
 
 say ""
+say "Merchant restoration"
+if [ -f tools/puzzle-admin/backups/restore-journal.json ]; then
+  say "BLOCKED  an unfinished restoration journal is present"
+else
+  say "CLEAR    no unfinished restoration journal"
+fi
+
+say ""
 say "Public site files that must stay intact"
 have site/data/merchants/merchants.json
 have site/data/qr/destinations.json
