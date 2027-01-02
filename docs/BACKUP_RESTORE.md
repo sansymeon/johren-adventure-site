@@ -27,7 +27,9 @@ GitHub is not a backup of those files.
 4. Keep the public merchant file with the same date.
 5. Do not put `admin.secret` in the dated public backup that might be shared.
 
-A public-only copy of the live merchant registry and media was taken on 2 January 2027. The downloadable archive is `johren-production-backup-2027-01-02.tar.gz`. Check it with `sha256sum -c SHA256SUMS` after unpacking. It is not a substitute for the private postcard registry.
+A public-only copy of the live merchant registry and media was taken on 2 January 2027. The downloadable archive is `johren-production-backup-2027-01-02.tar.gz`, SHA256 `eb7e05269377514ffe4ff89f4285fc8b1fd1c9739c3e06e3a0a1a3e527c4c53a`. Check it with `sha256sum -c SHA256SUMS` after unpacking. It is not a substitute for the private postcard registry.
+
+A complete published-site backup of deploy `6b38746ec9a3c7ca393b5d76` is `johren-published-site-backup-2027-01-02.tar.gz`, SHA256 `edeea28300fbcd98cdcf3364a28684667f8cdda210608c4f6c2fb8f02aa39c35`. Unpack it outside the repository and check `SHA256SUMS`. Some English pages are rewritten when downloaded, so the deploy id is the reliable restore point for the live site.
 
 To back up the whole published website, without deploying:
 
