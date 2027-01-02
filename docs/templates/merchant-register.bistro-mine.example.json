@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "updated": "2027-01-02",
+  "merchants": [
+    {
+      "merchantId": "TS-000004",
+      "shopNameJa": "検証用ビストロ・ミーヌ",
+      "shopNameEn": "Test Bistro Mine",
+      "contactName": "Fictional test contact",
+      "contactLine": "",
+      "contactEmail": "",
+      "contactPhone": "",
+      "plan": "signature",
+      "adminPlan": "premium",
+      "status": "enquiry",
+      "fictional": true,
+      "paymentMethod": "",
+      "paymentConfirmed": "",
+      "paymentConfirmedBy": "",
+      "invoiceNumber": "",
+      "startMonth": "",
+      "renewalMonth": "",
+      "pagePath": "/shops/TS-000004/",
+      "placeId": "test_bistro_mine",
+      "qrIds": ["TA-000099"],
+      "months": [
+        {
+          "month": "2027-01",
+          "amountYen": 0,
+          "invoiceNumber": "",
+          "paymentConfirmed": "",
+          "contentDelivered": "",
+          "checkedBy": "",
+          "notes": "Fictional rehearsal only. Not a paying shop. January public test content already exists on the live test page."
+        },
+        {
+          "month": "2027-02",
+          "amountYen": 0,
+          "invoiceNumber": "",
+          "paymentConfirmed": "",
+          "contentDelivered": "",
+          "checkedBy": "",
+          "notes": "February edition exists as a scheduled shell. Calendar, puzzle, and music are not prepared."
+        }
+      ],
+      "notes": "Fictional example for the private register. Not a commercial record. Do not invoice. Keep demo false so the real-merchant tools can be rehearsed. Keep the public test label."
+    }
+  ]
+}

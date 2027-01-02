@@ -65,10 +65,10 @@ Do not create the new checkout, copy private files, or stop the current Admin un
 
    Confirm the backup contains `admin.secret` if the old folder has that file. Do not print the password.
 
-3. Clone a clean checkout of the reviewed branch. Use the commit that was approved. Do not clone over the old folder.
+3. Clone a clean checkout of `main`. PR #12 is merged, so `main` is the reviewed merchant-administration branch. Do not clone over the old folder.
 
    ```sh
-   git clone --branch cursor/merchant-admin-recovery-ac84 \
+   git clone --branch main \
      git@github.com:sansymeon/johren-adventure-site.git \
      /home/sjnelson/johren-adventure-operations
    cd /home/sjnelson/johren-adventure-operations
@@ -76,7 +76,7 @@ Do not create the new checkout, copy private files, or stop the current Admin un
    git status --porcelain
    ```
 
-   The working tree must be clean. If the approved commit is later merged to `main`, clone `main` instead and record that commit.
+   The working tree must be clean. Record the commit. It must contain the recovered Admin tools, the restoration journal, and `tools/publish-site.sh`.
 
 4. Copy private operational files. Copy; do not symlink. Do not copy the old `.git` directory, and do not copy an unfinished `restore-journal.json`.
 

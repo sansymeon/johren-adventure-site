@@ -23,7 +23,7 @@ Do not publish a Johren change until Steve approves that publish.
 
 Netlify production branch is `main`, the publish directory is `site`, and automatic builds are stopped. See `docs/NETLIFY.md`.
 
-`main` is the permanent authoritative branch for future Johren work. The consolidation merge is `ad9b7c6f96b035e6518d1e540d3bf1ec690ec36e`. The older branches were kept. The live website remains the 2 January 2027 deploy until a later approved publish.
+`main` is the permanent authoritative branch for future Johren work. The consolidation merge is `ad9b7c6f96b035e6518d1e540d3bf1ec690ec36e`. Merchant administration, the restoration journal, and the publication guard were merged in `27959a5a55395705b137057f1ff265be0c6117e3` from reviewed commit `73939b02feeec47a683829772cb127c19528d26c`. The older branches and backups were kept. The live website remains the 2 January 2027 deploy until a later approved publish. A Git merge does not publish it.
 
 ## Commercial split
 
@@ -53,15 +53,18 @@ Ready for a careful operator:
 - Public shop pages in Japanese and English
 - QR scan through to a shop page
 - January 2027 Bistro Mine sticker, calendar, and sample music link
-- Local admin tools, once the ThinkPad files are present
+- Local admin tools, once the ThinkPad operational checkout is approved and the private files are copied into it
+- Merchant **Back up now**, and a restoration that rolls back if it is interrupted
+- Publication through `tools/publish-site.sh`, including the dry run and the private-artwork guard
 - Player progress stays on the visitor's device
 
 Not ready for a first paying merchant without a person following the manuals:
 
-- No payment system. Payment is manual.
+- No payment system. Payment is manual. The operating procedure is in `docs/PAYMENT_RENEWAL.md`. Several payment decisions still need Steve's approval.
 - Bistro Mine has no map pin, shop character, or shop puzzle.
-- The private merchant payment register is not yet kept on the ThinkPad.
-- A full ThinkPad rehearsal has not been run from this handover.
+- The private merchant payment register is not yet kept on the ThinkPad. A blank template and a fictional example are in `docs/templates/`.
+- The ThinkPad has not been synchronized. The separate checkout procedure is `docs/THINKPAD_OPERATIONS_CHECKOUT.md`. Do not run it until it is approved. Leave `/home/sjnelson/johren-adventure-site` intact.
+- A full ThinkPad rehearsal has not been run from this handover. The checklist is `docs/BISTRO_MINE_REHEARSAL.md`. Do not start it until that operational checkout has been verified.
 
 ## Backup taken for this reconciliation
 

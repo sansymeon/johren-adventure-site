@@ -4,7 +4,7 @@ Read these before changing Johren / Turbo Adventures.
 
 1. `docs/SYSTEM_STATUS.md` — what is live, and what Git is allowed to represent
 2. `docs/DEPLOYMENT.md` — how to publish and roll back
-3. `docs/MERCHANT_ONBOARDING.md` and `docs/MONTHLY_OPERATIONS.md` — merchant work
+3. `docs/MERCHANT_ONBOARDING.md`, `docs/PAYMENT_RENEWAL.md`, `docs/MERCHANT_REGISTER.md`, `docs/MERCHANT_WORKFLOW.md`, `docs/MONTHLY_OPERATIONS.md`, and `docs/merchant-backup-recovery.md` — merchant work
 4. `docs/player-data.md` — never reset player collections
 5. `docs/CROSS_SITE_GUIDE.md` — SanSymeon and Johren stay distinct
 
