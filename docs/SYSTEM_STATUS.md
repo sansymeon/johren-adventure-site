@@ -58,10 +58,10 @@ Ready for a careful operator:
 
 Not ready for a first paying merchant without a person following the manuals:
 
-- No payment system. Payment is manual.
+- No payment system. Payment is manual. The operating procedure is in `docs/PAYMENT_RENEWAL.md`. Several payment decisions still need Steve's approval.
 - Bistro Mine has no map pin, shop character, or shop puzzle.
-- The private merchant payment register is not yet kept on the ThinkPad.
-- A full ThinkPad rehearsal has not been run from this handover.
+- The private merchant payment register is not yet kept on the ThinkPad. A blank template and a fictional example are in `docs/templates/`.
+- A full ThinkPad rehearsal has not been run from this handover. The checklist is `docs/BISTRO_MINE_REHEARSAL.md`. Do not start it until the ThinkPad has been verified.
 
 ## Backup taken for this reconciliation
 

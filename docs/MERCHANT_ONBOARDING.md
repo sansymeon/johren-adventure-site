@@ -2,6 +2,8 @@
 
 This is the manual path from a shop enquiry to a published listing. There is no automatic signup and no card payment on the website.
 
+The payment steps are in `docs/PAYMENT_RENEWAL.md`. The private register is in `docs/MERCHANT_REGISTER.md`. The short operator path is in `docs/MERCHANT_WORKFLOW.md`.
+
 SanSymeon handles the commercial conversation, music, art, and SNS. Johren / Turbo handles the map listing, QR codes, shop page, and customer collection.
 
 ## Plans
@@ -44,6 +46,8 @@ Create one private record per shop:
 Suggested private file, not in Git:
 
 `tools/merchant-register/register.json`
+
+Copy `docs/templates/merchant-register.blank.json` to that path when the office register is first created. Do not put real contacts in Git.
 
 ## Onboarding steps
 

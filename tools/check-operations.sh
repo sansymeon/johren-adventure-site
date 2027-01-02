@@ -26,6 +26,7 @@ have admin.secret
 have artwork
 have tools/postcard-studio/data
 have tools/postcard-studio/data/registry.json
+have tools/merchant-register/register.json
 
 say ""
 say "Merchant restoration"

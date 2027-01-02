@@ -2,6 +2,8 @@
 
 Use Japan time. Prepare the next month before the current month ends.
 
+Payment, invoices, late payments, and renewals are in `docs/PAYMENT_RENEWAL.md`. The private register fields are in `docs/MERCHANT_REGISTER.md`.
+
 This sheet is for an active shop. Test Bistro Mine may be used for a rehearsal, but its ids stay test ids.
 
 ## Each month
