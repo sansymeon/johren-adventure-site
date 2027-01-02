@@ -33,7 +33,7 @@ Export is 100 × 148 mm (portrait) or 148 × 100 mm (landscape) at 300 dpi. PNG,
 | Status | Public destination |
 | --- | --- |
 | unassigned | `/shops/` merchant introduction |
-| distributed | `/shops/` merchant introduction. A recruitment postcard uses this. |
+| distributed | `/shops/` merchant introduction. Historical recruitment postcards use this. New merchant recruitment is through LINE. |
 | assigned | the path or https URL saved on that record. A customer reward code opens that merchant’s reward page. |
 | inactive | `/q/inactive.html` |
 
@@ -51,6 +51,31 @@ Local edits do not update the live site.
 Until step 4, a printed code still opens whatever lookup was in the last publish. A code that has never been in a published file shows a short “not in the public list yet” message.
 
 `/q/TA-######` is a static page, `site/q/index.html`. Netlify rewrites unknown `/q/` addresses to that page (`site/_redirects` and `netlify.toml`). The page reads `site/data/qr/destinations.json`. Those two files are cached for about a minute. No Netlify Function, Identity, or paid add-on is involved.
+
+## Registry invariants
+
+The local registry is the working copy for QR administration. The published lookup is `site/data/qr/destinations.json`. Printed codes keep the published path until that file is written and the site is published.
+
+- Keep existing codes. Do not issue a replacement for a printed id.
+- `TA-000002` to `TA-000009` stay reserved.
+- `TA-000014` and `TA-000015` were consumed by an earlier unsafe self-check and must not be reused. The next new code stays at or after the registry `next` value.
+- `TA-000099` is the reward code for merchant `TS-000004`. Its published destination is `/shops/TS-000004/`, including that capitalization.
+- Importing a published code copies the published path exactly. It does not rewrite capitalization.
+- Merchant sync may attach a missing `merchantId`. It must not reassign a code that already belongs to a merchant, and it must not change a destination when only the capitalization differs from the published path.
+- A test, Admin restart, or registry import must not rewrite `destinations.json` unless an operator deliberately writes the public file.
+
+## Safe tests
+
+Do not run a postcard or merchant test against the genuine registry.
+
+```sh
+python3 tools/postcard-studio/self-check.py
+python3 tools/puzzle-admin/test_merchants_isolated.py
+```
+
+`self-check.py` copies the postcard data folder and `destinations.json` into a temporary directory, points `store.py` at that copy, and refuses writes to the genuine registry, designs, merchant records and public lookup. It hashes those genuine files before and after and fails if any of them changed.
+
+`POSTCARD_DATA`, `POSTCARD_PUBLIC` and `POSTCARD_ROOT` can point the studio at another tree. `POSTCARD_ISOLATION_REQUIRED=1` turns on the genuine-write guard. Leave those variables unset for ordinary Admin use.
 
 ## Backup
 

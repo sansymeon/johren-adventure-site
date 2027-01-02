@@ -39,6 +39,7 @@ PROHIBITED_PARTS = {
     "artwork",
     "merchant-register",
     "postcard-studio",
+    "private-media",
     ".git",
     ".netlify",
 }
@@ -140,6 +141,14 @@ def check_registries() -> None:
     redirects = (SITE / "_redirects").read_text(encoding="utf-8")
     if "/q/*" not in redirects or "/q/index.html" not in redirects:
         fail("site/_redirects must keep the QR rewrite")
+    if (SITE / "private-media").exists():
+        fail("site/private-media must not be published")
+    if (SITE / "data" / "merchants" / "merchants-private.json").exists():
+        fail("the private merchant sidecar must not be inside site/")
+    for path in sorted((SITE / "data" / "merchants").glob("*.json")):
+        text = path.read_text(encoding="utf-8").replace("\\/", "/")
+        if "/private-media/" in text:
+            fail(str(path.relative_to(ROOT)) + " points at private artwork")
 
 
 def report_git() -> None:

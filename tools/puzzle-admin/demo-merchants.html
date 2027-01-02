@@ -14,9 +14,25 @@
   button, a.btn { display: inline-block; margin: 6px 6px 0 0; padding: 8px 12px; border-radius: 8px; background: #0e7884; color: #fff; text-decoration: none; border: 0; font: inherit; }
   img { width: 140px; height: auto; background: #f6f3ec; }
   .warn { color: #8a3b12; }
+  .alert { background: #fde8e1; border: 2px solid #b3361b; color: #5e1908; padding: 10px 12px; border-radius: 10px; margin: 8px 0; }
+  .alert p { margin: 4px 0; }
+  .gallery-admin { display: flex; flex-wrap: wrap; gap: 10px; }
+  .gallery-admin figure { margin: 0; }
+  .gallery-admin img { width: 110px; }
+  .benefits td { font-size: 14px; }
+  #overview { overflow-x: auto; }
+  article img { max-width: 100%; }
   .pool label { display: inline-flex; gap: 6px; align-items: center; width: auto; margin-right: 12px; }
   .pool input { width: auto; }
   table { width: 100%; border-collapse: collapse; }
+  .code { border-top: 1px solid #e4ddd0; margin-top: 10px; padding-top: 8px; }
+  .code img { width: 120px; }
+  .code .url { word-break: break-all; font-size: 14px; }
+  .ok { color: #1c6b3a; }
+  button.ghost { background: #fff; color: #173043; border: 1px solid #c9c1b0; }
+  button.danger { background: #8a3b12; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .row label { flex: 1 1 200px; }
   td, th { text-align: left; padding: 6px; border-bottom: 1px solid #e4ddd0; vertical-align: top; }
 </style>
 </head>
@@ -28,6 +44,13 @@
 <section class="overview">
 <h2>This month and next</h2>
 <div id="overview"></div>
+</section>
+<section class="overview">
+<h2>Backup</h2>
+<p>One click writes a timestamped zip of the merchant records, the QR registry, the published destination files, the postcard designs and the merchants' uploaded art into <code>tools/puzzle-admin/backups/merchants/</code> (not in Git, not deployed). There is no schedule. Recovery steps are in <code>docs/merchant-backup-recovery.md</code>.</p>
+<p><button type="button" id="backup-now">Back up now</button></p>
+<p id="backup-line" class="ok"></p>
+<div id="backup-list"></div>
 </section>
 <p><button type="button" id="create">New merchant</button>
 <a class="btn" href="http://127.0.0.1:8765/shops/reward-demo/">Open the merchant demonstration</a></p>
@@ -58,23 +81,104 @@ async function api(url, options) {
   var response = await fetch(url, options);
   var body = await response.json();
   if (response.status === 401) location.href = "/";
-  if (!response.ok) throw new Error(body.error || "The admin could not save that");
+  if (!response.ok) {
+    var failure = new Error(body.error || "The admin could not save that");
+    failure.needsConfirm = !!body.needsConfirm;
+    failure.kind = body.kind || "";
+    throw failure;
+  }
   return body;
 }
+async function post(body, url) {
+  body = Object.assign({}, body);
+  for (;;) {
+    try {
+      return await api(url || "/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    } catch (error) {
+      if (!error.needsConfirm) throw error;
+      if (!window.confirm(error.message)) throw new Error("Cancelled. Nothing was changed.");
+      body.confirmed = (body.confirmed || []).concat(error.kind);
+    }
+  }
+}
+var TIERS = { free: "無料掲載 · Free — ¥0", standard: "ライト · Light — ¥2,980/月", premium: "シグネチャー · Signature — ¥4,980/月" };
 function esc(value) {
   return String(value || "").replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch]; });
 }
 function field(label, value, key, mid, type) {
   return "<label>" + label + "<input data-m=\"" + mid + "\" data-k=\"" + key + "\" type=\"" + (type || "text") + "\" value=\"" + esc(value) + "\"></label>";
 }
+var BENEFITS = {
+  free: { ja: "基本情報・メイン写真1枚・基本の紹介文", en: "Basic info, one main photo, basic description" },
+  standard: { ja: "写真最大3枚・おすすめ商品やハイライト・アクセス/道順リンク・スタンダードのキャラクター特典", en: "Up to three photos, highlights / recommended products, access and directions link, plus the Standard character benefits" },
+  premium: { ja: "スタンダードの全内容に加えて、SNSまたはウェブサイトの追加リンク・オリジナルキャラクター・QRポスター（手作業の制作サービス）・月替わりカレンダー・スポンサーパズル", en: "All Standard benefits plus an additional social or website link, original character, QR poster (made by hand by our creative service), monthly calendar and sponsored puzzle" }
+};
+function rankOf(plan) { return { free: 0, standard: 1, premium: 2 }[plan] || 0; }
+function benefitsTable() {
+  return "<table class=\"benefits\"><tr><th>Tier</th><th>日本語</th><th>English</th></tr>" + ["free", "standard", "premium"].map(function (plan) {
+    return "<tr><td>" + esc(TIERS[plan]) + "</td><td>" + esc(BENEFITS[plan].ja) + "</td><td>" + esc(BENEFITS[plan].en) + "</td></tr>";
+  }).join("") + "</table>";
+}
+function rewardBanner(shop, data) {
+  var status = (data.rewardStatus || {})[shop.id];
+  if (!status || status.ok) return "";
+  return "<div class=\"alert\" role=\"alert\"><strong>Not ready for customers.</strong>" + status.messages.map(function (line) { return "<p>" + esc(line) + "</p>"; }).join("") +
+    "<p>Admin asks you to confirm before it turns this merchant on or publishes the site with it like this.</p></div>";
+}
+function standardFields(shop, mid, data) {
+  var limits = data.limits || { gallery: 2, highlights: 4 };
+  var retained = shop.retained || {};
+  if (rankOf(shop.plan) < 1) {
+    var kept = [(retained.gallery || []).length ? "extra photos" : "", (retained.highlights || []).length ? "highlights" : "", retained.accessUrl ? "access link" : ""].filter(Boolean);
+    return "<p>Extra photos, highlights and the access link are Standard benefits and are off for this tier." + (kept.length ? " <span class=\"warn\">Saved and ready to restore on Standard or Premium: " + esc(kept.join(", ")) + ".</span>" : "") + "</p>";
+  }
+  var photos = (shop.gallery || []).map(function (src, index) {
+    return "<figure><img alt=\"\" src=\"" + esc(src) + "\"><figcaption><button type=\"button\" class=\"ghost\" data-remove-gallery=\"" + mid + "\" data-index=\"" + index + "\">Remove</button></figcaption></figure>";
+  }).join("");
+  var rows = "";
+  for (var i = 0; i < limits.highlights; i += 1) {
+    var item = (shop.highlights || [])[i] || {};
+    rows += "<div class=\"row\">" + field("Highlight " + (i + 1) + " Japanese", item.ja, "hl" + i + "ja", mid) + field("Highlight " + (i + 1) + " English", item.en, "hl" + i + "en", mid) + "</div>";
+  }
+  return "<p><strong>Standard benefits</strong> — shown on the public page for Standard and Premium</p>" +
+    "<p>Photos: the main photo plus up to " + limits.gallery + " more (three in total).</p><div class=\"gallery-admin\">" + (photos || "<p>No extra photos yet.</p>") + "</div>" +
+    ((shop.gallery || []).length >= limits.gallery ? "<p class=\"warn\">Three photos are in use. Remove one to add another.</p>" : "<label>Add a photo <input data-upload=\"" + mid + "\" data-kind=\"gallery\" data-shop=\"1\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>") +
+    "<p>Highlights or recommended products (up to " + limits.highlights + ", 60 characters each)</p>" + rows +
+    field("Access / directions link (https://)", shop.accessUrl, "accessUrl", mid);
+}
+function premiumFields(shop, mid, data) {
+  var retained = shop.retained || {};
+  var base = standardFields(shop, mid, data);
+  if (shop.plan === "premium") {
+    var puzzles = "<option value=\"\">No puzzle</option>" + (data.puzzles || []).map(function (file) {
+      return "<option value=\"" + esc(file) + "\"" + (shop.puzzle === file ? " selected" : "") + ">" + esc(file.split("/").pop()) + "</option>";
+    }).join("");
+    return base + "<p><strong>Premium benefits</strong></p>" + field("Additional social or website link (https://)", shop.website, "website", mid) + field("Calendar picture path", shop.calendar, "shopCalendar", mid) +
+      "<p>" + (shop.calendar ? "<img alt=\"\" style=\"max-width:220px\" src=\"" + esc(shop.calendar) + "\">" : "No current calendar.") + "</p>" +
+      "<label>Replace this month’s calendar <input data-upload=\"" + mid + "\" data-kind=\"calendar\" data-shop=\"1\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
+      "<p>Uploading puts a new file on the shop page. The old file stays in the folder, and collected characters and editions are not changed.</p>" +
+      (shop.demo ? "<label>Sponsored puzzle<select data-m=\"" + mid + "\" data-k=\"puzzle\">" + puzzles + "</select></label>"
+        : "<p>The sponsored puzzle picture is set on each monthly edition (Monthly editions, then Upload puzzle). Players collect one piece per day for an enabled Premium merchant whose current edition has a puzzle picture.</p>");
+  }
+  var kept = [retained.website ? "website" : "", retained.calendar ? "calendar" : "", retained.puzzle ? "puzzle" : ""].filter(Boolean);
+  Object.keys(retained.editions || {}).forEach(function (id) { kept.push("edition " + id + " calendar/puzzle"); });
+  return base + "<p>The additional link, calendar and sponsored puzzle are Premium benefits and are off for this tier." + (kept.length ? " <span class=\"warn\">Saved and ready to restore if the tier returns to Premium: " + esc(kept.join(", ")) + ".</span>" : "") + "</p>";
+}
+var pinChecks = {};
+var rewardStatuses = {};
 function gaps(shop, day) {
   var notes = [];
   if (!shop.demo) {
     if (!shop.placeId) notes.push("no Turbo Spot");
+    var pin = pinChecks[shop.id];
+    if (shop.placeId && pin && !pin.found) notes.push("Turbo Spot id " + shop.placeId + " is not among the places added in Map places (a built-in pin, or a typo)");
+    if (pin && pin.found && pin.disabled) notes.push("its Turbo Spot pin is hidden on the map");
+    if (pin && pin.found && !pin.ok) notes.push("its pin is drawn " + pin.colour + " but " + shop.plan + " should be " + pin.wanted + " (pin type " + pin.type + "; change it in Map places, only before players visit it)");
     if (!(shop.qrs || []).some(function (code) { return (shop.qrRoles || {})[code] !== "recruitment"; })) notes.push("no customer QR");
     var coming = nextMonth(day);
     var ready = (shop.editions || []).some(function (edition) { return edition.month === coming && edition.status !== "archived" && (edition.file || edition.character); });
     if (shop.plan !== "free" && !ready) notes.push("nothing prepared for " + coming);
+    ((rewardStatuses[shop.id] || {}).messages || []).forEach(function (line) { notes.push("NOT READY: " + line); });
     (shop.editions || []).forEach(function (edition) {
       if (edition.status !== "archived" && !edition.file && !edition.character) notes.push(edition.id + " has no artwork");
     });
@@ -88,7 +192,7 @@ function overview(data) {
     var active = (shop.editions || []).filter(function (edition) { return inWindow(edition, day); });
     var upcoming = (shop.editions || []).filter(function (edition) { return edition.status === "scheduled" && edition.start && edition.start > day; });
     var missing = gaps(shop, day);
-    return "<tr><td>" + esc(shop.name.en) + (shop.demo ? " · 見本 / DEMO" : "") + "<br>" + shop.id + "</td><td>" + esc(shop.plan) + (shop.enabled ? "" : " · paused") + "</td><td>" + (active.map(function (edition) { return edition.id; }).join(", ") || "—") + "</td><td>" + (upcoming.map(function (edition) { return edition.month + " " + edition.id; }).join(", ") || "—") + "</td><td class=\"warn\">" + (missing.join("; ") || "Ready") + "</td></tr>";
+    return "<tr><td>" + esc(shop.name.en) + (shop.demo ? " · 見本 / DEMO" : "") + "<br>" + shop.id + "</td><td>" + esc(TIERS[shop.plan] || shop.plan) + (shop.enabled ? "" : " · paused") + "</td><td>" + (active.map(function (edition) { return edition.id; }).join(", ") || "—") + "</td><td>" + (upcoming.map(function (edition) { return edition.month + " " + edition.id; }).join(", ") || "—") + "</td><td class=\"warn\">" + (missing.join("; ") || "Ready") + "</td></tr>";
   }).join("");
   document.getElementById("overview").innerHTML = "<p>Today in Japan: " + day + ". Next month to prepare: " + nextMonth(day) + ".</p><table><tr><th>Merchant</th><th>Tier</th><th>Available now</th><th>Upcoming</th><th>Needs attention</th></tr>" + rows + "</table>";
 }
@@ -99,6 +203,8 @@ function editionOptions(shop) {
 }
 function paint(data) {
   catalogue = data.characters || [];
+  pinChecks = data.pins || {};
+  rewardStatuses = data.rewardStatus || {};
   overview(data);
   var box = document.getElementById("list");
   var open = {};
@@ -108,7 +214,7 @@ function paint(data) {
     var shop = data.merchants[mid];
     var page = shop.demo && shop.alias ? "/shops/" + shop.alias + "/" : "/shops/" + shop.id + "/";
     var plans = ["free", "standard", "premium"].map(function (plan) {
-      var label = { free: "Free — 無料掲載", standard: "Standard — スタンダード", premium: "Premium — プレミアム" }[plan];
+      var label = TIERS[plan];
       return "<option value=\"" + plan + "\"" + (shop.plan === plan ? " selected" : "") + ">" + label + "</option>";
     }).join("");
     var pool = {};
@@ -116,26 +222,45 @@ function paint(data) {
     var checks = catalogue.map(function (item) {
       return "<label><input data-m=\"" + mid + "\" data-pool=\"" + item.id + "\" type=\"checkbox\"" + (pool[item.id] ? " checked" : "") + ">" + esc(item.en) + "</label>";
     }).join("");
-    var codes = (shop.qrs || []).map(function (code) {
-      var role = (shop.qrRoles || {})[code] || "reward";
-      return "<p>" + code + " · " + (role === "recruitment" ? "recruitment postcard" : "customer reward") + "<br><img alt=\"\" src=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + code + "\"><br><a class=\"btn\" href=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + code + "\" target=\"_blank\">Print " + code + "</a></p>";
-    }).join("");
+    var info = (data.codeInfo || {})[mid] || [];
+    var codes = info.map(function (item) {
+      var state = !item.inRegistry ? "<span class=\"warn\">not in the registry</span>" : item.status === "inactive" ? "<span class=\"warn\">retired — scanners see the friendly retired card</span>" : "<span class=\"ok\">" + esc(item.status) + "</span>";
+      var live = item.published ? "<span class=\"ok\">in destinations.json</span>" : "<span class=\"warn\">not in destinations.json yet — use Write destinations.json in the QR registry, then publish</span>";
+      var others = Object.keys(data.merchants).filter(function (other) { return other !== mid; }).map(function (other) {
+        return "<option value=\"" + other + "\">" + (esc(data.merchants[other].name.en) || "(unnamed merchant)") + " · " + other + "</option>";
+      }).join("");
+      return "<div class=\"code\"><strong>" + item.code + "</strong> · " + (item.role === "recruitment" ? "historical recruitment code" : "customer reward") + " · " + state + "<br>" + live +
+        "<p class=\"url\">Printed code opens: <a href=\"" + item.scanUrl + "\" target=\"_blank\">" + item.scanUrl + "</a> (never changes)<br>It leads to: <a href=\"" + esc(item.destination) + "\" target=\"_blank\">" + esc(item.destination) + "</a></p>" +
+        "<img alt=\"\" src=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + item.code + "\"><br><a class=\"btn\" href=\"/api/demo-merchants/qr.png?m=" + mid + "&code=" + item.code + "\" target=\"_blank\">Print " + item.code + "</a>" +
+        "<button type=\"button\" class=\"danger\" data-remove=\"" + mid + "\" data-code=\"" + item.code + "\">Remove from this merchant</button>" +
+        (others ? "<div class=\"row\"><label>Move to another merchant<select data-move-to=\"" + item.code + "\">" + others + "</select></label><button type=\"button\" class=\"ghost\" data-move=\"" + mid + "\" data-code=\"" + item.code + "\" data-purpose=\"" + item.role + "\">Move code</button></div>" : "") + "</div>";
+    }).join("") || "<p>No code assigned yet.</p>";
+    var free = (data.registryCodes || []).filter(function (item) { return !item.merchantId && item.status === "unassigned"; });
+    var taken = (data.registryCodes || []).filter(function (item) { return item.merchantId !== mid && !(!item.merchantId && item.status === "unassigned"); });
+    var pick = "<option value=\"\">Choose a code…</option><optgroup label=\"Unassigned codes\">" + free.map(function (item) { return "<option value=\"" + item.id + "\">" + item.id + "</option>"; }).join("") + "</optgroup>" +
+      "<optgroup label=\"Assigned elsewhere (asks you to confirm)\">" + taken.map(function (item) { return "<option value=\"" + item.id + "\">" + item.id + " — " + esc(item.owner || item.status + " " + item.destination) + "</option>"; }).join("") + "</optgroup>";
+    var assign = "<div class=\"code\"><div class=\"row\"><label>Assign an existing printed code<select data-pick-code=\"" + mid + "\">" + pick + "</select></label>" +
+      "<label>Use<select data-code-role=\"" + mid + "\"><option value=\"reward\">customer reward</option><option value=\"recruitment\">historical recruitment code</option></select></label>" +
+      "<button type=\"button\" data-assign=\"" + mid + "\">Assign code</button></div>" +
+      "<p>Codes come from the QR registry. Printed codes keep the same address; only where they lead changes. Reserved and never issued: " + (data.reserved || []).join(", ") + ".</p></div>";
     var card = document.createElement("article");
-    card.innerHTML = "<h2>" + esc(shop.name.en) + "</h2><p>" + (shop.demo ? "見本 / DEMO" : "Real merchant") + " · " + shop.id + (shop.rewardId ? " · legacy " + shop.rewardId : "") + "</p>" +
+    card.innerHTML = "<h2>" + (esc(shop.name.en) || "(unnamed merchant)") + "</h2><p>" + (shop.demo ? "見本 / DEMO" : "Real merchant") + " · " + shop.id + (shop.rewardId ? " · legacy " + shop.rewardId : "") + "</p>" + rewardBanner(shop, data) +
       "<details id=\"biz-" + mid + "\"" + (open["biz-" + mid] ? " open" : "") + "><summary>Business</summary>" +
       field("Japanese name", shop.name.ja, "ja", mid) + field("English name", shop.name.en, "en", mid) +
       field("Welcome Japanese", shop.welcome && shop.welcome.ja, "welcomeJa", mid) + field("Welcome English", shop.welcome && shop.welcome.en, "welcomeEn", mid) +
       field("About Japanese", shop.about && shop.about.ja, "aboutJa", mid) + field("About English", shop.about && shop.about.en, "aboutEn", mid) +
       field("Address Japanese", shop.address && shop.address.ja, "addressJa", mid) + field("Address English", shop.address && shop.address.en, "addressEn", mid) +
       field("Hours Japanese", shop.hours && shop.hours.ja, "hoursJa", mid) + field("Hours English", shop.hours && shop.hours.en, "hoursEn", mid) +
-      "<p><img alt=\"\" src=\"" + esc(shop.photo) + "\"></p><label>Shop photograph <input data-upload=\"" + mid + "\" data-kind=\"photo\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label></details>" +
-      "<details id=\"plan-" + mid + "\"" + (open["plan-" + mid] ? " open" : "") + "><summary>Subscription and Turbo Spot</summary>" +
+      (shop.photo ? "<p><img alt=\"\" src=\"" + esc(shop.photo) + "\"></p>" : "<p>No photograph yet.</p>") + "<label>Shop photograph <input data-upload=\"" + mid + "\" data-kind=\"photo\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label></details>" +
+      "<details id=\"plan-" + mid + "\"" + (open["plan-" + mid] ? " open" : "") + "><summary>Subscription and Turbo Spot</summary>" + benefitsTable() +
       "<label>Tier <select data-m=\"" + mid + "\" data-k=\"plan\">" + plans + "</select></label>" +
       "<label><input data-m=\"" + mid + "\" data-k=\"enabled\" type=\"checkbox\"" + (shop.enabled ? " checked" : "") + "> Accepting guests</label>" +
       (shop.demo ? "" : field("Turbo Spot place id", shop.placeId, "placeId", mid)) +
+      premiumFields(shop, mid, data) +
       "<button type=\"button\" data-save=\"" + mid + "\">Save merchant</button></details>" +
-      "<details id=\"qr-" + mid + "\"" + (open["qr-" + mid] ? " open" : "") + "><summary>Customer reward QR</summary>" + codes +
-      "<button type=\"button\" data-qr=\"" + mid + "\" data-purpose=\"reward\">New customer reward QR</button> <button type=\"button\" data-qr=\"" + mid + "\" data-purpose=\"recruitment\">New recruitment postcard</button></details>" +
+      "<details id=\"qr-" + mid + "\"" + (open["qr-" + mid] ? " open" : "") + "><summary>Customer reward QR</summary>" + codes + assign +
+      "<button type=\"button\" data-qr=\"" + mid + "\" data-purpose=\"reward\">Create a new customer reward QR</button></details>" +
+      "<p>New merchant recruitment uses LINE. Historical printed codes stay as they are.</p>" +
       (shop.demo ? "" : "<details id=\"col-" + mid + "\"" + (open["col-" + mid] ? " open" : "") + "><summary>Collectibles</summary>" +
       "<label>Reward mode <select data-m=\"" + mid + "\" data-k=\"rewardMode\"><option value=\"single\"" + (shop.rewardMode !== "pool" ? " selected" : "") + ">Single collectible</option><option value=\"pool\"" + (shop.rewardMode === "pool" ? " selected" : "") + ">Random pool</option></select></label>" +
       field("Draws per Tokyo day", shop.drawsPerPeriod || 1, "drawsPerPeriod", mid, "number") +
@@ -144,12 +269,15 @@ function paint(data) {
       (shop.sticker ? "<img alt=\"\" src=\"" + esc(shop.sticker) + "\">" : "") +
       "<button type=\"button\" data-save=\"" + mid + "\">Save collectible settings</button></details>" +
       "<details id=\"ed-" + mid + "\"" + (open["ed-" + mid] ? " open" : "") + "><summary>Monthly editions</summary>" +
+      "<p class=\"warn\">Draft editions and their artwork are private: they stay in <code>tools/puzzle-admin/data/</code> and are never deployed. A scheduled edition is public from the next deploy, so anyone who opens the data can see it before its start date. Keep it a draft until you want it published. Once players can collect an edition it cannot go back to draft.</p>" +
       "<label>Edit <select data-pick=\"" + mid + "\">" + editionOptions(shop) + "</select></label>" +
       field("Collectible id", "", "editionId", mid) + field("Title Japanese", "", "titleJa", mid) + field("Title English", "", "titleEn", mid) +
       field("Edition Japanese", "", "editionJa", mid) + field("Edition English", "", "editionEn", mid) +
       field("Month", "", "month", mid) + field("Start", "", "start", mid) + field("End", "", "end", mid) +
       "<label>Status <select data-m=\"" + mid + "\" data-k=\"editionStatus\"><option>draft</option><option>scheduled</option><option>active</option><option>archived</option></select></label>" +
       field("Sticker path", "", "file", mid) + field("Wallpaper path", "", "wallpaper", mid) + field("Calendar path", "", "calendar", mid) + field("Puzzle path", "", "puzzleFile", mid) + field("Music path", "", "music", mid) +
+      field("Music video Japanese (https://)", "", "musicVideo", mid) + field("Music video English (https://)", "", "musicVideoEn", mid) +
+      field("Music label Japanese", "", "musicLabelJa", mid) + field("Music label English", "", "musicLabelEn", mid) + field("Music cover path", "", "musicCover", mid) +
       "<label>Upload sticker <input data-upload=\"" + mid + "\" data-kind=\"file\" type=\"file\" accept=\"image/png,image/webp\"></label>" +
       "<label>Upload wallpaper <input data-upload=\"" + mid + "\" data-kind=\"wallpaper\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
       "<label>Upload calendar <input data-upload=\"" + mid + "\" data-kind=\"calendar\" type=\"file\" accept=\"image/png,image/webp,image/jpeg\"></label>" +
@@ -158,6 +286,8 @@ function paint(data) {
       "<button type=\"button\" data-edition=\"" + mid + "\">Save edition</button>" +
       (shop.editions || []).map(function (edition) {
         return "<p><strong>" + edition.id + "</strong> " + esc(edition.month) + " " + esc(edition.status) + " " + esc(edition.edition && edition.edition.en) +
+          (edition.status === "draft" ? " · <span class=\"ok\">private</span>" : edition.status === "scheduled" ? " · <span class=\"warn\">public before start</span>" : "") +
+          (shop.plan === "premium" ? (edition.puzzle ? " · puzzle picture set" : " · <span class=\"warn\">no puzzle picture</span>") : "") +
           (edition.file ? "<br><img alt=\"\" src=\"" + esc(edition.file) + "\">" : "") + "</p>";
       }).join("") + "</details>" +
       "<details id=\"try-" + mid + "\"" + (open["try-" + mid] ? " open" : "") + "><summary>Preview and testing</summary>" +
@@ -185,8 +315,37 @@ function bind(data) {
   document.querySelectorAll("[data-qr]").forEach(function (button) {
     button.onclick = async function () {
       await run(function () {
-        return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "add-qr", id: button.getAttribute("data-qr"), purpose: button.getAttribute("data-purpose") }) });
+        return post({ action: "add-qr", id: button.getAttribute("data-qr"), purpose: button.getAttribute("data-purpose") });
       });
+    };
+  });
+  document.querySelectorAll("[data-assign]").forEach(function (button) {
+    button.onclick = async function () {
+      var mid = button.getAttribute("data-assign");
+      var code = document.querySelector("[data-pick-code=\"" + mid + "\"]").value;
+      var role = document.querySelector("[data-code-role=\"" + mid + "\"]").value;
+      if (!code) { document.getElementById("error").textContent = "Choose a code first."; return; }
+      await run(function () { return post({ action: "assign-code", id: mid, code: code, purpose: role }); });
+    };
+  });
+  document.querySelectorAll("[data-remove]").forEach(function (button) {
+    button.onclick = async function () {
+      var code = button.getAttribute("data-code");
+      if (!window.confirm("Remove " + code + " from this merchant? The printed code keeps working and will show the merchant introduction until you assign it again.")) return;
+      await run(function () { return post({ action: "remove-code", id: button.getAttribute("data-remove"), code: code }); });
+    };
+  });
+  document.querySelectorAll("[data-move]").forEach(function (button) {
+    button.onclick = async function () {
+      var code = button.getAttribute("data-code");
+      var target = document.querySelector("[data-move-to=\"" + code + "\"]").value;
+      await run(function () { return post({ action: "assign-code", id: target, code: code, purpose: button.getAttribute("data-purpose") }); });
+    };
+  });
+  document.querySelectorAll("[data-remove-gallery]").forEach(function (button) {
+    button.onclick = async function () {
+      if (!window.confirm("Take this photo off the page? The file is kept, not deleted, and is no longer published.")) return;
+      await run(function () { return post({ action: "remove-gallery", id: button.getAttribute("data-remove-gallery"), index: Number(button.getAttribute("data-index")) }); });
     };
   });
   document.querySelectorAll("[data-edition]").forEach(function (button) {
@@ -194,11 +353,13 @@ function bind(data) {
       var mid = button.getAttribute("data-edition");
       var value = valueMap(mid);
       await run(function () {
-        return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save-edition", id: mid, edition: {
+        return post({ action: "save-edition", id: mid, edition: {
           id: value.editionId, title: { ja: value.titleJa, en: value.titleEn }, edition: { ja: value.editionJa, en: value.editionEn },
           month: value.month, start: value.start, end: value.end, status: value.editionStatus,
-          file: value.file, wallpaper: value.wallpaper, calendar: value.calendar, puzzle: value.puzzleFile, music: value.music
-        } }) });
+          file: value.file, wallpaper: value.wallpaper, calendar: value.calendar, puzzle: value.puzzleFile, music: value.music,
+          musicVideo: value.musicVideo, musicVideoEn: value.musicVideoEn, musicCover: value.musicCover,
+          musicLabel: { ja: value.musicLabelJa, en: value.musicLabelEn }
+        } });
       });
     };
   });
@@ -207,7 +368,7 @@ function bind(data) {
       var mid = select.getAttribute("data-pick");
       var shop = data.merchants[mid];
       var edition = (shop.editions || []).filter(function (item) { return item.id === select.value; })[0] || {};
-      var map = { editionId: edition.id, titleJa: edition.title && edition.title.ja, titleEn: edition.title && edition.title.en, editionJa: edition.edition && edition.edition.ja, editionEn: edition.edition && edition.edition.en, month: edition.month, start: edition.start, end: edition.end, editionStatus: edition.status || "draft", file: edition.file, wallpaper: edition.wallpaper, calendar: edition.calendar, puzzleFile: edition.puzzle, music: edition.music };
+      var map = { editionId: edition.id, titleJa: edition.title && edition.title.ja, titleEn: edition.title && edition.title.en, editionJa: edition.edition && edition.edition.ja, editionEn: edition.edition && edition.edition.en, month: edition.month, start: edition.start, end: edition.end, editionStatus: edition.status || "draft", file: edition.file, wallpaper: edition.wallpaper, calendar: edition.calendar, puzzleFile: edition.puzzle, music: edition.music, musicVideo: edition.musicVideo, musicVideoEn: edition.musicVideoEn, musicCover: edition.musicCover, musicLabelJa: edition.musicLabel && edition.musicLabel.ja, musicLabelEn: edition.musicLabel && edition.musicLabel.en };
       document.querySelectorAll("[data-m=\"" + mid + "\"]").forEach(function (input) {
         var key = input.getAttribute("data-k");
         if (map[key] != null) input.value = map[key];
@@ -221,7 +382,7 @@ function bind(data) {
       var body = new FormData();
       body.append("id", input.getAttribute("data-upload"));
       body.append("kind", input.getAttribute("data-kind"));
-      body.append("edition", (valueMap(input.getAttribute("data-upload")).editionId) || "");
+      body.append("edition", input.hasAttribute("data-shop") ? "" : ((valueMap(input.getAttribute("data-upload")).editionId) || ""));
       body.append("file", file);
       await run(function () { return api("/api/demo-merchants/media", { method: "POST", body: body }); });
     };
@@ -241,21 +402,54 @@ async function save(mid) {
   document.querySelectorAll("[data-m=\"" + mid + "\"][data-pool]").forEach(function (input) {
     if (input.checked) pool.push(input.getAttribute("data-pool"));
   });
-  return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-    action: "save", id: mid, enabled: !!value.enabled, plan: value.plan, rewardMode: value.rewardMode, drawsPerPeriod: value.drawsPerPeriod, placeId: value.placeId, pool: pool,
+  var body = {
+    action: "save", id: mid, enabled: !!value.enabled, plan: value.plan, rewardMode: value.rewardMode, drawsPerPeriod: value.drawsPerPeriod, pool: pool,
     name: { ja: value.ja, en: value.en },
     welcome: { ja: value.welcomeJa, en: value.welcomeEn },
     about: { ja: value.aboutJa, en: value.aboutEn },
     address: { ja: value.addressJa, en: value.addressEn },
     hours: { ja: value.hoursJa, en: value.hoursEn }
-  }) });
+  };
+  if (value.placeId !== undefined) body.placeId = value.placeId;
+  if (rankOf(value.plan) >= 1) {
+    if (value.accessUrl !== undefined) body.accessUrl = value.accessUrl;
+    var highlights = [];
+    var haveHighlights = false;
+    for (var i = 0; i < 4; i += 1) {
+      if (value["hl" + i + "ja"] === undefined) continue;
+      haveHighlights = true;
+      highlights.push({ ja: value["hl" + i + "ja"], en: value["hl" + i + "en"] });
+    }
+    if (haveHighlights) body.highlights = highlights;
+  }
+  if (value.plan === "premium" && value.website !== undefined) {
+    body.website = value.website;
+    if (value.shopCalendar !== undefined) body.calendar = value.shopCalendar;
+    if (value.puzzle !== undefined) body.puzzle = value.puzzle;
+  }
+  return post(body);
 }
 async function run(work) {
   document.getElementById("error").textContent = "";
   try { paint(await work()); }
   catch (error) { document.getElementById("error").textContent = error.message; }
 }
-document.getElementById("create").onclick = function () { run(function () { return api("/api/demo-merchants", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create" }) }); }); };
+document.getElementById("create").onclick = function () { run(function () { return post({ action: "create" }); }); };
+function paintBackups(list) {
+  document.getElementById("backup-list").innerHTML = list.length ? "<ul>" + list.slice(0, 10).map(function (item) {
+    return "<li><a href=\"/api/merchant-backups/download?name=" + encodeURIComponent(item.name) + "\">" + esc(item.name) + "</a> · " + Math.round(item.bytes / 1024) + " KB</li>";
+  }).join("") + "</ul>" : "<p>No backups yet.</p>";
+}
+document.getElementById("backup-now").onclick = async function () {
+  var line = document.getElementById("backup-line");
+  line.textContent = "Writing the backup…";
+  try {
+    var result = await api("/api/merchant-backups", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    line.innerHTML = "Saved " + esc(result.name) + " (" + result.files + " files) in tools/puzzle-admin/backups/merchants/. <a href=\"" + result.download + "\">Download it</a>.";
+    paintBackups(result.backups);
+  } catch (error) { line.textContent = ""; document.getElementById("error").textContent = error.message; }
+};
+api("/api/merchant-backups").then(function (result) { paintBackups(result.backups); });
 api("/api/demo-merchants").then(paint).catch(function (error) { document.getElementById("error").textContent = error.message; });
 </script>
 </body>

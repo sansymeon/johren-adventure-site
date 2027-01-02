@@ -19,7 +19,7 @@ sh tools/publish-site.sh --dry-run
 sh tools/publish-site.sh
 ```
 
-The dry run checks the repository, the `site/` folder, private-file rules, and the public merchant and QR records. It does not publish. A failed check stops publication.
+The dry run checks the repository, the `site/` folder, private-file rules, the public merchant and QR records, player persistence, merchant puzzle rules, and private merchant artwork. It does not optimize artwork, rewrite merchant records, or publish. A failed check stops publication. A private-data problem cannot be confirmed away. Missing collectible artwork can be confirmed only for a real publish.
 
 The publish script then checks player progress and uploads `site/` only. Do not run `netlify deploy` yourself.
 

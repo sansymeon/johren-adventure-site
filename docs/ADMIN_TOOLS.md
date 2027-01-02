@@ -39,7 +39,7 @@ Admin asks for the password in `admin.secret`. That file stays on the office com
 | Puzzle Manager | Default puzzle picture |
 | Backup / Restore | Puzzle settings backup |
 
-Merchant rewards does not publish the site. After a change, review the local site, then publish from Admin home.
+Merchant rewards does not publish the site. Opening it only reads the merchant records. After a change, review the local site, then publish from Admin home. A merchant backup from that page contains shared records and can affect more than one merchant.
 
 ## Check the computer first
 

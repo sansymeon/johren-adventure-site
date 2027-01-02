@@ -9,6 +9,7 @@ These must be copied separately from the office computer:
 - `tools/postcard-studio/data/`
 - `tools/merchant-register/` once the private register exists
 - `tools/puzzle-admin/backups/`
+- `tools/puzzle-admin/data/` once a private merchant sidecar or private artwork exists
 
 GitHub is not a backup of those files.
 
@@ -38,6 +39,8 @@ python3 tools/backup-published-site.py /path/to/backup-folder
 ```
 
 That records the current Netlify deploy id. Keep that id for rollback. Some English pages are rewritten when downloaded, so the deploy id is the reliable restore point for the live site.
+
+A merchant-system backup is separate. Merchant rewards can write `merchant-backup-*.zip`. That zip contains shared merchant, QR, map and media records, so restoring it can affect more than one merchant. Check it with the restore command and no `--apply`. A real restore writes and verifies a fresh backup of the current state first. See `docs/merchant-backup-recovery.md`. Opening Merchant rewards does not create that backup.
 
 ## Restore
 

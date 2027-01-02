@@ -330,8 +330,10 @@ def _upload(handler):
     if ext not in (".jpg", ".jpeg", ".png") or not blob:
         handler.send_json(400, {"error": "Upload a JPG or PNG"})
         return
+    store.guard_write(store.IMAGES)
     store.IMAGES.mkdir(parents=True, exist_ok=True)
     stored = "card-" + secrets.token_hex(4) + ext
+    store.guard_write(store.IMAGES / stored)
     (store.IMAGES / stored).write_bytes(blob)
     width, height = 1, 1
     try:
@@ -377,14 +379,17 @@ def _restore(body):
     }
     stamp = store.DATA / ("registry-before-restore-" + store.now().replace(":", "") + ".json")
     if store.REGISTRY_PATH.is_file():
+        store.guard_write(stamp)
         store.DATA.mkdir(parents=True, exist_ok=True)
         stamp.write_bytes(store.REGISTRY_PATH.read_bytes())
     store.save_registry(registry)
     designs = body.get("designs")
     if isinstance(designs, list):
+        store.guard_write(store.DESIGNS)
         store.DESIGNS.mkdir(parents=True, exist_ok=True)
         for design in designs:
             design_id = design.get("id") if isinstance(design, dict) else ""
             if store.DESIGN_RE.match(design_id or ""):
+                store.guard_write(store.design_path(design_id))
                 store.design_path(design_id).write_text(json.dumps(design, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return ""
