@@ -34,7 +34,7 @@ Check the office computer with `sh tools/check-operations.sh`.
 
 ## Publish
 
-Publish Johren only with `tools/publish-site.sh`, after a successful `sh tools/publish-site.sh --dry-run` and after review. Do not use a direct `netlify deploy` command. GitHub `main` is not yet the live Johren site.
+Publish Johren only with `tools/publish-site.sh`, after a successful `sh tools/publish-site.sh --dry-run` and after review. Do not use a direct `netlify deploy` command. GitHub `main` is the authoritative repository branch. The live site changes only after an approved manual publish.
 
 ## Private files
 

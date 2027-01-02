@@ -23,18 +23,18 @@ The dry run checks the repository, the `site/` folder, private-file rules, and t
 
 The publish script then checks player progress and uploads `site/` only. Do not run `netlify deploy` yourself.
 
-Netlify's current Git settings are recorded in `docs/NETLIFY.md`. Those settings have not been changed. Do not merge to `main` until automatic production deployment is stopped and the publish directory is `site`.
+Netlify's current Git settings are recorded in `docs/NETLIFY.md`. Automatic builds are stopped, the production branch is `main`, and the publish directory is `site`. A push to `main` does not publish the live site while automatic builds remain stopped.
 
 Admin home can run the same script after the word `PUBLISH` is typed.
 
 ### Before any Johren publish
 
-1. Confirm the production branch is the reviewed one.
+1. Confirm the working branch is `main`, or a reviewed branch that will be merged to `main`.
 2. Confirm `site/data/qr/destinations.json` still contains every printed QR, including TA-000099.
 3. Confirm `site/_redirects` is present.
 4. Run `node tools/player-data/persistence-test.js`.
 5. Review the local pages.
-6. Wait for approval. The 2 January 2027 reconciliation must not be published until it has been reviewed.
+6. Wait for approval. The consolidated `main` branch must not be published until Steve approves that publish.
 
 ### After a publish
 

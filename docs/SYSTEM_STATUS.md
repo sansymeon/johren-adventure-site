@@ -8,8 +8,8 @@ Checked 2 January 2027, Japan time. This is the current operating picture. Older
 | --- | --- |
 | Live Johren / Turbo site | https://johrenadventure.com on Netlify site `johren-adventure` |
 | Live SanSymeon site | https://sansymeon.com, published from GitHub `main` |
-| Johren working production branch | `cursor/turbo-merchant-discovery-ac84` |
-| Johren GitHub default branch `main` | Not the live site. Do not publish from it. |
+| Johren authoritative Git branch | `main` |
+| Johren live website | Still Netlify deploy `6b38746ec9a3c7ca393b5d76`. A Git merge does not publish it. |
 | Public merchant registry | `site/data/merchants/merchants.json` |
 | Public QR lookup | `site/data/qr/destinations.json` |
 | Private QR registry, postcard designs, admin password, artwork masters | Only on the office computer. Not in Git. |
@@ -19,11 +19,11 @@ The Git branch above now matches the public files on the 2 January 2027 producti
 - Netlify stores a `netlify.toml` that is not served publicly. The repository copy used for local preparation is the root `netlify.toml`.
 - Netlify does not list `_redirects` or `_headers` as ordinary files. Keep `site/_redirects` and `site/_headers` in every publish. The QR address `/q/TA-######` depends on that rewrite.
 
-Do not deploy a Johren change until the pending reconciliation has been reviewed and approved.
+Do not publish a Johren change until Steve approves that publish.
 
-Netlify is still configured with production branch `main` and publish directory `/`. Those settings have not been changed. See `docs/NETLIFY.md`.
+Netlify production branch is `main`, the publish directory is `site`, and automatic builds are stopped. See `docs/NETLIFY.md`.
 
-The intended permanent branch is `main`, but only after automatic production deployment is stopped, the publish directory is `site`, and the consolidation is approved. Until then, `cursor/turbo-merchant-discovery-ac84` remains the working production branch.
+`main` is the permanent authoritative branch for future Johren work. The consolidation merge is `ad9b7c6f96b035e6518d1e540d3bf1ec690ec36e`. The older branches were kept. The live website remains the 2 January 2027 deploy until a later approved publish.
 
 ## Commercial split
 
@@ -65,4 +65,8 @@ Not ready for a first paying merchant without a person following the manuals:
 
 ## Backup taken for this reconciliation
 
-A copy of the live public merchant registry, QR lookup, and merchant media was saved on 2 January 2027 as `johren-production-backup-2027-01-02`. It contains public site files only. It does not contain `admin.secret` or the private postcard registry.
+A copy of the live public merchant registry, QR lookup, and merchant media was saved on 2 January 2027 as `johren-production-backup-2027-01-02`. Archive SHA256: `eb7e05269377514ffe4ff89f4285fc8b1fd1c9739c3e06e3a0a1a3e527c4c53a`.
+
+A complete published-site backup of deploy `6b38746ec9a3c7ca393b5d76` was also taken the same day as `johren-published-site-backup-2027-01-02`. Archive SHA256: `edeea28300fbcd98cdcf3364a28684667f8cdda210608c4f6c2fb8f02aa39c35`.
+
+Both backups contain public site files only. They do not contain `admin.secret` or the private postcard registry. The deploy id remains the reliable live-site restore point.

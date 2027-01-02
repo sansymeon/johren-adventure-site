@@ -1,6 +1,6 @@
 # Netlify configuration
 
-Checked 2 January 2027, Japan time. These settings were read from the live Netlify project. They were not changed.
+Checked 2 January 2027, Japan time, after the approved Phase 1C settings change. The live site was not republished.
 
 | Setting | Current value |
 | --- | --- |
@@ -9,31 +9,24 @@ Checked 2 January 2027, Japan time. These settings were read from the live Netli
 | Live address | https://johrenadventure.com |
 | Linked repository | sansymeon/johren-adventure-site |
 | Production branch | main |
-| Publish directory | / (repository root) |
+| Publish directory | site |
 | Build command | none |
-| Automatic builds stopped | no |
+| Automatic builds stopped | yes |
 | Published deploy | 6b38746ec9a3c7ca393b5d76 |
 | Published at | 2 January 2027, 12:52 Japan time |
 
-The live site was published by uploading the local `site/` folder. GitHub `main` is still the old root-level site and is not what visitors currently see.
+The live site is still the earlier manual upload of the local `site/` folder. GitHub `main` is now the consolidated repository branch. A push to `main` must not publish while automatic builds remain stopped.
 
-## Recommended settings, not yet applied
+## Manual publication
 
-These changes need Steve's approval. Do not make them until that approval is given.
+Publish only with:
 
-1. Stop automatic production deployments.
-2. Keep the manual publish: `sh tools/publish-site.sh`.
-3. Set the publish directory to `site`, not the repository root.
-4. After the repository is consolidated, set the production branch to `main`.
+```sh
+sh tools/publish-site.sh --dry-run
+sh tools/publish-site.sh
+```
 
-## How to make the changes later
-
-In the Netlify project `johren-adventure`:
-
-1. Open Site configuration, then Build and deploy.
-2. Stop automatic builds, or turn off continuous deployment for the production branch.
-3. Set the publish directory to `site`.
-4. Leave the current live deploy published.
+Do not use a direct `netlify deploy` command. Do not turn automatic builds back on unless Steve asks.
 
 ## How to verify
 
@@ -42,5 +35,6 @@ After a settings change, and before any new publish:
 1. Open https://johrenadventure.com/shops/ and confirm the current page is unchanged.
 2. Open https://johrenadventure.com/q/TA-000099 and confirm it still opens Bistro Mine.
 3. In Netlify, confirm the published deploy is still `6b38746ec9a3c7ca393b5d76`, unless a later approved publish has replaced it.
+4. Confirm automatic builds are stopped and the publish directory is `site`.
 
 Changing these settings does not itself upload a new site. The live deployment changes only when a new deploy is published.
