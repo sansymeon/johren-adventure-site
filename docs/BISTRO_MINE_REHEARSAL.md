@@ -163,7 +163,7 @@ The rehearsal may open the existing TA-000099 design if it is on the ThinkPad. D
 | Check | Kind | Pass when |
 | --- | --- | --- |
 | Private register month records | Procedure ready, office file not yet created | Use the fictional example only |
-| Payment confirmation | Not applicable | Bistro Mine is not a paying shop |
+| Payment confirmation | Not applicable | Bistro Mine is not a paying shop. A missing payment on a real shop is a hold, not an automatic suspension. |
 | February content prepared | Incomplete | Sticker exists. Calendar, puzzle, and music do not. |
 | This month and next overview | Existing | Merchant rewards lists current and upcoming editions |
 | Live renewal publish | Hold | Not approved |
@@ -172,7 +172,7 @@ The rehearsal may open the existing TA-000099 design if it is on the ThinkPad. D
 
 | Check | Kind | Pass when |
 | --- | --- | --- |
-| Accepting guests can be turned off | Existing | Local page shows that the shop is not receiving guests |
+| Accepting guests can be turned off | Existing, local test only | Local page shows that the shop is not receiving guests. This rehearsal switch is not a payment suspension. |
 | Merchant id and QR id remain | Existing rule | Do not delete TS-000004 or TA-000099 |
 | QR can be set inactive | Existing | Do not do this on the live test QR during preparation |
 | Private status cancelled | Procedure ready | Use only on a rehearsal copy |

@@ -31,8 +31,10 @@ Do not publish unless Steve has approved that publish. Publish only with `sh too
 | Postcard | Admin → Postcard Studio | Design and export the card. This does not publish. |
 | Local review | Shop preview | Open the shop page, the QR page, and the map. |
 | Publish | `tools/publish-site.sh` | Dry run first. Only after approval. A private-data problem stops the publish. |
-| Monthly renewal | Private register, then Merchant rewards | Confirm payment, prepare next month, publish after approval. |
-| Suspension | Merchant rewards | Turn off **Accepting guests**. Keep the ids. |
+| Monthly renewal | Private register, then Merchant rewards | Confirm payment, prepare next month, publish after approval. A missing payment is a hold, not a suspension. |
+| Payment hold | Private register | Leave status, visibility, QR, and customer access unchanged. Ask Steve whether to wait, remind, or suspend. Record the decision. |
+| Suspension | Merchant rewards | Only after Steve explicitly approves. Turn off **Accepting guests**. Keep the ids. |
+| Reactivation | Merchant rewards | Only after Steve approves. Turn **Accepting guests** back on. Keep the ids. |
 
 Postcard Studio, QR Registry, Map Manager, and Merchant rewards are pages inside Admin. They do not need a second launcher.
 

@@ -42,7 +42,7 @@ Each shop record:
 | `contactPhone` | Telephone, if given |
 | `plan` | `free`, `light`, or `signature` |
 | `adminPlan` | Matching Admin label: `free`, `standard`, or `premium` |
-| `status` | `enquiry`, `agreed`, `awaiting payment`, `active`, `suspended`, or `cancelled` |
+| `status` | `enquiry`, `agreed`, `awaiting payment`, `active`, `suspended`, or `cancelled`. A payment hold does not change this status. |
 | `fictional` | `true` for a test record |
 | `paymentMethod` | Method Steve has approved. Empty until then. |
 | `paymentConfirmed` | Date money was confirmed, or empty |
@@ -54,7 +54,7 @@ Each shop record:
 | `placeId` | Map place id, once the pin exists |
 | `qrIds` | QR ids kept by this shop |
 | `months` | List of monthly payment and delivery records |
-| `notes` | Private notes. Never publish these. |
+| `notes` | Private notes, including a payment-hold decision. Never publish these. |
 
 Each month record:
 
@@ -107,8 +107,8 @@ After each editing day, and before any ThinkPad checkout change:
 
 1. Open the private register.
 2. List shops whose status is `active`.
-3. For each paid shop, confirm the current month is paid. If it is not, follow the late-payment hold in `docs/PAYMENT_RENEWAL.md`.
-4. Prepare the next public month only for shops that should remain active.
+3. For each paid shop, confirm the current month is paid. If it is not, open a payment hold and follow `docs/PAYMENT_RENEWAL.md`. Do not change the status to `suspended` unless Steve explicitly approves a suspension. Record the decision in `notes`.
+4. Prepare the next public month only for shops whose payment is confirmed, or for a free listing that should remain visible. A payment hold does not by itself hide the shop or change its QR.
 5. After an approved publish, and after the live page is checked, set `contentDelivered` for that month.
 6. Update `renewalMonth`.
 7. Back up the register.

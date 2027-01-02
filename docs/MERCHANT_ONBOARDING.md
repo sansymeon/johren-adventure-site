@@ -64,7 +64,7 @@ Copy `docs/templates/merchant-register.blank.json` to that path when the office 
 11. Send the shop the public page and QR only after the live page has been checked.
 12. Set the private register status to `active`.
 
-If payment is not confirmed, do not publish a paid listing.
+If payment is not confirmed, do not publish a paid listing. A missing or late payment is a hold for review. It does not itself suspend the shop, hide the page, or change the QR. Ask Steve before any suspension, and record that decision in the private register.
 
 ## What the shop should be told
 

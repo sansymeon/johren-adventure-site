@@ -147,30 +147,42 @@ Do not delete the merchant id or QR id when a plan changes.
 
 ## 9. Late payments
 
-Until Steve sets a grace period, a missing payment is a hold, not an automatic suspension.
+A missing or late payment is a payment hold for review. It is not an automatic suspension. The grace period is still unset, and Steve has not yet decided whether a later approved rule would hide a listing or only withhold paid extras. Until that decision, the hold itself changes nothing the customer can see or use.
 
-1. Record the unpaid month and the date payment was expected.
-2. Ask Steve whether to wait, send a reminder, or suspend.
-3. Do not publish the next paid month's extras while payment is unconfirmed.
-4. Do not delete records because a payment is late.
+1. Record the unpaid month and the date payment was expected in the private register.
+2. Leave the private status unchanged. Leave **Accepting guests**, public visibility, QR function, and customer access unchanged.
+3. Ask Steve whether to wait, send a reminder, or suspend service.
+4. Do not suspend a real merchant unless Steve explicitly approves that suspension.
+5. Record the approved decision in the private register.
+6. Do not publish the next paid month's extras while payment is unconfirmed.
+7. Keep the merchant id and QR ids. Do not delete records because a payment is late.
 
 ## 10. Suspension and cancellation
 
-**Suspension** means the shop should stop receiving guests for now.
+**Suspension** means the shop should stop receiving guests for now. A payment hold is not a suspension.
 
-1. Ask Steve before suspending a real shop, unless he has already approved that rule.
+1. Ask Steve before suspending a real shop. Do not suspend unless he explicitly approves that suspension.
 2. In Merchant rewards, turn off **Accepting guests** and save.
 3. Leave the merchant id, QR id, and past customer collections in place.
 4. Publish only after approval.
-5. Set the private status to `suspended`.
+5. Set the private status to `suspended`, and record the approval in the private register.
+
+**Reactivation** means a suspended shop may receive guests again.
+
+1. Ask Steve before reactivating a real shop.
+2. Turn **Accepting guests** back on and save.
+3. Keep the same merchant id and QR ids.
+4. Publish only after approval.
+5. Set the private status to `active`, and record the decision.
 
 **Cancellation** means the shop has left.
 
-1. Suspend the public listing as above.
-2. Archive unused future editions. Do not delete past editions.
-3. Do not delete `TS-` or `TA-` ids. A printed QR must keep resolving.
-4. Set the private status to `cancelled`.
-5. Keep the private payment history.
+1. Ask Steve before cancelling a real shop.
+2. Suspend the public listing as above, after that approval.
+3. Archive unused future editions. Do not delete past editions.
+4. Do not delete `TS-` or `TA-` ids. A printed QR must keep resolving.
+5. Set the private status to `cancelled`.
+6. Keep the private payment history.
 
 A cancelled printed QR should still open a safe page. Do not remove the rewrite or the QR id.
 
